@@ -18,6 +18,7 @@ import {
   Users,
   Star,
   Quote,
+  Building2,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
@@ -821,7 +822,36 @@ function Index() {
         </div>
       </section>
 
-      {/* SECTION 10 — FAQ */}
+      {/* SECTION 10 — Partnered Eye Hospitals */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionTitle
+            eyebrow="Our Network"
+            title="Partnered Eye Hospitals"
+            subtitle="Trusted multi-specialty eye hospitals with advanced surgical infrastructure."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              "Healing Touch Eye Centre",
+              "Tewari Eye Centre",
+              "Khanna Eye Centre",
+              "ASG Eye Hospitals",
+            ].map((h) => (
+              <div
+                key={h}
+                className="flex items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Building2 className="h-6 w-6" />
+                </div>
+                <p className="text-base font-semibold text-foreground">{h}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 11 — FAQ */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionTitle eyebrow="FAQ" title="Frequently Asked Questions" />
