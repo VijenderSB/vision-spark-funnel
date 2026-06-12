@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
-import lensImg from "@/assets/premium-lens.jpg";
+import lensAsset from "@/assets/tecnis.jpg.asset.json";
+const lensImg = lensAsset.url;
 import asphericIol from "@/assets/aspheric-iol.png.asset.json";
 import multifocalIol from "@/assets/multifocal-iol.png.asset.json";
 import edofIol from "@/assets/edof-iol.png.asset.json";
@@ -628,7 +629,7 @@ function Index() {
               loading="lazy"
               width={1280}
               height={960}
-              className="h-64 w-full rounded-xl object-cover md:h-full"
+              className="h-64 w-full rounded-xl object-contain bg-secondary/40 md:h-full"
             />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">
