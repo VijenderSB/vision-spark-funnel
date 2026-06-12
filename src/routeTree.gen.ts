@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
+import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
@@ -18,6 +19,11 @@ import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 const LensOptionsRoute = LensOptionsRouteImport.update({
   id: '/lens-options',
   path: '/lens-options',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CataractTechnologiesRoute = CataractTechnologiesRouteImport.update({
+  id: '/cataract-technologies',
+  path: '/cataract-technologies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-technologies': typeof CataractTechnologiesRoute
   '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-technologies': typeof CataractTechnologiesRoute
   '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-technologies': typeof CataractTechnologiesRoute
   '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/cashless-mediclaim'
+    | '/cataract-technologies'
     | '/lens-options'
     | '/centres/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/cashless-mediclaim'
+    | '/cataract-technologies'
     | '/lens-options'
     | '/centres/$slug'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/cashless-mediclaim'
+    | '/cataract-technologies'
     | '/lens-options'
     | '/centres/$slug'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CityRoute: typeof CityRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
+  CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   LensOptionsRoute: typeof LensOptionsRoute
   CentresSlugRoute: typeof CentresSlugRoute
 }
@@ -102,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/lens-options'
       fullPath: '/lens-options'
       preLoaderRoute: typeof LensOptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cataract-technologies': {
+      id: '/cataract-technologies'
+      path: '/cataract-technologies'
+      fullPath: '/cataract-technologies'
+      preLoaderRoute: typeof CataractTechnologiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cashless-mediclaim': {
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CityRoute: CityRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
+  CataractTechnologiesRoute: CataractTechnologiesRoute,
   LensOptionsRoute: LensOptionsRoute,
   CentresSlugRoute: CentresSlugRoute,
 }
