@@ -55,6 +55,14 @@ export function Header() {
           <NavLink to="/cashless-mediclaim" active={isActive("/cashless-mediclaim")}>
             Cashless Mediclaim
           </NavLink>
+
+          <NavLink to="/lens-options" active={isActive("/lens-options")}>
+            Lens Options
+          </NavLink>
+
+          <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>
+            Technology
+          </NavLink>
         </nav>
 
         {/* Mobile toggle */}
