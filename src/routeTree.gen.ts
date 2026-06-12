@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 
+const LensOptionsRoute = LensOptionsRouteImport.update({
+  id: '/lens-options',
+  path: '/lens-options',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   id: '/cashless-mediclaim',
   path: '/cashless-mediclaim',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesById {
@@ -52,25 +60,50 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/lens-options': typeof LensOptionsRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
+  fullPaths:
+    | '/'
+    | '/$city'
+    | '/cashless-mediclaim'
+    | '/lens-options'
+    | '/centres/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
-  id: '__root__' | '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
+  to:
+    | '/'
+    | '/$city'
+    | '/cashless-mediclaim'
+    | '/lens-options'
+    | '/centres/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$city'
+    | '/cashless-mediclaim'
+    | '/lens-options'
+    | '/centres/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CityRoute: typeof CityRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
+  LensOptionsRoute: typeof LensOptionsRoute
   CentresSlugRoute: typeof CentresSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/lens-options': {
+      id: '/lens-options'
+      path: '/lens-options'
+      fullPath: '/lens-options'
+      preLoaderRoute: typeof LensOptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cashless-mediclaim': {
       id: '/cashless-mediclaim'
       path: '/cashless-mediclaim'
@@ -106,6 +139,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CityRoute: CityRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
+  LensOptionsRoute: LensOptionsRoute,
   CentresSlugRoute: CentresSlugRoute,
 }
 export const routeTree = rootRouteImport
