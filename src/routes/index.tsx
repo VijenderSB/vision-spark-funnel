@@ -302,7 +302,7 @@ function Index() {
           height={1080}
           className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
         />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-12">
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-2 lg:gap-12">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 backdrop-blur">
               <Cpu className="h-3.5 w-3.5 text-gold" /> Robotic Assisted MICS Technology
