@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
+import { MediclaimPreCheck } from "@/components/MediclaimPreCheck";
 import { ShieldCheck, FileCheck2, Hospital, ClipboardCheck, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
 
 export const Route = createFileRoute("/cashless-mediclaim")({
@@ -66,12 +67,12 @@ function CashlessMediclaimPage() {
             Our dedicated insurance desk handles paperwork, follow-up and approval — so you focus only on your vision.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              to="/"
+            <a
+              href="#precheck"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
             >
               Check My Eligibility
-            </Link>
+            </a>
             <a
               href="tel:+919999999999"
               className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
@@ -81,6 +82,8 @@ function CashlessMediclaimPage() {
           </div>
         </div>
       </section>
+
+      <MediclaimPreCheck />
 
       {/* Eligibility */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
@@ -175,12 +178,12 @@ function CashlessMediclaimPage() {
             Share your policy details and we will confirm eligibility, sub-limits and out-of-pocket cost — usually within the same day.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              to="/"
+            <a
+              href="#precheck"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
             >
               Check My Eligibility
-            </Link>
+            </a>
             <a
               href="tel:+919999999999"
               className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
