@@ -16,6 +16,8 @@ import {
   ChevronDown,
   Award,
   Users,
+  Star,
+  Quote,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
