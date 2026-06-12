@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/Header";
 import { MediclaimPreCheck } from "@/components/MediclaimPreCheck";
 import { ShieldCheck, FileCheck2, Hospital, ClipboardCheck, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
 
