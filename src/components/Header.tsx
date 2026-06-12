@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Eye, ChevronDown, MapPin, Building2, Menu, X } from "lucide-react";
+import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck } from "lucide-react";
 import { cityList } from "@/lib/cities";
 import { centreList } from "@/lib/centres";
 
@@ -52,6 +52,9 @@ export function Header() {
             }))}
           />
 
+          <NavLink to="/cashless-mediclaim" active={isActive("/cashless-mediclaim")}>
+            Cashless Mediclaim
+          </NavLink>
         </nav>
 
         {/* Mobile toggle */}
@@ -103,6 +106,15 @@ export function Header() {
                 {c.name}
               </MobileLink>
             ))}
+
+            <MobileLink
+              to="/cashless-mediclaim"
+              active={isActive("/cashless-mediclaim")}
+              onClick={() => setOpen(false)}
+            >
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+              Cashless Mediclaim
+            </MobileLink>
 
           </div>
         </div>

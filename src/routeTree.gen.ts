@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 
+const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
+  id: '/cashless-mediclaim',
+  path: '/cashless-mediclaim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CityRoute = CityRouteImport.update({
   id: '/$city',
   path: '/$city',
@@ -32,35 +38,46 @@ const CentresSlugRoute = CentresSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$city' | '/centres/$slug'
+  fullPaths: '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$city' | '/centres/$slug'
-  id: '__root__' | '/' | '/$city' | '/centres/$slug'
+  to: '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
+  id: '__root__' | '/' | '/$city' | '/cashless-mediclaim' | '/centres/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CityRoute: typeof CityRoute
+  CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CentresSlugRoute: typeof CentresSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/cashless-mediclaim': {
+      id: '/cashless-mediclaim'
+      path: '/cashless-mediclaim'
+      fullPath: '/cashless-mediclaim'
+      preLoaderRoute: typeof CashlessMediclaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$city': {
       id: '/$city'
       path: '/$city'
@@ -88,18 +105,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CityRoute: CityRoute,
+  CashlessMediclaimRoute: CashlessMediclaimRoute,
   CentresSlugRoute: CentresSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
