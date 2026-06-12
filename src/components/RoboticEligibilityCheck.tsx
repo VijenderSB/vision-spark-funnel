@@ -6,6 +6,7 @@ import {
   MapPin,
   Calendar,
   Stethoscope,
+  Wallet,
   ArrowRight,
   MessageCircle,
   Loader2,
@@ -30,6 +31,15 @@ const diagnosisOptions = [
   { value: "other", label: "Other eye condition" },
 ];
 
+const paymentOptions = [
+  { value: "cash", label: "Cash / Self-pay" },
+  { value: "insurance", label: "Private Insurance" },
+  { value: "cghs", label: "CGHS" },
+  { value: "echs", label: "ECHS" },
+  { value: "dgehs", label: "DGEHS" },
+  { value: "psu", label: "PSU / Corporate" },
+];
+
 type Result = {
   status: "eligible" | "likely" | "review" | "unlikely";
   title: string;
@@ -37,7 +47,7 @@ type Result = {
   next: string;
 };
 
-function evaluate(age: number, city: string, diagnosis: string): Result {
+function evaluate(age: number, city: string, diagnosis: string, payment: string): Result {
   const reasons: string[] = [];
 
   // Diagnosis logic
@@ -68,6 +78,18 @@ function evaluate(age: number, city: string, diagnosis: string): Result {
     reasons.push(`${city} is in our NCR network — robotic laser surgery and FREE evaluation are available.`);
   } else {
     reasons.push(`For ${city}, our care team will connect you to the nearest partnered centre or arrange a consultation.`);
+  }
+
+  // Payment / coverage logic
+  const payLabel = paymentOptions.find((p) => p.value === payment)?.label ?? payment;
+  if (payment === "cash") {
+    reasons.push("Cash / self-pay patients get priority scheduling and access to the full range of premium IOL upgrades.");
+  } else if (payment === "insurance") {
+    reasons.push("Private insurance patients: our cashless team verifies your policy and pre-approves robotic laser coverage before surgery.");
+  } else if (payment === "cghs" || payment === "echs" || payment === "dgehs") {
+    reasons.push(`${payLabel} patients are welcome — we handle empanelment paperwork and pre-authorisation for robotic laser cataract surgery.`);
+  } else if (payment === "psu") {
+    reasons.push("PSU / Corporate beneficiaries may be eligible for subsidised or cashless robotic laser surgery under tie-up panels.");
   }
 
   // Overall status
@@ -106,17 +128,19 @@ function evaluate(age: number, city: string, diagnosis: string): Result {
   };
 }
 
-function buildWhatsAppMessage(age: number, city: string, diagnosis: string, result: Result) {
+function buildWhatsAppMessage(age: number, city: string, diagnosis: string, payment: string, result: Result) {
   const diagLabel = diagnosisOptions.find((d) => d.value === diagnosis)?.label ?? diagnosis;
+  const payLabel = paymentOptions.find((p) => p.value === payment)?.label ?? payment;
   const lines = [
     "Hi Cataract Upgrade team, I checked my robotic laser eligibility on your website.",
     "",
     `Age: ${age}`,
     `City: ${city}`,
     `Diagnosis: ${diagLabel}`,
+    `Payment / Coverage: ${payLabel}`,
     `Result: ${result.title}`,
     "",
-    "Please confirm my candidacy and help me book a FREE evaluation.",
+    "hire me"Please confirm my candidacy and help me book a FREE evaluation.",
   ];
   return lines.join("\n");
 }
@@ -125,15 +149,16 @@ export function RoboticEligibilityCheck() {
   const [age, setAge] = useState("");
   const [city, setCity] = useState("");
   const [diagnosis, setDiagnosis] = useState("");
+  const [payment, setPayment] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
 
   const waLink = useMemo(() => {
     if (!result) return null;
-    const text = buildWhatsAppMessage(Number(age), city, diagnosis, result);
+    const text = buildWhatsAppMessage(Number(age), city, diagnosis, payment, result);
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  }, [result, age, city, diagnosis]);
+  }, [result, age, city, diagnosis, payment]);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -145,6 +170,7 @@ export function RoboticEligibilityCheck() {
     }
     if (!city) fieldErrors.city = "Select your city";
     if (!diagnosis) fieldErrors.diagnosis = "Select your diagnosis status";
+    if (!payment) fieldErrors.payment = "Select your payment category";
 
     if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors);
@@ -155,7 +181,7 @@ export function RoboticEligibilityCheck() {
     setErrors({});
     setChecking(true);
     setTimeout(() => {
-      setResult(evaluate(ageNum, city, diagnosis));
+      setResult(evaluate(ageNum, city, diagnosis, payment));
       setChecking(false);
     }, 400);
   }
@@ -165,11 +191,12 @@ export function RoboticEligibilityCheck() {
     setAge("");
     setCity("");
     setDiagnosis("");
+    setPayment("");
     setErrors({});
   }
 
   const inputBase =
-    "mt-1 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40";
+    "mt-1 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40:40";
 
   return (
     <section id="eligibility" className="border-t border-border/60 bg-secondary/30">
@@ -183,7 +210,7 @@ export function RoboticEligibilityCheck() {
           </h2>
         </div>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Answer three quick questions and get an instant eligibility assessment for
+          Answer four quick questions and get an instant eligibility assessment for
           robotic laser-assisted cataract surgery — plus a one-tap WhatsApp follow-up.
         </p>
 
@@ -277,6 +304,48 @@ export function RoboticEligibilityCheck() {
                 </div>
                 {errors.diagnosis && <p className="mt-1 text-xs text-destructive">{errors.diagnosis}</p>}
               </div>
+
+              {/* Payment / Coverage */}
+              <div className="sm:col-span-2">
+                <label className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+                  <Wallet className="h-3.5 w-3.5 text-muted-foreground" />
+                  Payment / Coverage category
+                </label>
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {paymentOptions.map((opt) => {
+                    const active = payment === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => {
+                          setPayment(opt.value);
+                          if (errors.payment) setErrors((p) => ({ ...p, payment: "" }));
+                        }}
+                        className={
+                          "flex items-start gap-2 rounded-lg border px-3 py-2.5 text-left text-sm transition " +
+                          (active
+                            ? "border-primary bg-primary/5 text-foreground ring-1 ring-primary/30"
+                            : "border-border bg-background text-muted-foreground hover:bg-secondary/50")
+                        }
+                      >
+                        <div
+                          className={
+                            "mt-0.5 h-4 w-4 shrink-0 rounded-full border " +
+                            (active
+                              ? "border-primary bg-primary"
+                              : "border-muted-foreground/40 bg-transparent")
+                          }
+                        >
+                          {active && <div className="mx-auto mt-1 h-1.5 w-1.5 rounded-full bg-primary-foreground" />}
+                        </div>
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {errors.payment && <p className="mt-1 text-xs text-destructive">{errors.payment}</p>}
+              </div>
             </div>
 
             <button
@@ -298,7 +367,7 @@ export function RoboticEligibilityCheck() {
               <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-secondary/20 p-6 text-center text-sm text-muted-foreground">
                 <ScanEye className="h-8 w-8 text-primary/60" />
                 <p className="mt-3 font-medium text-foreground">Your eligibility result will appear here</p>
-                <p className="mt-1">Fill the three questions to see if robotic laser surgery is right for you.</p>
+                <p className="mt-1">Fill the four questions to see if robotic laser surgery is right for you.</p>
               </div>
             ) : (
               <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
