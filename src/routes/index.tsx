@@ -276,29 +276,6 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Eye className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold leading-tight text-foreground">DrishtiCare</p>
-              <p className="text-[11px] leading-tight text-muted-foreground">
-                Advanced Cataract Centre
-              </p>
-            </div>
-          </div>
-          <a
-            href="#lead-form"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-gold)] px-4 py-2 text-sm font-semibold text-[oklch(0.22_0.05_200)] shadow-[var(--shadow-gold)] transition hover:brightness-105"
-          >
-            <Phone className="h-4 w-4" /> Free Evaluation
-          </a>
-        </div>
-      </header>
-
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
