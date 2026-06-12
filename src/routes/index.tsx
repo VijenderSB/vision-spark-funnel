@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Eye,
@@ -856,21 +856,27 @@ function Index() {
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              "Healing Touch Eye Centre",
-              "Tewari Eye Centre",
-              "Khanna Eye Centre",
-              "ASG Eye Hospitals",
-            ].map((h) => (
-              <div
-                key={h}
-                className="flex items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Building2 className="h-6 w-6" />
+              { name: "Healing Touch Eye Centre", slug: "healing-touch" },
+              { name: "Tewari Eye Centre", slug: "tewari" },
+              { name: "Khanna Eye Centre", slug: "khanna" },
+              { name: "ASG Eye Hospitals", slug: null },
+            ].map((h) => {
+              const card = (
+                <div className="flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:border-primary/40 hover:shadow-md">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Building2 className="h-6 w-6" />
+                  </div>
+                  <p className="text-base font-semibold text-foreground">{h.name}</p>
                 </div>
-                <p className="text-base font-semibold text-foreground">{h}</p>
-              </div>
-            ))}
+              );
+              return h.slug ? (
+                <Link key={h.name} to="/centres/$slug" params={{ slug: h.slug }} className="block">
+                  {card}
+                </Link>
+              ) : (
+                <div key={h.name}>{card}</div>
+              );
+            })}
           </div>
         </div>
       </section>
