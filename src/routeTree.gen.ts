@@ -9,16 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 
+const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
+  id: '/terms-of-service',
+  path: '/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LensOptionsRoute = LensOptionsRouteImport.update({
   id: '/lens-options',
   path: '/lens-options',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CataractTechnologiesRoute = CataractTechnologiesRouteImport.update({
@@ -52,7 +70,10 @@ export interface FileRoutesByFullPath {
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +81,10 @@ export interface FileRoutesByTo {
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRoutesById {
@@ -69,7 +93,10 @@ export interface FileRoutesById {
   '/$city': typeof CityRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/centres/$slug': typeof CentresSlugRoute
 }
 export interface FileRouteTypes {
@@ -79,7 +106,10 @@ export interface FileRouteTypes {
     | '/$city'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
+    | '/disclaimer'
     | '/lens-options'
+    | '/privacy-policy'
+    | '/terms-of-service'
     | '/centres/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -87,7 +117,10 @@ export interface FileRouteTypes {
     | '/$city'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
+    | '/disclaimer'
     | '/lens-options'
+    | '/privacy-policy'
+    | '/terms-of-service'
     | '/centres/$slug'
   id:
     | '__root__'
@@ -95,7 +128,10 @@ export interface FileRouteTypes {
     | '/$city'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
+    | '/disclaimer'
     | '/lens-options'
+    | '/privacy-policy'
+    | '/terms-of-service'
     | '/centres/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -104,17 +140,41 @@ export interface RootRouteChildren {
   CityRoute: typeof CityRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   LensOptionsRoute: typeof LensOptionsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  TermsOfServiceRoute: typeof TermsOfServiceRoute
   CentresSlugRoute: typeof CentresSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms-of-service': {
+      id: '/terms-of-service'
+      path: '/terms-of-service'
+      fullPath: '/terms-of-service'
+      preLoaderRoute: typeof TermsOfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lens-options': {
       id: '/lens-options'
       path: '/lens-options'
       fullPath: '/lens-options'
       preLoaderRoute: typeof LensOptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cataract-technologies': {
@@ -160,9 +220,22 @@ const rootRouteChildren: RootRouteChildren = {
   CityRoute: CityRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
+  DisclaimerRoute: DisclaimerRoute,
   LensOptionsRoute: LensOptionsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  TermsOfServiceRoute: TermsOfServiceRoute,
   CentresSlugRoute: CentresSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
