@@ -629,7 +629,7 @@ function Index() {
               loading="lazy"
               width={1280}
               height={960}
-              className="h-64 w-full rounded-xl object-cover md:h-full"
+              className="h-64 w-full rounded-xl object-contain bg-secondary/40 md:h-full"
             />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">
