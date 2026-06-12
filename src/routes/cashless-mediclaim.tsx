@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/Header";
 import { MediclaimPreCheck } from "@/components/MediclaimPreCheck";
 import { ShieldCheck, FileCheck2, Hospital, ClipboardCheck, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -50,8 +49,6 @@ const steps = [
 function CashlessMediclaimPage() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
-
       {/* Hero */}
       <section className="border-b border-border/60 bg-gradient-to-b from-secondary/40 to-background">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
