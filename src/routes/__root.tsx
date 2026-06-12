@@ -78,14 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Cataract Upgrade — FREE Cataract Evaluation & Premium Lens Upgrade" },
+      { title: "Cataract Upgrade" },
       { name: "description", content: "Advanced Robotic Laser Cataract Surgery. FREE evaluation + FREE Premium Lens upgrade for eligible patients. Cash, Insurance Cashless, CGHS, ECHS, DGEHS, PSU & Corporate panels supported." },
-      { name: "author", content: "Cataract Upgrade" },
-      { property: "og:title", content: "Cataract Upgrade — FREE Cataract Evaluation & Premium Lens Upgrade" },
-      { property: "og:description", content: "Robotic Assisted MICS cataract surgery. Free evaluation, free premium lens upgrade, insurance & panel assistance." },
+      { name: "author", content: "DrishtiCare" },
+      { property: "og:title", content: "Cataract Upgrade" },
+      { property: "og:description", content: "Advanced Robotic Laser Cataract Surgery. FREE evaluation + FREE Premium Lens upgrade for eligible patients. Cash, Insurance Cashless, CGHS, ECHS, DGEHS, PSU & Corporate panels supported." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@CataractUpgrade" },
+      { name: "twitter:site", content: "@DrishtiCare" },
+      { name: "twitter:title", content: "Cataract Upgrade" },
+      { name: "twitter:description", content: "Advanced Robotic Laser Cataract Surgery. FREE evaluation + FREE Premium Lens upgrade for eligible patients. Cash, Insurance Cashless, CGHS, ECHS, DGEHS, PSU & Corporate panels supported." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/99676f5d-316c-41b1-aa1a-f8eca60e2911/id-preview-c300666d--e7a4a67c-5e14-4b1c-b13d-788987400840.lovable.app-1781260006122.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/99676f5d-316c-41b1-aa1a-f8eca60e2911/id-preview-c300666d--e7a4a67c-5e14-4b1c-b13d-788987400840.lovable.app-1781260006122.png" },
     ],
     links: [
       {
