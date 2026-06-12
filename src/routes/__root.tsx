@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DrishtiCare — FREE Cataract Evaluation & Premium Lens Upgrade" },
+      { title: "Cataract Upgrade — FREE Cataract Evaluation & Premium Lens Upgrade" },
       { name: "description", content: "Advanced Robotic Laser Cataract Surgery. FREE evaluation + FREE Premium Lens upgrade for eligible patients. Cash, Insurance Cashless, CGHS, ECHS, DGEHS, PSU & Corporate panels supported." },
-      { name: "author", content: "DrishtiCare" },
-      { property: "og:title", content: "DrishtiCare — FREE Cataract Evaluation & Premium Lens Upgrade" },
+      { name: "author", content: "Cataract Upgrade" },
+      { property: "og:title", content: "Cataract Upgrade — FREE Cataract Evaluation & Premium Lens Upgrade" },
       { property: "og:description", content: "Robotic Assisted MICS cataract surgery. Free evaluation, free premium lens upgrade, insurance & panel assistance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@DrishtiCare" },
+      { name: "twitter:site", content: "@CataractUpgrade" },
     ],
     links: [
       {

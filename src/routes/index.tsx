@@ -927,10 +927,10 @@ function Index() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Eye className="h-4 w-4" />
             </div>
-            <span className="font-semibold text-foreground">DrishtiCare</span>
-            <span>· Advanced Cataract Centre</span>
+            <span className="font-semibold text-foreground">Cataract Upgrade</span>
+            <span>· Treating Cataract with Premium Benefits</span>
           </div>
-          <p>© {new Date().getFullYear()} DrishtiCare. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Cataract Upgrade. All rights reserved.</p>
         </div>
       </footer>
 

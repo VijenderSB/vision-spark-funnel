@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Eye, Phone, ChevronDown, MapPin, Building2, Menu, X } from "lucide-react";
+import { Eye, ChevronDown, MapPin, Building2, Menu, X } from "lucide-react";
 import { cityList } from "@/lib/cities";
 import { centreList } from "@/lib/centres";
 
@@ -19,9 +19,9 @@ export function Header() {
             <Eye className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-semibold leading-tight text-foreground">DrishtiCare</p>
+            <p className="text-sm font-semibold leading-tight text-foreground">Cataract Upgrade</p>
             <p className="text-[11px] leading-tight text-muted-foreground">
-              Advanced Cataract Centre
+              Treating Cataract with Premium Benefits
             </p>
           </div>
         </Link>
@@ -52,12 +52,6 @@ export function Header() {
             }))}
           />
 
-          <a
-            href="#lead-form"
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-[var(--gradient-gold)] px-4 py-2 text-sm font-semibold text-[oklch(0.22_0.05_200)] shadow-[var(--shadow-gold)] transition hover:brightness-105"
-          >
-            <Phone className="h-4 w-4" /> Free Evaluation
-          </a>
         </nav>
 
         {/* Mobile toggle */}
@@ -110,15 +104,6 @@ export function Header() {
               </MobileLink>
             ))}
 
-            <div className="pt-2">
-              <a
-                href="#lead-form"
-                onClick={() => setOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--gradient-gold)] px-4 py-3 text-sm font-semibold text-[oklch(0.22_0.05_200)] shadow-[var(--shadow-gold)] transition hover:brightness-105"
-              >
-                <Phone className="h-4 w-4" /> Free Evaluation
-              </a>
-            </div>
           </div>
         </div>
       )}
