@@ -16,6 +16,8 @@ import {
   ChevronDown,
   Award,
   Users,
+  Star,
+  Quote,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
@@ -769,8 +771,58 @@ function Index() {
         </div>
       </section>
 
-      {/* SECTION 9 — FAQ */}
+      {/* SECTION 9 — Testimonials */}
       <section className="bg-secondary/40 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionTitle
+            eyebrow="Patient Stories"
+            title="What Our Patients Say"
+            subtitle="Real experiences from patients who trusted us with their vision."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                name: "Ramesh Gupta",
+                location: "Retired Govt. Officer · CGHS",
+                rating: 5,
+                text: "I was worried about the cost, but the team handled my CGHS paperwork smoothly. The robotic surgery was quick and painless. I can now read the newspaper without glasses!",
+              },
+              {
+                name: "Sunita Sharma",
+                location: "Delhi · Insurance Cashless",
+                rating: 5,
+                text: "From the free evaluation to the final follow-up, everything was seamless. The cashless insurance process was hassle-free. I received a premium multifocal lens upgrade at no extra cost.",
+              },
+              {
+                name: "Col. K.S. Rao",
+                location: "Veteran · ECHS Panel",
+                rating: 5,
+                text: "As an ECHS beneficiary, I received excellent care and full panel support. The surgeon explained every step. My night driving vision has improved dramatically after the surgery.",
+              },
+            ].map((t) => (
+              <div
+                key={t.name}
+                className="relative rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+              >
+                <Quote className="h-8 w-8 text-primary/20" />
+                <p className="mt-3 text-foreground leading-relaxed">{t.text}</p>
+                <div className="mt-4 flex items-center gap-1">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                  ))}
+                </div>
+                <div className="mt-4 border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">{t.name}</p>
+                  <p className="text-sm text-muted-foreground">{t.location}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10 — FAQ */}
+      <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionTitle eyebrow="FAQ" title="Frequently Asked Questions" />
           <div className="mt-10 space-y-3">
