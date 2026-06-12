@@ -92,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cashless-mediclaim': {
+      id: '/cashless-mediclaim'
+      path: '/cashless-mediclaim'
+      fullPath: '/cashless-mediclaim'
+      preLoaderRoute: typeof CashlessMediclaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/centres/$slug': {
       id: '/centres/$slug'
       path: '/centres/$slug'
