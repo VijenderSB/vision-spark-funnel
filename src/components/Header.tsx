@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck } from "lucide-react";
+import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck, Glasses, Microscope } from "lucide-react";
 import { cityList } from "@/lib/cities";
 import { centreList } from "@/lib/centres";
 
