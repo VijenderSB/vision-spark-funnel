@@ -44,11 +44,55 @@ type Result = {
   status: "eligible" | "likely" | "review" | "unlikely";
   title: string;
   reasons: string[];
+  lensUpgrade: {
+    status: "likely" | "verify" | "evaluation" | "not-currently-eligible";
+    title: string;
+    detail: string;
+  };
   next: string;
 };
 
 function evaluate(age: number, city: string, diagnosis: string, payment: string): Result {
   const reasons: string[] = [];
+  const hasConfirmedCataract = diagnosis === "confirmed";
+  const needsDiagnosis = diagnosis === "suspected" || diagnosis === "not-sure";
+  const panelPayment = payment === "cghs" || payment === "echs" || payment === "dgehs" || payment === "psu";
+  const lensUpgrade: Result["lensUpgrade"] =
+    diagnosis === "other"
+      ? {
+          status: "not-currently-eligible",
+          title: "Premium lens upgrade is not currently indicated",
+          detail: "The FREE premium lens upgrade applies to eligible cataract surgery patients. A specialist must first confirm that cataract surgery is appropriate for your condition.",
+        }
+      : needsDiagnosis
+        ? {
+            status: "evaluation",
+            title: "Diagnosis needed before upgrade eligibility",
+            detail: "Complete the FREE cataract evaluation first. If cataract surgery is advised, the team will then check your clinical suitability and payment-category offer eligibility.",
+          }
+        : payment === "cash"
+          ? {
+              status: "likely",
+              title: "Likely eligible for a FREE premium lens upgrade",
+              detail: "With a confirmed cataract and self-pay category, you can be considered for the promotional upgrade, subject to eye measurements, surgeon recommendation, and current offer terms.",
+            }
+          : payment === "insurance"
+            ? {
+                status: "verify",
+                title: "FREE upgrade eligibility requires policy verification",
+                detail: "Your cataract diagnosis supports clinical consideration. The cashless team will check insurer approval, package exclusions, and current promotional eligibility before confirming the upgrade at no extra cost.",
+              }
+            : panelPayment
+              ? {
+                  status: "verify",
+                  title: "FREE upgrade eligibility requires panel verification",
+                  detail: `Your confirmed cataract supports clinical consideration. The team will verify ${paymentOptions.find((p) => p.value === payment)?.label ?? "your panel"} package rules, authorisation, and current offer terms before confirming a no-cost premium lens upgrade.`,
+                }
+              : {
+                  status: "evaluation",
+                  title: "Premium lens upgrade eligibility needs review",
+                  detail: "The care team will review your diagnosis, eye measurements, and payment category before confirming the FREE upgrade.",
+                };
 
   // Diagnosis logic
   if (diagnosis === "confirmed") {
@@ -98,6 +142,7 @@ function evaluate(age: number, city: string, diagnosis: string, payment: string)
       status: "unlikely",
       title: "Specialist consultation recommended",
       reasons,
+      lensUpgrade,
       next: "Our surgeon will review your case and advise the best treatment path. Call or WhatsApp us to schedule.",
     };
   }
@@ -107,6 +152,7 @@ function evaluate(age: number, city: string, diagnosis: string, payment: string)
       status: "eligible",
       title: "You appear to be an excellent candidate",
       reasons,
+      lensUpgrade,
       next: "Book your FREE evaluation + robotic laser consultation this week. Slots fill quickly.",
     };
   }
@@ -116,6 +162,7 @@ function evaluate(age: number, city: string, diagnosis: string, payment: string)
       status: "likely",
       title: "Likely candidate — evaluation needed",
       reasons,
+      lensUpgrade,
       next: "Schedule a FREE comprehensive cataract evaluation to confirm your candidacy for robotic laser surgery.",
     };
   }
@@ -124,6 +171,7 @@ function evaluate(age: number, city: string, diagnosis: string, payment: string)
     status: "review",
     title: "Free evaluation recommended",
     reasons,
+    lensUpgrade,
     next: "Our cataract care coordinator will assess your details and guide you on the next steps.",
   };
 }
@@ -139,8 +187,9 @@ function buildWhatsAppMessage(age: number, city: string, diagnosis: string, paym
     `Diagnosis: ${diagLabel}`,
     `Payment / Coverage: ${payLabel}`,
     `Result: ${result.title}`,
+    `FREE Premium Lens Upgrade: ${result.lensUpgrade.title}`,
     "",
-    "Please confirm my candidacy and help me book a FREE evaluation.",
+    "Please confirm my robotic surgery candidacy, FREE premium lens upgrade eligibility, and help me book a FREE evaluation.",
   ];
   return lines.join("\n");
 }
@@ -406,6 +455,20 @@ export function RoboticEligibilityCheck() {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-4 rounded-lg border border-primary/30 bg-primary/5 p-3">
+                  <div className="flex items-start gap-2">
+                    {result.lensUpgrade.status === "likely" ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    ) : (
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    )}
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{result.lensUpgrade.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{result.lensUpgrade.detail}</p>
+                    </div>
+                  </div>
+                </div>
 
                 <div className="mt-4 rounded-lg border border-border bg-secondary/40 p-3 text-sm text-foreground">
                   <span className="font-medium">Next step: </span>
