@@ -23,6 +23,9 @@ import {
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
 import lensImg from "@/assets/premium-lens.jpg";
+import asphericIol from "@/assets/aspheric-iol.png.asset.json";
+import multifocalIol from "@/assets/multifocal-iol.png.asset.json";
+import edofIol from "@/assets/edof-iol.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -540,6 +543,7 @@ function Index() {
               {
                 title: "Standard Aspheric Lens",
                 sub: "Clear Distance Vision",
+                image: asphericIol.url,
                 points: [
                   "Excellent Visual Quality",
                   "Better Contrast",
@@ -551,6 +555,7 @@ function Index() {
                 title: "Multifocal / Trifocal Lens",
                 sub: "Near + Intermediate + Distance",
                 highlight: true,
+                image: multifocalIol.url,
                 points: [
                   "Reduced Dependence On Glasses",
                   "Reading, Mobile, Computer",
@@ -561,6 +566,7 @@ function Index() {
               {
                 title: "EDOF Lens",
                 sub: "Extended Depth Of Focus",
+                image: edofIol.url,
                 points: [
                   "Excellent Distance Vision",
                   "Strong Intermediate Vision",
@@ -587,7 +593,17 @@ function Index() {
                     Most Popular
                   </div>
                 )}
-                <CircleDot className="h-7 w-7 text-primary" />
+                <div className="flex items-center gap-3">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-secondary/60 ring-1 ring-border">
+                    <img
+                      src={c.image}
+                      alt={`${c.title} intraocular lens`}
+                      className="h-14 w-14 object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <CircleDot className="h-6 w-6 text-primary" />
+                </div>
                 <h3 className="mt-3 text-xl font-semibold text-foreground">{c.title}</h3>
                 <p className="text-sm text-muted-foreground">{c.sub}</p>
                 <ul className="mt-4 space-y-2">
