@@ -147,9 +147,17 @@ function CentrePage() {
               <h2 className="text-2xl font-semibold text-foreground">Meet the surgeon</h2>
               <div className="mt-4 rounded-2xl border border-border bg-card p-6">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                    <UserRound className="h-10 w-10" />
-                  </div>
+                  {centre.doctor.image ? (
+                    <img
+                      src={centre.doctor.image}
+                      alt={centre.doctor.name}
+                      className="h-32 w-32 shrink-0 rounded-2xl object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                      <UserRound className="h-10 w-10" />
+                    </div>
+                  )}
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">{centre.doctor.name}</h3>
                     <p className="text-sm font-medium text-primary">{centre.doctor.title}</p>

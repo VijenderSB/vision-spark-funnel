@@ -1,3 +1,5 @@
+import drVkTewari from "@/assets/dr-vk-tewari.png.asset.json";
+
 export type Location = {
   label: string;
   address: string;
@@ -11,6 +13,7 @@ export type Doctor = {
   qualifications: string;
   experience: string;
   bio: string;
+  image?: string;
 };
 
 export type Testimonial = {
@@ -138,11 +141,12 @@ export const centres: Record<string, Centre> = {
       },
     ],
     doctor: {
-      name: "Dr. Vinay Tewari",
+      name: "Dr. V. K. Tewari",
       title: "Founder & Chief Cataract Surgeon",
-      qualifications: "MBBS, MS, DNB (Ophthalmology)",
-      experience: "25+ years",
-      bio: "Dr. Tewari is widely regarded as one of NCR's leading phaco surgeons. His expertise spans premium IOLs, complex cataracts and refractive surgery, with a strong commitment to evidence-based, personalised care.",
+      qualifications: "MBBS, MS (Ophthalmology)",
+      experience: "30+ years",
+      bio: "Dr. V. K. Tewari is widely regarded as one of NCR's leading phaco surgeons. His expertise spans premium IOLs, complex cataracts and refractive surgery, with a strong commitment to evidence-based, personalised care.",
+      image: drVkTewari.url,
     },
     testimonials: [
       {
