@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import bannerImg from "@/assets/centre-banner.jpg";
 import { useState } from "react";
 import {
   ArrowLeft,
