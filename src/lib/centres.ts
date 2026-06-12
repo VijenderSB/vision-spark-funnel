@@ -1,4 +1,5 @@
 import drVkTewari from "@/assets/dr-vk-tewari.png.asset.json";
+import drPiyushKapur from "@/assets/dr-piyush-kapur.png.asset.json";
 
 export type Location = {
   label: string;
@@ -74,11 +75,12 @@ export const centres: Record<string, Centre> = {
       },
     ],
     doctor: {
-      name: "Dr. A. K. Grover",
+      name: "Dr. Piyush Kapur",
       title: "Director & Senior Cataract Surgeon",
-      qualifications: "MBBS, MS (Ophthalmology), FRCS",
-      experience: "30+ years",
-      bio: "Dr. Grover is a renowned cataract and oculoplasty surgeon with more than three decades of clinical experience. He has performed over 50,000 cataract surgeries and is a pioneer in premium IOL implantation in North India.",
+      qualifications: "MBBS, MS (Ophthalmology)",
+      experience: "25+ years",
+      bio: "Dr. Piyush Kapur is a leading cataract and refractive surgeon known for his expertise in premium IOL implantation and bladeless cataract surgery. He has performed thousands of successful procedures and is recognised for his patient-first approach and master-level surgical precision.",
+      image: drPiyushKapur.url,
     },
     testimonials: [
       {
