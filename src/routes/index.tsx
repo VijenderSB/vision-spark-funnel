@@ -580,7 +580,10 @@ function Index() {
                 }
               >
                 {c.highlight && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[var(--gradient-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[oklch(0.22_0.05_200)]">
+                  <div
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[oklch(0.22_0.05_200)] shadow-md"
+                    style={{ backgroundImage: "var(--gradient-gold)" }}
+                  >
                     Most Popular
                   </div>
                 )}
