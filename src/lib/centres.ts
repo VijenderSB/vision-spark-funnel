@@ -1,5 +1,6 @@
 import drVkTewari from "@/assets/dr-vk-tewari.png.asset.json";
 import drPiyushKapur from "@/assets/dr-piyush-kapur.png.asset.json";
+import drSanjayKhanna from "@/assets/dr-sanjay-khanna.png.asset.json";
 
 export type Location = {
   label: string;
@@ -204,11 +205,12 @@ export const centres: Record<string, Centre> = {
       },
     ],
     doctor: {
-      name: "Dr. Rajiv Khanna",
+      name: "Dr. Sanjay Khanna",
       title: "Director & Senior Cataract Surgeon",
       qualifications: "MBBS, MS (Ophthalmology)",
       experience: "28+ years",
-      bio: "Dr. Khanna is among the early adopters of femto-laser and robotic cataract surgery in Delhi. He has performed thousands of premium IOL implants and is known for his meticulous surgical technique and warm patient care.",
+      bio: "Dr. Sanjay Khanna is among the early adopters of femto-laser and robotic cataract surgery in Delhi. He has performed thousands of premium IOL implants and is known for his meticulous surgical technique and warm patient care.",
+      image: drSanjayKhanna.url,
     },
     testimonials: [
       {
