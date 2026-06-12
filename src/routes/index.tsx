@@ -18,6 +18,7 @@ import {
   Users,
   Star,
   Quote,
+  Building2,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
