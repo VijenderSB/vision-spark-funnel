@@ -23,6 +23,9 @@ import {
 import heroImg from "@/assets/hero-cataract.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
 import lensImg from "@/assets/premium-lens.jpg";
+import asphericIol from "@/assets/aspheric-iol.png.asset.json";
+import multifocalIol from "@/assets/multifocal-iol.png.asset.json";
+import edofIol from "@/assets/edof-iol.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
