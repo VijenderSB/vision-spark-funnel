@@ -124,6 +124,23 @@ export function Header() {
               Cashless Mediclaim
             </MobileLink>
 
+            <MobileLink
+              to="/lens-options"
+              active={isActive("/lens-options")}
+              onClick={() => setOpen(false)}
+            >
+              <Glasses className="h-4 w-4 text-muted-foreground" />
+              Lens Options
+            </MobileLink>
+
+            <MobileLink
+              to="/cataract-technologies"
+              active={isActive("/cataract-technologies")}
+              onClick={() => setOpen(false)}
+            >
+              <Microscope className="h-4 w-4 text-muted-foreground" />
+              Technology
+            </MobileLink>
           </div>
         </div>
       )}
