@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Building2, CheckCircle2, MapPin, Phone, Clock, Sparkles } from "lucide-react";
-import { centres } from "@/lib/centres";
+import { centres, type Centre } from "@/lib/centres";
 
 export const Route = createFileRoute("/centres/$slug")({
   head: ({ params }) => {
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/centres/$slug")({
 });
 
 function CentrePage() {
-  const { centre } = Route.useLoaderData();
+  const { centre } = Route.useLoaderData() as { centre: Centre };
 
   return (
     <main className="min-h-screen bg-background">
