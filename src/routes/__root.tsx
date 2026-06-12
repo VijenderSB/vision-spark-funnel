@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/Header";
 
 function NotFoundComponent() {
   return (
@@ -77,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "DrishtiCare — FREE Cataract Evaluation & Premium Lens Upgrade" },
+      { name: "description", content: "Advanced Robotic Laser Cataract Surgery. FREE evaluation + FREE Premium Lens upgrade for eligible patients. Cash, Insurance Cashless, CGHS, ECHS, DGEHS, PSU & Corporate panels supported." },
+      { name: "author", content: "DrishtiCare" },
+      { property: "og:title", content: "DrishtiCare — FREE Cataract Evaluation & Premium Lens Upgrade" },
+      { property: "og:description", content: "Robotic Assisted MICS cataract surgery. Free evaluation, free premium lens upgrade, insurance & panel assistance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@DrishtiCare" },
     ],
     links: [
       {
@@ -118,6 +119,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <Header />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
