@@ -594,25 +594,29 @@ function Index() {
                   </div>
                 )}
                 <div className="flex items-center gap-3">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-secondary/60 ring-1 ring-border">
+                  <CircleDot className="h-6 w-6 text-primary" />
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground">{c.title}</h3>
+                    <p className="text-sm text-muted-foreground">{c.sub}</p>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-4">
+                  <ul className="flex-1 space-y-2">
+                    {c.points.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm text-foreground">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 text-success" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-secondary/60 ring-1 ring-border">
                     <img
                       src={c.image}
                       alt={`${c.title} intraocular lens`}
-                      className="h-14 w-14 object-contain"
+                      className="h-20 w-20 object-contain"
                       loading="lazy"
                     />
                   </div>
-                  <CircleDot className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="mt-3 text-xl font-semibold text-foreground">{c.title}</h3>
-                <p className="text-sm text-muted-foreground">{c.sub}</p>
-                <ul className="mt-4 space-y-2">
-                  {c.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-sm text-foreground">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-success" /> {p}
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
