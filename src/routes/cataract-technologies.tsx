@@ -19,6 +19,7 @@ import {
   Target,
   Layers,
 } from "lucide-react";
+import { RoboticEligibilityCheck } from "@/components/RoboticEligibilityCheck";
 
 export const Route = createFileRoute("/cataract-technologies")({
   head: () => ({
