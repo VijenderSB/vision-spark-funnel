@@ -140,7 +140,7 @@ function buildWhatsAppMessage(age: number, city: string, diagnosis: string, paym
     `Payment / Coverage: ${payLabel}`,
     `Result: ${result.title}`,
     "",
-    "hire me"Please confirm my candidacy and help me book a FREE evaluation.",
+    "Please confirm my candidacy and help me book a FREE evaluation.",
   ];
   return lines.join("\n");
 }
