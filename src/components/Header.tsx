@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck } from "lucide-react";
+import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck, Glasses, Microscope } from "lucide-react";
 import { cityList } from "@/lib/cities";
 import { centreList } from "@/lib/centres";
 
@@ -54,6 +54,14 @@ export function Header() {
 
           <NavLink to="/cashless-mediclaim" active={isActive("/cashless-mediclaim")}>
             Cashless Mediclaim
+          </NavLink>
+
+          <NavLink to="/lens-options" active={isActive("/lens-options")}>
+            Lens Options
+          </NavLink>
+
+          <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>
+            Technology
           </NavLink>
         </nav>
 
@@ -116,6 +124,23 @@ export function Header() {
               Cashless Mediclaim
             </MobileLink>
 
+            <MobileLink
+              to="/lens-options"
+              active={isActive("/lens-options")}
+              onClick={() => setOpen(false)}
+            >
+              <Glasses className="h-4 w-4 text-muted-foreground" />
+              Lens Options
+            </MobileLink>
+
+            <MobileLink
+              to="/cataract-technologies"
+              active={isActive("/cataract-technologies")}
+              onClick={() => setOpen(false)}
+            >
+              <Microscope className="h-4 w-4 text-muted-foreground" />
+              Technology
+            </MobileLink>
           </div>
         </div>
       )}
