@@ -15,9 +15,15 @@ import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
+import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
+import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
+import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
+import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
+import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
 
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
@@ -49,6 +55,11 @@ const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   path: '/cashless-mediclaim',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutCataractRoute = AboutCataractRouteImport.update({
+  id: '/about-cataract',
+  path: '/about-cataract',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CityRoute = CityRouteImport.update({
   id: '/$city',
   path: '/$city',
@@ -59,22 +70,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AboutCataractRoute,
+} as any)
 const CentresSlugRoute = CentresSlugRouteImport.update({
   id: '/centres/$slug',
   path: '/centres/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutCataractTreatmentRoute = AboutCataractTreatmentRouteImport.update({
+  id: '/treatment',
+  path: '/treatment',
+  getParentRoute: () => AboutCataractRoute,
+} as any)
+const AboutCataractSymptomsRoute = AboutCataractSymptomsRouteImport.update({
+  id: '/symptoms',
+  path: '/symptoms',
+  getParentRoute: () => AboutCataractRoute,
+} as any)
+const AboutCataractDiagnosisRoute = AboutCataractDiagnosisRouteImport.update({
+  id: '/diagnosis',
+  path: '/diagnosis',
+  getParentRoute: () => AboutCataractRoute,
+} as any)
+const AboutCataractCausesRiskFactorsRoute =
+  AboutCataractCausesRiskFactorsRouteImport.update({
+    id: '/causes-risk-factors',
+    path: '/causes-risk-factors',
+    getParentRoute: () => AboutCataractRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/about-cataract': typeof AboutCataractRouteWithChildren
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
+  '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
+  '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/about-cataract/': typeof AboutCataractIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,32 +128,49 @@ export interface FileRoutesByTo {
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
+  '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
+  '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/about-cataract': typeof AboutCataractIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/about-cataract': typeof AboutCataractRouteWithChildren
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
+  '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
+  '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/about-cataract/': typeof AboutCataractIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/$city'
+    | '/about-cataract'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
     | '/lens-options'
     | '/privacy-policy'
     | '/terms-of-service'
+    | '/about-cataract/causes-risk-factors'
+    | '/about-cataract/diagnosis'
+    | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/about-cataract/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,23 +181,35 @@ export interface FileRouteTypes {
     | '/lens-options'
     | '/privacy-policy'
     | '/terms-of-service'
+    | '/about-cataract/causes-risk-factors'
+    | '/about-cataract/diagnosis'
+    | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/about-cataract'
   id:
     | '__root__'
     | '/'
     | '/$city'
+    | '/about-cataract'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
     | '/lens-options'
     | '/privacy-policy'
     | '/terms-of-service'
+    | '/about-cataract/causes-risk-factors'
+    | '/about-cataract/diagnosis'
+    | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/about-cataract/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CityRoute: typeof CityRoute
+  AboutCataractRoute: typeof AboutCataractRouteWithChildren
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -191,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CashlessMediclaimRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-cataract': {
+      id: '/about-cataract'
+      path: '/about-cataract'
+      fullPath: '/about-cataract'
+      preLoaderRoute: typeof AboutCataractRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$city': {
       id: '/$city'
       path: '/$city'
@@ -205,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-cataract/': {
+      id: '/about-cataract/'
+      path: '/'
+      fullPath: '/about-cataract/'
+      preLoaderRoute: typeof AboutCataractIndexRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
     '/centres/$slug': {
       id: '/centres/$slug'
       path: '/centres/$slug'
@@ -212,12 +298,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CentresSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-cataract/treatment': {
+      id: '/about-cataract/treatment'
+      path: '/treatment'
+      fullPath: '/about-cataract/treatment'
+      preLoaderRoute: typeof AboutCataractTreatmentRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
+    '/about-cataract/symptoms': {
+      id: '/about-cataract/symptoms'
+      path: '/symptoms'
+      fullPath: '/about-cataract/symptoms'
+      preLoaderRoute: typeof AboutCataractSymptomsRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
+    '/about-cataract/diagnosis': {
+      id: '/about-cataract/diagnosis'
+      path: '/diagnosis'
+      fullPath: '/about-cataract/diagnosis'
+      preLoaderRoute: typeof AboutCataractDiagnosisRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
+    '/about-cataract/causes-risk-factors': {
+      id: '/about-cataract/causes-risk-factors'
+      path: '/causes-risk-factors'
+      fullPath: '/about-cataract/causes-risk-factors'
+      preLoaderRoute: typeof AboutCataractCausesRiskFactorsRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
   }
 }
+
+interface AboutCataractRouteChildren {
+  AboutCataractCausesRiskFactorsRoute: typeof AboutCataractCausesRiskFactorsRoute
+  AboutCataractDiagnosisRoute: typeof AboutCataractDiagnosisRoute
+  AboutCataractSymptomsRoute: typeof AboutCataractSymptomsRoute
+  AboutCataractTreatmentRoute: typeof AboutCataractTreatmentRoute
+  AboutCataractIndexRoute: typeof AboutCataractIndexRoute
+}
+
+const AboutCataractRouteChildren: AboutCataractRouteChildren = {
+  AboutCataractCausesRiskFactorsRoute: AboutCataractCausesRiskFactorsRoute,
+  AboutCataractDiagnosisRoute: AboutCataractDiagnosisRoute,
+  AboutCataractSymptomsRoute: AboutCataractSymptomsRoute,
+  AboutCataractTreatmentRoute: AboutCataractTreatmentRoute,
+  AboutCataractIndexRoute: AboutCataractIndexRoute,
+}
+
+const AboutCataractRouteWithChildren = AboutCataractRoute._addFileChildren(
+  AboutCataractRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CityRoute: CityRoute,
+  AboutCataractRoute: AboutCataractRouteWithChildren,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
