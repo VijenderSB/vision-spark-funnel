@@ -456,6 +456,20 @@ export function RoboticEligibilityCheck() {
                   ))}
                 </ul>
 
+                <div className="mt-4 rounded-lg border border-primary/30 bg-primary/5 p-3">
+                  <div className="flex items-start gap-2">
+                    {result.lensUpgrade.status === "likely" ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    ) : (
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    )}
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{result.lensUpgrade.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{result.lensUpgrade.detail}</p>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="mt-4 rounded-lg border border-border bg-secondary/40 p-3 text-sm text-foreground">
                   <span className="font-medium">Next step: </span>
                   {result.next}
