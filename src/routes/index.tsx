@@ -920,19 +920,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-background py-10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Eye className="h-4 w-4" />
-            </div>
-            <span className="font-semibold text-foreground">Cataract Upgrade</span>
-            <span>· Treating Cataract with Premium Benefits</span>
-          </div>
-          <p>© {new Date().getFullYear()} Cataract Upgrade. All rights reserved.</p>
-        </div>
-      </footer>
 
       {/* Mobile sticky CTA */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 shadow-[var(--shadow-elevated)] backdrop-blur md:hidden">
