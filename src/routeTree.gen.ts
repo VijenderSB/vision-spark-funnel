@@ -20,6 +20,7 @@ import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
+import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
@@ -79,6 +80,11 @@ const CentresSlugRoute = CentresSlugRouteImport.update({
   path: '/centres/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutCataractTreatmentRoute = AboutCataractTreatmentRouteImport.update({
+  id: '/treatment',
+  path: '/treatment',
+  getParentRoute: () => AboutCataractRoute,
+} as any)
 const AboutCataractSymptomsRoute = AboutCataractSymptomsRouteImport.update({
   id: '/symptoms',
   path: '/symptoms',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/about-cataract': typeof AboutCataractIndexRoute
 }
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
+  '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
     | '/about-cataract/'
   fileRoutesByTo: FileRoutesByTo
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
     | '/about-cataract'
   id:
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
+    | '/about-cataract/treatment'
     | '/centres/$slug'
     | '/about-cataract/'
   fileRoutesById: FileRoutesById
@@ -286,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CentresSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about-cataract/treatment': {
+      id: '/about-cataract/treatment'
+      path: '/treatment'
+      fullPath: '/about-cataract/treatment'
+      preLoaderRoute: typeof AboutCataractTreatmentRouteImport
+      parentRoute: typeof AboutCataractRoute
+    }
     '/about-cataract/symptoms': {
       id: '/about-cataract/symptoms'
       path: '/symptoms'
@@ -314,6 +333,7 @@ interface AboutCataractRouteChildren {
   AboutCataractCausesRiskFactorsRoute: typeof AboutCataractCausesRiskFactorsRoute
   AboutCataractDiagnosisRoute: typeof AboutCataractDiagnosisRoute
   AboutCataractSymptomsRoute: typeof AboutCataractSymptomsRoute
+  AboutCataractTreatmentRoute: typeof AboutCataractTreatmentRoute
   AboutCataractIndexRoute: typeof AboutCataractIndexRoute
 }
 
@@ -321,6 +341,7 @@ const AboutCataractRouteChildren: AboutCataractRouteChildren = {
   AboutCataractCausesRiskFactorsRoute: AboutCataractCausesRiskFactorsRoute,
   AboutCataractDiagnosisRoute: AboutCataractDiagnosisRoute,
   AboutCataractSymptomsRoute: AboutCataractSymptomsRoute,
+  AboutCataractTreatmentRoute: AboutCataractTreatmentRoute,
   AboutCataractIndexRoute: AboutCataractIndexRoute,
 }
 

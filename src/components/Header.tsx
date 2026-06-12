@@ -1,3 +1,165 @@
+@@
+-import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck, Glasses, Microscope } from "lucide-react";
++import { Eye, ChevronDown, MapPin, Building2, Menu, X, BookOpen, Glasses, Microscope, ScanEye, Activity, CircleHelp, Stethoscope } from "lucide-react";
+@@
+           <NavLink to="/" active={isActive("/")}>
+             Home
+           </NavLink>
+ 
++          <Dropdown
++            label="About Cataract"
++            items={[
++              { to: "/about-cataract", label: "Cataract Overview", icon: BookOpen },
++              { to: "/about-cataract/symptoms", label: "Signs & Symptoms", icon: ScanEye },
++              { to: "/about-cataract/causes-risk-factors", label: "Causes & Risk Factors", icon: Activity },
++              { to: "/about-cataract/diagnosis", label: "Diagnosis & Tests", icon: CircleHelp },
++              { to: "/about-cataract/treatment", label: "Treatment & Surgery", icon: Stethoscope },
++            ]}
++          />
++
++          <NavLink to="/lens-options" active={isActive("/lens-options")}>
++            Lens Options
++          </NavLink>
++
++          <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>
++            Technologies
++          </NavLink>
++
+           <Dropdown
+-            label="Cities"
+-            items={cityList.map((c) => ({
+-              to: "/$city",
+-              params: { city: c.slug },
+-              label: c.name,
+-              icon: MapPin,
+-            }))}
+-          />
+-
+-          <Dropdown
+             label="Centres"
+             items={centreList.map((c) => ({
+               to: "/centres/$slug",
+@@
+             }))}
+           />
+ 
+-          <NavLink to="/cashless-mediclaim" active={isActive("/cashless-mediclaim")}>
+-            Cashless Mediclaim
+-          </NavLink>
+-
+-          <NavLink to="/lens-options" active={isActive("/lens-options")}>
+-            Lens Options
+-          </NavLink>
+-
+-          <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>
+-            Technology
+-          </NavLink>
++          <Dropdown
++            label="Cities"
++            items={cityList.map((c) => ({
++              to: "/$city",
++              params: { city: c.slug },
++              label: c.name,
++              icon: MapPin,
++            }))}
++          />
+@@
+             <MobileLink to="/" active={isActive("/")} onClick={() => setOpen(false)}>
+               Home
+             </MobileLink>
+ 
++            <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
++              About Cataract
++            </p>
++            {[
++              { to: "/about-cataract", label: "Cataract Overview", icon: BookOpen },
++              { to: "/about-cataract/symptoms", label: "Signs & Symptoms", icon: ScanEye },
++              { to: "/about-cataract/causes-risk-factors", label: "Causes & Risk Factors", icon: Activity },
++              { to: "/about-cataract/diagnosis", label: "Diagnosis & Tests", icon: CircleHelp },
++              { to: "/about-cataract/treatment", label: "Treatment & Surgery", icon: Stethoscope },
++            ].map((item) => (
++              <MobileLink key={item.to} to={item.to} active={isActive(item.to)} onClick={() => setOpen(false)}>
++                <item.icon className="h-4 w-4 text-muted-foreground" />
++                {item.label}
++              </MobileLink>
++            ))}
++
++            <MobileLink to="/lens-options" active={isActive("/lens-options")} onClick={() => setOpen(false)}>
++              <Glasses className="h-4 w-4 text-muted-foreground" />
++              Lens Options
++            </MobileLink>
++
++            <MobileLink to="/cataract-technologies" active={isActive("/cataract-technologies")} onClick={() => setOpen(false)}>
++              <Microscope className="h-4 w-4 text-muted-foreground" />
++              Technologies
++            </MobileLink>
++
+-            <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+-              Cities
+-            </p>
+-            {cityList.map((c) => (
+-              <MobileLink
+-                key={c.slug}
+-                to="/$city"
+-                params={{ city: c.slug }}
+-                active={isActive(`/${c.slug}/`)}
+-                onClick={() => setOpen(false)}
+-              >
+-                <MapPin className="h-4 w-4 text-muted-foreground" />
+-                {c.name}
+-              </MobileLink>
+-            ))}
+-
+             <p className="px-3 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+               Centres
+@@
+               </MobileLink>
+             ))}
+ 
+-            <MobileLink
+-              to="/cashless-mediclaim"
+-              active={isActive("/cashless-mediclaim")}
+-              onClick={() => setOpen(false)}
+-            >
+-              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+-              Cashless Mediclaim
+-            </MobileLink>
+-
+-            <MobileLink
+-              to="/lens-options"
+-              active={isActive("/lens-options")}
+-              onClick={() => setOpen(false)}
+-            >
+-              <Glasses className="h-4 w-4 text-muted-foreground" />
+-              Lens Options
+-            </MobileLink>
+-
+-            <MobileLink
+-              to="/cataract-technologies"
+-              active={isActive("/cataract-technologies")}
+-              onClick={() => setOpen(false)}
+-            >
+-              <Microscope className="h-4 w-4 text-muted-foreground" />
+-              Technology
+-            </MobileLink>
++            <p className="px-3 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cities</p>
++            {cityList.map((c) => (
++              <MobileLink key={c.slug} to="/$city" params={{ city: c.slug }} active={isActive(`/${c.slug}`)} onClick={() => setOpen(false)}>
++                <MapPin className="h-4 w-4 text-muted-foreground" />
++                {c.name}
++              </MobileLink>
++            ))}
+@@
+-  items,
++  items,
+ }: {
+   label: string;
+-  items: { to: string; params: Record<string, string>; label: string; icon: React.ElementType }[];
++  items: { to: string; params?: Record<string, string>; label: string; icon: React.ElementType }[];
+@@
+               key={item.label}
+               to={item.to}
+               params={item.params}
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Eye, ChevronDown, MapPin, Building2, Menu, X, ShieldCheck, Glasses, Microscope } from "lucide-react";
