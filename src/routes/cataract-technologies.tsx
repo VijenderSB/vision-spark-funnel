@@ -364,10 +364,12 @@ function CataractTechnologiesPage() {
               </table>
             </div>
           </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Robotic Laser Workflow */}
+    <RoboticEligibilityCheck />
+
+    {/* Robotic Laser Workflow */}
       <section id="workflow" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
