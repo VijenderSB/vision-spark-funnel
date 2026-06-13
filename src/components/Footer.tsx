@@ -24,10 +24,20 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Menu */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-foreground">Quick Links</h3>
+            <h3 className="mb-3 text-sm font-semibold text-foreground">Menu</h3>
             <ul className="space-y-2">
+              <li>
+                <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-cataract" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  About Cataract
+                </Link>
+              </li>
               <li>
                 <Link to="/lens-options" className="text-sm text-muted-foreground hover:text-foreground transition">
                   Lens Options
@@ -35,7 +45,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/cataract-technologies" className="text-sm text-muted-foreground hover:text-foreground transition">
-                  Technology
+                  Technologies
                 </Link>
               </li>
               <li>
@@ -46,7 +56,39 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* About Cataract */}
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-foreground">About Cataract</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/about-cataract" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Cataract Overview
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-cataract/symptoms" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Signs & Symptoms
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-cataract/causes-risk-factors" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Causes & Risk Factors
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-cataract/diagnosis" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Diagnosis & Tests
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-cataract/treatment" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Treatment & Surgery
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal & Contact */}
           <div>
             <h3 className="mb-3 text-sm font-semibold text-foreground">Legal</h3>
             <ul className="space-y-2">
@@ -66,11 +108,8 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
 
-          {/* Contact */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-foreground">Contact</h3>
+            <h3 className="mb-3 mt-6 text-sm font-semibold text-foreground">Contact</h3>
             <ul className="space-y-2">
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
