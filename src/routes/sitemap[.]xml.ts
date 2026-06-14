@@ -1,0 +1,71 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type {} from "@tanstack/react-start";
+import { centreList } from "@/lib/centres";
+import { cityList } from "@/lib/cities";
+import { microLocationList } from "@/lib/micro-locations";
+import { SITE_URL } from "@/lib/seo";
+
+type SitemapEntry = {
+  path: string;
+  changefreq: "weekly" | "monthly" | "yearly";
+  priority: string;
+};
+
+const staticEntries: SitemapEntry[] = [
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/about-cataract", changefreq: "monthly", priority: "0.9" },
+  { path: "/about-cataract/symptoms", changefreq: "monthly", priority: "0.8" },
+  { path: "/about-cataract/causes-risk-factors", changefreq: "monthly", priority: "0.8" },
+  { path: "/about-cataract/diagnosis", changefreq: "monthly", priority: "0.8" },
+  { path: "/about-cataract/treatment", changefreq: "monthly", priority: "0.8" },
+  { path: "/lens-options", changefreq: "monthly", priority: "0.9" },
+  { path: "/cataract-technologies", changefreq: "monthly", priority: "0.9" },
+  { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
+  { path: "/privacy-policy", changefreq: "yearly", priority: "0.2" },
+  { path: "/terms-of-service", changefreq: "yearly", priority: "0.2" },
+  { path: "/disclaimer", changefreq: "yearly", priority: "0.2" },
+];
+
+function escapeXml(value: string) {
+  return value.replace(/[<>&'\"]/g, (character) => {
+    const entities: Record<string, string> = {
+      "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;",
+    };
+    return entities[character] ?? character;
+  });
+}
+
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const entries = [
+          ...staticEntries,
+          ...cityList.map((city) => ({ path: `/${city.slug}`, changefreq: "weekly" as const, priority: "0.8" })),
+          ...centreList.map((centre) => ({ path: `/centres/${centre.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+          ...microLocationList.map((location) => ({ path: `/locations/${location.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+        ];
+        const urls = entries.map((entry) => [
+          "  <url>",
+          `    <loc>${escapeXml(`${SITE_URL}${entry.path}`)}</loc>`,
+          `    <changefreq>${entry.changefreq}</changefreq>`,
+          `    <priority>${entry.priority}</priority>`,
+          "  </url>",
+        ].join("\n"));
+        const xml = [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          ...urls,
+          "</urlset>",
+        ].join("\n");
+
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600, s-maxage=3600",
+          },
+        });
+      },
+    },
+  },
+});
