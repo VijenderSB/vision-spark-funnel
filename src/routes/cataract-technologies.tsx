@@ -22,7 +22,7 @@ import {
 import { RoboticEligibilityCheck } from "@/components/RoboticEligibilityCheck";
 import { pageMeta } from "@/lib/seo";
 import { PageBanner } from "@/components/PageBanner";
-import bannerImage from "@/assets/banner-cataract-technology.jpg";
+import bannerAsset from "@/assets/banner-cataract-technology.png.asset.json";
 
 export const Route = createFileRoute("/cataract-technologies")({
   head: () => pageMeta(
