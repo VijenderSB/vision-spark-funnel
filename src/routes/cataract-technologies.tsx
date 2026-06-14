@@ -189,7 +189,7 @@ function CataractTechnologiesPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <PageBanner image={bannerImage} alt="Advanced cataract surgery technology" maxWidth="max-w-5xl">
+      <PageBanner image={bannerAsset.url} alt="Advanced cataract surgery technology" maxWidth="max-w-5xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
             <Microscope className="h-3.5 w-3.5 text-accent" />
             Next-Generation Cataract Care
