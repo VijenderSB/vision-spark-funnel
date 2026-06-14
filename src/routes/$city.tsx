@@ -9,7 +9,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import bannerImg from "@/assets/centre-banner.jpg";
+import bannerAsset from "@/assets/centre-banner.png.asset.json";
 import { cities, getCityCentres, type City } from "@/lib/cities";
 import type { Centre } from "@/lib/centres";
 import { absoluteUrl } from "@/lib/seo";
@@ -103,7 +103,7 @@ function CityPage() {
             </div>
             <div className="w-full shrink-0 overflow-hidden rounded-2xl lg:w-[420px]">
               <img
-                src={bannerImg}
+                src={bannerAsset.url}
                 alt={`Cataract surgery in ${city.name}`}
                 className="h-48 w-full object-cover sm:h-56 lg:h-48"
                 width={1344}
