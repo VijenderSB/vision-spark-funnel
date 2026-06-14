@@ -13,6 +13,7 @@ import {
   Layers3,
 } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
+import { iolManufacturers } from "@/lib/iol-catalogue";
 
 export const Route = createFileRoute("/lens-options")({
   head: () => pageMeta(
@@ -358,11 +359,15 @@ function LensOptionsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {iolBrands.map((lens) => (
-                    <tr key={lens.manufacturer} className="border-b border-border align-top last:border-b-0">
+                  {iolManufacturers.map((lens) => (
+                    <tr key={lens.slug} className="border-b border-border align-top last:border-b-0">
                       <td className="w-60 px-5 py-5">
-                        <p className="font-semibold text-foreground">{lens.manufacturer}</p>
-                        <p className="mt-1 leading-relaxed text-muted-foreground">{lens.brands}</p>
+                        <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: lens.slug }} className="font-semibold text-foreground transition hover:text-primary">{lens.name}</Link>
+                        <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 leading-relaxed">
+                          {lens.brands.map((brand, index) => (
+                            <span key={brand.slug}><Link to="/iol-brands/$brand" params={{ brand: brand.slug }} className="text-muted-foreground transition hover:text-primary hover:underline">{brand.name}</Link>{index < lens.brands.length - 1 ? <span className="text-muted-foreground">,</span> : null}</span>
+                          ))}
+                        </div>
                       </td>
                       <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.types}</td>
                       <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.material}</td>
