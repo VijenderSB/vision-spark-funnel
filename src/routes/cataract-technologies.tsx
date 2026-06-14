@@ -20,30 +20,14 @@ import {
   Layers,
 } from "lucide-react";
 import { RoboticEligibilityCheck } from "@/components/RoboticEligibilityCheck";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/cataract-technologies")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Advanced Cataract Surgery Technology — Robotic Laser & FLACS",
-      },
-      {
-        name: "description",
-        content:
-          "Explore robotic laser-assisted cataract surgery (FLACS), phacoemulsification, advanced diagnostics and safety protocols. See what to expect before, during and after your procedure.",
-      },
-      {
-        property: "og:title",
-        content: "Advanced Cataract Surgery Technology — Robotic Laser & FLACS",
-      },
-      {
-        property: "og:description",
-        content:
-          "Learn how femtosecond laser and robotic automation deliver safer, more precise cataract outcomes.",
-      },
-    ],
-  }),
+  head: () => pageMeta(
+    "Cataract Surgery Technology: Laser & FLACS",
+    "Explore robotic laser-assisted cataract surgery, FLACS, phacoemulsification, advanced diagnostics and procedure safety protocols.",
+    "/cataract-technologies",
+  ),
   component: CataractTechnologiesPage,
 });
 

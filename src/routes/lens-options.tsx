@@ -12,29 +12,14 @@ import {
   Infinity,
   Layers3,
 } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/lens-options")({
-  head: () => ({
-    meta: [
-      {
-        title: "Lens (IOL) Options for Cataract Surgery — Cataract Upgrade",
-      },
-      {
-        name: "description",
-        content:
-          "Compare Monofocal, Multifocal, Trifocal, EDOF and Toric intraocular lenses. Learn which premium IOL suits your vision goals and check eligibility for a free premium lens upgrade.",
-      },
-      {
-        property: "og:title",
-        content: "Lens (IOL) Options for Cataract Surgery — Cataract Upgrade",
-      },
-      {
-        property: "og:description",
-        content:
-          "Compare premium intraocular lenses and find out if you qualify for a free IOL upgrade.",
-      },
-    ],
-  }),
+  head: () => pageMeta(
+    "Cataract Lens (IOL) Options & Brands",
+    "Compare monofocal, multifocal, trifocal, EDOF and toric IOL brands, materials, features and benefits for cataract surgery.",
+    "/lens-options",
+  ),
   component: LensOptionsPage,
 });
 

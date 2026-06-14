@@ -1,12 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy | Cataract Upgrade" },
-      { name: "description", content: "Privacy Policy for Cataract Upgrade." },
-    ],
-  }),
+  head: () => pageMeta("Privacy Policy | Cataract Upgrade", "Learn how Cataract Upgrade collects, uses and protects information submitted through this website.", "/privacy-policy"),
   component: PrivacyPolicyPage,
 });
 

@@ -27,6 +27,7 @@ const lensImg = lensAsset.url;
 import asphericIol from "@/assets/aspheric-iol.png.asset.json";
 import multifocalIol from "@/assets/multifocal-iol.png.asset.json";
 import edofIol from "@/assets/edof-iol.png.asset.json";
+import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,7 +44,23 @@ export const Route = createFileRoute("/")({
         content:
           "Robotic Assisted MICS cataract surgery. Free evaluation, free premium lens upgrade, insurance & panel assistance.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/") },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "FREE Cataract Evaluation + Premium Lens Upgrade" },
+      { name: "twitter:description", content: "Robotic-assisted cataract surgery with free evaluation and premium lens upgrade for eligible patients." },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Cataract Upgrade",
+        url: absoluteUrl("/"),
+        description: "Cataract evaluation, advanced surgery, premium IOL guidance and cashless assistance across Delhi NCR.",
+      }),
+    }],
   }),
   component: Index,
 });
