@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageMeta } from "@/lib/seo";
+import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () => pageMeta("Medical Disclaimer | Cataract Upgrade", "Important limitations of the general medical information, eligibility tools and treatment claims on Cataract Upgrade.", "/disclaimer"),
@@ -8,11 +9,9 @@ export const Route = createFileRoute("/disclaimer")({
 
 function DisclaimerPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">Disclaimer</h1>
-      <p className="mt-4 text-muted-foreground">
-        The information contained on the Cataract Upgrade website is for general informational purposes only.
-      </p>
+    <main>
+      <LegalPageBanner title="Disclaimer" introduction="The information contained on the Cataract Upgrade website is for general informational purposes only." />
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Not Medical Advice</h2>
@@ -41,6 +40,7 @@ function DisclaimerPage() {
           While we strive to keep the information up to date and correct, we make no representations or warranties of any kind about the completeness, accuracy, or reliability of the information on this website.
         </p>
       </section>
-    </div>
+      </div>
+    </main>
   );
 }

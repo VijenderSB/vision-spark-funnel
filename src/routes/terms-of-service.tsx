@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageMeta } from "@/lib/seo";
+import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/terms-of-service")({
   head: () => pageMeta("Terms of Service | Cataract Upgrade", "Read the terms governing use of Cataract Upgrade, including medical information and treatment eligibility conditions.", "/terms-of-service"),
@@ -8,11 +9,9 @@ export const Route = createFileRoute("/terms-of-service")({
 
 function TermsOfServicePage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">Terms of Service</h1>
-      <p className="mt-4 text-muted-foreground">
-        Please read these Terms of Service carefully before using the Cataract Upgrade website.
-      </p>
+    <main>
+      <LegalPageBanner title="Terms of Service" introduction="Please read these Terms of Service carefully before using the Cataract Upgrade website." />
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Medical Disclaimer</h2>
@@ -41,6 +40,7 @@ function TermsOfServicePage() {
           If you have any questions about these Terms, please contact us at info@cataractupgrade.com.
         </p>
       </section>
-    </div>
+      </div>
+    </main>
   );
 }
