@@ -360,7 +360,7 @@ function LensOptionsPage() {
                 </thead>
                 <tbody>
                   {iolManufacturers.map((lens) => (
-                    <tr key={lens.manufacturer} className="border-b border-border align-top last:border-b-0">
+                    <tr key={lens.slug} className="border-b border-border align-top last:border-b-0">
                       <td className="w-60 px-5 py-5">
                         <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: lens.slug }} className="font-semibold text-foreground transition hover:text-primary">{lens.name}</Link>
                         <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 leading-relaxed">
