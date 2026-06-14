@@ -21,6 +21,8 @@ import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
+import { Route as IolManufacturersManufacturerRouteImport } from './routes/iol-manufacturers.$manufacturer'
+import { Route as IolBrandsBrandRouteImport } from './routes/iol-brands.$brand'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
@@ -87,6 +89,17 @@ const LocationsLocationRoute = LocationsLocationRouteImport.update({
   path: '/locations/$location',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IolManufacturersManufacturerRoute =
+  IolManufacturersManufacturerRouteImport.update({
+    id: '/iol-manufacturers/$manufacturer',
+    path: '/iol-manufacturers/$manufacturer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IolBrandsBrandRoute = IolBrandsBrandRouteImport.update({
+  id: '/iol-brands/$brand',
+  path: '/iol-brands/$brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CentresSlugRoute = CentresSlugRouteImport.update({
   id: '/centres/$slug',
   path: '/centres/$slug',
@@ -130,6 +143,8 @@ export interface FileRoutesByFullPath {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/iol-brands/$brand': typeof IolBrandsBrandRoute
+  '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
@@ -148,6 +163,8 @@ export interface FileRoutesByTo {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/iol-brands/$brand': typeof IolBrandsBrandRoute
+  '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract': typeof AboutCataractIndexRoute
 }
@@ -168,6 +185,8 @@ export interface FileRoutesById {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/iol-brands/$brand': typeof IolBrandsBrandRoute
+  '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
@@ -189,6 +208,8 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/iol-brands/$brand'
+    | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
   fileRoutesByTo: FileRoutesByTo
@@ -207,6 +228,8 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/iol-brands/$brand'
+    | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract'
   id:
@@ -226,6 +249,8 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/iol-brands/$brand'
+    | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
   fileRoutesById: FileRoutesById
@@ -242,6 +267,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   CentresSlugRoute: typeof CentresSlugRoute
+  IolBrandsBrandRoute: typeof IolBrandsBrandRoute
+  IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
 }
 
@@ -331,6 +358,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsLocationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/iol-manufacturers/$manufacturer': {
+      id: '/iol-manufacturers/$manufacturer'
+      path: '/iol-manufacturers/$manufacturer'
+      fullPath: '/iol-manufacturers/$manufacturer'
+      preLoaderRoute: typeof IolManufacturersManufacturerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iol-brands/$brand': {
+      id: '/iol-brands/$brand'
+      path: '/iol-brands/$brand'
+      fullPath: '/iol-brands/$brand'
+      preLoaderRoute: typeof IolBrandsBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/centres/$slug': {
       id: '/centres/$slug'
       path: '/centres/$slug'
@@ -401,6 +442,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   CentresSlugRoute: CentresSlugRoute,
+  IolBrandsBrandRoute: IolBrandsBrandRoute,
+  IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,
   LocationsLocationRoute: LocationsLocationRoute,
 }
 export const routeTree = rootRouteImport

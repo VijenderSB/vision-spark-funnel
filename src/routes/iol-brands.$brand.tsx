@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, Focus, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { iolBrandMap } from "@/lib/iol-catalogue";
+import { iolBrandMap, type IolBrand } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/iol-brands/$brand")({
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/iol-brands/$brand")({
 function BrandPage() {
   const { brand } = Route.useLoaderData();
   const manufacturer = brand.manufacturer;
-  const relatedBrands = manufacturer.brands.filter((item) => item.slug !== brand.slug);
+  const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
   return (
     <main className="min-h-screen bg-background">
       <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
@@ -49,7 +49,7 @@ function BrandPage() {
 
         <div className="mt-12 border-t border-border pt-10"><h2 className="text-2xl font-semibold text-foreground">Who may consider {brand.name}?</h2><p className="mt-3 leading-relaxed text-muted-foreground">This {brand.type.toLowerCase()} lens may be discussed when its visual range and optical profile match the patient's daily activities, spectacle goals and eye health. A cataract surgeon must confirm suitability after corneal measurements, retinal evaluation and biometry.</p></div>
 
-        {relatedBrands.length > 0 && <div className="mt-12"><h2 className="text-2xl font-semibold text-foreground">Other {manufacturer.name} IOL brands</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedBrands.map((item) => <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group rounded-xl border border-border bg-card p-5 transition hover:border-primary/50"><p className="font-semibold text-foreground">{item.name}</p><p className="mt-1 text-sm text-muted-foreground">{item.type}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View details <ArrowRight className="h-4 w-4" /></span></Link>)}</div></div>}
+        {relatedBrands.length > 0 && <div className="mt-12"><h2 className="text-2xl font-semibold text-foreground">Other {manufacturer.name} IOL brands</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedBrands.map((item: IolBrand) => <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group rounded-xl border border-border bg-card p-5 transition hover:border-primary/50"><p className="font-semibold text-foreground">{item.name}</p><p className="mt-1 text-sm text-muted-foreground">{item.type}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View details <ArrowRight className="h-4 w-4" /></span></Link>)}</div></div>}
 
         <div className="mt-12 rounded-2xl bg-secondary p-6 sm:flex sm:items-center sm:justify-between"><div><h2 className="text-xl font-semibold text-foreground">Compare before choosing</h2><p className="mt-1 text-sm text-muted-foreground">Review monofocal, EDOF, multifocal, trifocal and toric options with a surgeon.</p></div><Button asChild className="mt-4 sm:mt-0"><Link to="/lens-options">Compare IOL types</Link></Button></div>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">This page provides general educational information, not a prescription or guarantee of visual outcome. Availability and specifications may change. Brand names belong to their respective owners.</p>
