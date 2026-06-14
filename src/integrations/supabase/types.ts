@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      iol_price_enquiries: {
+        Row: {
+          age: number
+          city: string
+          created_at: string
+          id: string
+          iol_context: string
+          mobile: string
+          patient_name: string
+          payment_category: string
+          request_fingerprint: string
+          source_path: string
+          updated_at: string
+        }
+        Insert: {
+          age: number
+          city: string
+          created_at?: string
+          id?: string
+          iol_context: string
+          mobile: string
+          patient_name: string
+          payment_category: string
+          request_fingerprint: string
+          source_path: string
+          updated_at?: string
+        }
+        Update: {
+          age?: number
+          city?: string
+          created_at?: string
+          id?: string
+          iol_context?: string
+          mobile?: string
+          patient_name?: string
+          payment_category?: string
+          request_fingerprint?: string
+          source_path?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
