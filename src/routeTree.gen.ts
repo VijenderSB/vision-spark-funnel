@@ -19,6 +19,7 @@ import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
+import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
@@ -75,6 +76,11 @@ const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AboutCataractRoute,
 } as any)
+const LocationsLocationRoute = LocationsLocationRouteImport.update({
+  id: '/locations/$location',
+  path: '/locations/$location',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CentresSlugRoute = CentresSlugRouteImport.update({
   id: '/centres/$slug',
   path: '/centres/$slug',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract': typeof AboutCataractIndexRoute
 }
 export interface FileRoutesById {
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/locations/$location'
     | '/about-cataract/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/locations/$location'
     | '/about-cataract'
   id:
     | '__root__'
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/locations/$location'
     | '/about-cataract/'
   fileRoutesById: FileRoutesById
 }
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   CentresSlugRoute: typeof CentresSlugRoute
+  LocationsLocationRoute: typeof LocationsLocationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -291,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutCataractIndexRouteImport
       parentRoute: typeof AboutCataractRoute
     }
+    '/locations/$location': {
+      id: '/locations/$location'
+      path: '/locations/$location'
+      fullPath: '/locations/$location'
+      preLoaderRoute: typeof LocationsLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/centres/$slug': {
       id: '/centres/$slug'
       path: '/centres/$slug'
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   CentresSlugRoute: CentresSlugRoute,
+  LocationsLocationRoute: LocationsLocationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -4,6 +4,7 @@ import { Activity, BookOpen, Building2, ChevronDown, CircleHelp, Eye, Glasses, M
 import { Button } from "@/components/ui/button";
 import { cityList } from "@/lib/cities";
 import { centreList } from "@/lib/centres";
+import { microLocationGroups } from "@/lib/micro-locations";
 
 const cataractItems = [
   { to: "/about-cataract", label: "Cataract Overview", icon: BookOpen },
@@ -35,7 +36,7 @@ export function Header() {
           <NavLink to="/lens-options" active={isActive("/lens-options")}>Lens Options</NavLink>
           <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>Technologies</NavLink>
           <Dropdown label="Centres" items={centreList.map((centre) => ({ to: "/centres/$slug", params: { slug: centre.slug }, label: centre.name, icon: Building2 }))} />
-          <Dropdown label="Cities" items={cityList.map((city) => ({ to: "/$city", params: { city: city.slug }, label: city.name, icon: MapPin }))} />
+          <CitiesDropdown />
         </nav>
 
         <Button variant="ghost" size="icon" onClick={() => setOpen((value) => !value)} className="md:hidden" aria-label="Toggle menu">
@@ -62,6 +63,10 @@ export function Header() {
             <MenuHeading>Cities</MenuHeading>
             {cityList.map((city) => (
               <MobileLink key={city.slug} to="/$city" params={{ city: city.slug }} active={isActive(`/${city.slug}`)} onClick={() => setOpen(false)}><MapPin className="h-4 w-4 text-muted-foreground" />{city.name}</MobileLink>
+            ))}
+            <MenuHeading>Delhi locations</MenuHeading>
+            {microLocationGroups.flatMap((group) => group.locations).map((location) => (
+              <MobileLink key={location.slug} to="/locations/$location" params={{ location: location.slug }} active={isActive(`/locations/${location.slug}`)} onClick={() => setOpen(false)}><MapPin className="h-4 w-4 text-muted-foreground" />{location.name}</MobileLink>
             ))}
           </nav>
         </div>
@@ -94,6 +99,43 @@ function Dropdown({ label, items }: { label: string; items: MenuItem[] }) {
               <item.icon className="h-4 w-4 shrink-0 text-muted-foreground" />{item.label}
             </Link>
           ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CitiesDropdown() {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative" onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}>
+      <Button variant="ghost" onClick={() => setShow((value) => !value)} className="gap-1 text-muted-foreground hover:text-foreground">
+        Cities<ChevronDown className={`transition-transform ${show ? "rotate-180" : ""}`} />
+      </Button>
+      {show && (
+        <div className="fixed left-1/2 top-[64px] z-50 w-[min(1100px,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-elevated)]">
+          <div className="grid gap-x-8 gap-y-7 lg:grid-cols-3">
+            {microLocationGroups.map((group) => (
+              <div key={group.zone}>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">{group.zone}</p>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                  {group.locations.map((location) => (
+                    <Link key={location.slug} to="/locations/$location" params={{ location: location.slug }} className="text-sm text-muted-foreground transition hover:text-foreground">
+                      {location.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">NCR</p>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                {cityList.filter((city) => city.slug !== "delhi").map((city) => (
+                  <Link key={city.slug} to="/$city" params={{ city: city.slug }} className="text-sm text-muted-foreground transition hover:text-foreground">{city.name}</Link>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>
