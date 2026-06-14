@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import legalBanner from "@/assets/banner-legal.jpg";
 
 type PageBannerProps = {
   image: string;
@@ -27,5 +28,3 @@ export function LegalPageBanner({ title, introduction }: { title: string; introd
     </PageBanner>
   );
 }
-
-import legalBanner from "@/assets/banner-legal.jpg";
