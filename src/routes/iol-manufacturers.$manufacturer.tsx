@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { iolManufacturerMap, type IolManufacturer } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
-import { iolManufacturerBanner } from "@/lib/iol-banners";
+import { getIolManufacturerBanner } from "@/lib/iol-banners";
 
 export const Route = createFileRoute("/iol-manufacturers/$manufacturer")({
   head: ({ params }) => {
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/iol-manufacturers/$manufacturer")({
   loader: ({ params }) => {
     const manufacturer = iolManufacturerMap[params.manufacturer];
     if (!manufacturer) throw notFound();
-    return { manufacturer };
+    return { manufacturer, bannerImage: getIolManufacturerBanner() };
   },
   component: ManufacturerPage,
   notFoundComponent: () => <NotFound label="Manufacturer" />,
@@ -38,11 +38,11 @@ export const Route = createFileRoute("/iol-manufacturers/$manufacturer")({
 });
 
 function ManufacturerPage() {
-  const { manufacturer } = Route.useLoaderData() as { manufacturer: IolManufacturer };
+  const { manufacturer, bannerImage } = Route.useLoaderData() as { manufacturer: IolManufacturer; bannerImage: string };
   return (
     <main className="min-h-screen bg-background">
       <section className="relative isolate overflow-hidden border-b border-border bg-primary">
-        <img src={iolManufacturerBanner} alt="Intraocular lens research and manufacturing" width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <img src={bannerImage} alt="Intraocular lens research and manufacturing" width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>

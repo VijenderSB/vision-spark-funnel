@@ -21,7 +21,7 @@ export const Route = createFileRoute("/iol-brands/$brand")({
   loader: ({ params }) => {
     const brand = iolBrandMap[params.brand];
     if (!brand) throw notFound();
-    return { brand };
+    return { brand, bannerImage: getIolBrandBanner(brand.type) };
   },
   component: BrandPage,
   notFoundComponent: () => <main className="mx-auto max-w-3xl px-6 py-24 text-center"><h1 className="text-3xl font-bold text-foreground">IOL brand not found</h1><Link to="/lens-options" className="mt-6 inline-block text-primary underline">Browse lens options</Link></main>,
@@ -29,10 +29,9 @@ export const Route = createFileRoute("/iol-brands/$brand")({
 });
 
 function BrandPage() {
-  const { brand } = Route.useLoaderData();
+  const { brand, bannerImage } = Route.useLoaderData();
   const manufacturer = brand.manufacturer;
   const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
-  const bannerImage = getIolBrandBanner(brand.type);
   return (
     <main className="min-h-screen bg-background">
       <section className="relative isolate overflow-hidden border-b border-border bg-primary">
