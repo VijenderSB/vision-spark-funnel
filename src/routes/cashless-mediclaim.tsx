@@ -40,10 +40,10 @@ const insurerGroups = [
     title: "General insurers offering health cover",
     description: "General insurance companies with individual, family, group or specialised health policies.",
     names: [
-      "ACKO General Insurance",
-      "Bajaj Allianz General Insurance",
+      "Acko General Insurance",
+      "Bajaj General Insurance",
       "Cholamandalam MS General Insurance",
-      "Future Generali India Insurance",
+      "Generali Central Insurance",
       "Go Digit General Insurance",
       "HDFC ERGO General Insurance",
       "ICICI Lombard General Insurance",
@@ -229,6 +229,9 @@ function CashlessMediclaimPage() {
             <p className="font-semibold text-foreground">Important coverage note</p>
             <p className="mt-1">
               Listing an insurer or scheme does not guarantee cashless service at every centre. Hospital network status, TPA assignment, waiting periods, cataract sub-limits, co-pay, room eligibility, lens category and pre-authorisation rules vary by policy and may change. Please share your current policy card and schedule of benefits with our insurance desk for confirmation before admission.
+            </p>
+            <p className="mt-2">
+              Insurer names follow the current IRDAI registered-entity lists; Bajaj General was formerly Bajaj Allianz General, and Generali Central was formerly Future Generali India Insurance.
             </p>
           </div>
         </div>
