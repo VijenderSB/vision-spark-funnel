@@ -9,7 +9,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import bannerImg from "@/assets/centre-banner.jpg";
+import bannerAsset from "@/assets/centre-banner.png.asset.json";
 import { cities, getCityCentres, type City } from "@/lib/cities";
 import type { Centre } from "@/lib/centres";
 import { absoluteUrl } from "@/lib/seo";
