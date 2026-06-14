@@ -102,7 +102,7 @@ function MicroLocationPage() {
               <a href="tel:+919999999999"><Phone className="h-4 w-4" /> Book FREE evaluation</a>
             </Button>
           </div>
-          <img src={bannerImg} alt={`Cataract care near ${location.name}`} className="h-56 w-full rounded-2xl object-cover" width={1344} height={512} />
+          <img src={bannerAsset.url} alt={`Cataract care near ${location.name}`} className="h-56 w-full rounded-2xl object-cover" width={1344} height={512} />
         </div>
       </section>
 
