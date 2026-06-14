@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
 import { pageMeta } from "@/lib/seo";
+import bannerImage from "@/assets/banner-cataract-symptoms.jpg";
 
 export const Route = createFileRoute("/about-cataract/symptoms")({
   head: () => pageMeta("Cataract Signs and Symptoms", "Learn common cataract symptoms including cloudy vision, glare, halos, faded colours and frequent prescription changes.", "/about-cataract/symptoms"),
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/about-cataract/symptoms")({
 function CataractSymptomsPage() {
   return (
     <CataractGuidePage
+      bannerImage={bannerImage}
+      bannerAlt="Night driving glare and halos caused by cataracts"
       eyebrow="Recognising visual changes"
       title="Signs and symptoms of cataract"
       introduction="Cataract symptoms are often painless and gradual. Because the brain adapts to slow changes, people may not realise how much clarity they have lost until reading, night driving or recognising faces becomes difficult."

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
 import { pageMeta } from "@/lib/seo";
+import bannerImage from "@/assets/banner-cataract-overview.jpg";
 
 export const Route = createFileRoute("/about-cataract/")({
   head: () => pageMeta(
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/about-cataract/")({
 function CataractOverviewPage() {
   return (
     <CataractGuidePage
+      bannerImage={bannerImage}
+      bannerAlt="Cataract clouding and clear vision illustration"
       eyebrow="Patient education guide"
       title="What is a cataract?"
       introduction="A cataract is a clouding of the eye's natural lens. It usually develops gradually, making vision hazy, colours less vivid and everyday activities such as reading or driving more difficult. Cataracts are common and can be treated effectively when they begin to affect daily life."

@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { RoboticEligibilityCheck } from "@/components/RoboticEligibilityCheck";
 import { pageMeta } from "@/lib/seo";
+import { PageBanner } from "@/components/PageBanner";
+import bannerImage from "@/assets/banner-cataract-technology.jpg";
 
 export const Route = createFileRoute("/cataract-technologies")({
   head: () => pageMeta(
@@ -187,16 +189,15 @@ function CataractTechnologiesPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b border-border/60 bg-gradient-to-b from-secondary/40 to-background">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-            <Microscope className="h-3.5 w-3.5 text-primary" />
+      <PageBanner image={bannerImage} alt="Advanced cataract surgery technology" maxWidth="max-w-5xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <Microscope className="h-3.5 w-3.5 text-accent" />
             Next-Generation Cataract Care
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
             Advanced Cataract Surgery Technology
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
             From bladeless femtosecond lasers to robotic image-guidance, discover
             how modern cataract surgery delivers safer, more precise vision
             correction — and what you can expect every step of the way.
@@ -210,13 +211,12 @@ function CataractTechnologiesPage() {
             </a>
             <Link
               to="/lens-options"
-              className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
+              className="rounded-lg border border-primary-foreground/30 bg-primary/30 px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/50"
             >
               Compare Lens Options
             </Link>
           </div>
-        </div>
-      </section>
+      </PageBanner>
 
       {/* Technology Comparison */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">

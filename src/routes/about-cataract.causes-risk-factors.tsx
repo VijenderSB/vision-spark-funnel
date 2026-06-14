@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
 import { pageMeta } from "@/lib/seo";
+import bannerImage from "@/assets/banner-cataract-causes.jpg";
 
 export const Route = createFileRoute("/about-cataract/causes-risk-factors")({
   head: () => pageMeta("Cataract Causes and Risk Factors", "Understand ageing, diabetes, steroids, eye injury and other health or lifestyle factors that can increase cataract risk.", "/about-cataract/causes-risk-factors"),
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/about-cataract/causes-risk-factors")({
 function CataractCausesPage() {
   return (
     <CataractGuidePage
+      bannerImage={bannerImage}
+      bannerAlt="Older adult protecting her eyes from sunlight"
       eyebrow="Understanding cataract risk"
       title="Causes and risk factors"
       introduction="Most cataracts are related to natural ageing. Changes in lens proteins and water balance gradually reduce transparency, although medical conditions, medicines, injury and environmental exposure can influence when cataracts appear."

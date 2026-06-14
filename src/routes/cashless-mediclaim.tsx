@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MediclaimPreCheck } from "@/components/MediclaimPreCheck";
 import { ShieldCheck, FileCheck2, Hospital, ClipboardCheck, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
+import { PageBanner } from "@/components/PageBanner";
+import bannerImage from "@/assets/banner-mediclaim.jpg";
 
 export const Route = createFileRoute("/cashless-mediclaim")({
   head: () => pageMeta(
@@ -91,16 +93,15 @@ function CashlessMediclaimPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b border-border/60 bg-gradient-to-b from-secondary/40 to-background">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+      <PageBanner image={bannerImage} alt="Cashless health insurance support for cataract care" maxWidth="max-w-5xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <ShieldCheck className="h-3.5 w-3.5 text-accent" />
             Cashless Mediclaim Desk
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
             Cashless Mediclaim for Cataract Surgery
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
             Get your cataract surgery approved under cashless mediclaim at our network hospitals.
             Our dedicated insurance desk handles paperwork, follow-up and approval — so you focus only on your vision.
           </p>
@@ -113,13 +114,12 @@ function CashlessMediclaimPage() {
             </a>
             <a
               href="tel:+919999999999"
-              className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
+              className="rounded-lg border border-primary-foreground/30 bg-primary/30 px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/50"
             >
               Talk to Insurance Desk
             </a>
           </div>
-        </div>
-      </section>
+      </PageBanner>
 
       <MediclaimPreCheck />
 

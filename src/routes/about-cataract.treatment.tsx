@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
 import { pageMeta } from "@/lib/seo";
+import bannerImage from "@/assets/banner-cataract-treatment.jpg";
 
 export const Route = createFileRoute("/about-cataract/treatment")({
   head: () => pageMeta("Cataract Treatment and Surgery Guide", "Learn when cataract surgery is recommended, how the cloudy lens is replaced and what recovery generally involves.", "/about-cataract/treatment"),
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/about-cataract/treatment")({
 function CataractTreatmentPage() {
   return (
     <CataractGuidePage
+      bannerImage={bannerImage}
+      bannerAlt="Advanced microscope prepared for cataract treatment"
       eyebrow="Planning clearer vision"
       title="Cataract treatment and surgery"
       introduction="A cataract cannot be removed with medicine, eye drops, exercises or spectacles. Early symptoms may be managed temporarily with an updated prescription and better lighting, but surgery is the definitive treatment when clouding interferes with useful vision."
