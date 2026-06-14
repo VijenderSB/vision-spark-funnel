@@ -15,6 +15,8 @@ import {
 import { pageMeta } from "@/lib/seo";
 import { iolManufacturers } from "@/lib/iol-catalogue";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
+import { PageBanner } from "@/components/PageBanner";
+import bannerImage from "@/assets/iol-multifocal-banner-2.jpg";
 
 export const Route = createFileRoute("/lens-options")({
   head: () => pageMeta(
@@ -228,16 +230,15 @@ function LensOptionsPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b border-border/60 bg-gradient-to-b from-secondary/40 to-background">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-            <Glasses className="h-3.5 w-3.5 text-primary" />
+      <PageBanner image={bannerImage} alt="Premium multifocal intraocular lens options" maxWidth="max-w-5xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <Glasses className="h-3.5 w-3.5 text-accent" />
             Premium Intraocular Lenses
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
             Lens (IOL) Options for Cataract Surgery
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
             Choosing the right intraocular lens is as important as the surgery itself.
             Understand the differences between monofocal, multifocal, trifocal, EDOF and toric lenses — and find out if you qualify for a free premium upgrade.
           </p>
@@ -250,13 +251,12 @@ function LensOptionsPage() {
             </a>
             <Link
               to="/cashless-mediclaim"
-              className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
+              className="rounded-lg border border-primary-foreground/30 bg-primary/30 px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/50"
             >
               Insurance Coverage
             </Link>
           </div>
-        </div>
-      </section>
+      </PageBanner>
 
       {/* Lens Types */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
