@@ -20,7 +20,7 @@ import {
   Quote,
   Building2,
 } from "lucide-react";
-import heroImg from "@/assets/hero-cataract.jpg";
+import heroImg from "@/assets/hero-cataract-tech.jpg";
 import patientsImg from "@/assets/happy-patients.jpg";
 import lensAsset from "@/assets/tecnis.jpg.asset.json";
 const lensImg = lensAsset.url;
