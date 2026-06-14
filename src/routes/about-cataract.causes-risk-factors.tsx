@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about-cataract/causes-risk-factors")({
-  head: () => ({
-    meta: [
-      { title: "Cataract Causes and Risk Factors" },
-      { name: "description", content: "Understand ageing, diabetes, steroids, eye injury and other factors that can increase cataract risk." },
-      { property: "og:title", content: "Cataract Causes and Risk Factors" },
-      { property: "og:description", content: "Learn why cataracts form and which health and lifestyle factors may increase risk." },
-    ],
-  }),
+  head: () => pageMeta("Cataract Causes and Risk Factors", "Understand ageing, diabetes, steroids, eye injury and other health or lifestyle factors that can increase cataract risk.", "/about-cataract/causes-risk-factors"),
   component: CataractCausesPage,
 });
 

@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about-cataract/symptoms")({
-  head: () => ({
-    meta: [
-      { title: "Cataract Signs and Symptoms" },
-      { name: "description", content: "Learn common cataract symptoms including cloudy vision, glare, halos, faded colours and frequent prescription changes." },
-      { property: "og:title", content: "Cataract Signs and Symptoms" },
-      { property: "og:description", content: "Recognise the common visual changes caused by cataracts and know when to seek care." },
-    ],
-  }),
+  head: () => pageMeta("Cataract Signs and Symptoms", "Learn common cataract symptoms including cloudy vision, glare, halos, faded colours and frequent prescription changes.", "/about-cataract/symptoms"),
   component: CataractSymptomsPage,
 });
 

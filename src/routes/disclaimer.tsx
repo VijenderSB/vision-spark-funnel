@@ -1,12 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/disclaimer")({
-  head: () => ({
-    meta: [
-      { title: "Disclaimer | Cataract Upgrade" },
-      { name: "description", content: "Medical disclaimer for Cataract Upgrade." },
-    ],
-  }),
+  head: () => pageMeta("Medical Disclaimer | Cataract Upgrade", "Important limitations of the general medical information, eligibility tools and treatment claims on Cataract Upgrade.", "/disclaimer"),
   component: DisclaimerPage,
 });
 

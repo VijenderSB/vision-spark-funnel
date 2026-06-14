@@ -1,15 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about-cataract/")({
-  head: () => ({
-    meta: [
-      { title: "What Is a Cataract? Complete Patient Guide" },
-      { name: "description", content: "Understand cataracts, how vision changes, the stages of progression, and when to seek an eye examination." },
-      { property: "og:title", content: "What Is a Cataract? Complete Patient Guide" },
-      { property: "og:description", content: "A clear patient guide to cataracts, vision changes, progression and next steps." },
-    ],
-  }),
+  head: () => pageMeta(
+    "What Is a Cataract? Complete Patient Guide",
+    "Understand cataracts, how vision changes, the stages of progression and when to seek a comprehensive eye examination.",
+    "/about-cataract",
+  ),
   component: CataractOverviewPage,
 });
 

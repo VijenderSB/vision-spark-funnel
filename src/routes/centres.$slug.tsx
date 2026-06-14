@@ -14,19 +14,44 @@ import {
   Quote,
 } from "lucide-react";
 import { centres, type Centre } from "@/lib/centres";
+import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/centres/$slug")({
   head: ({ params }) => {
     const c = centres[params.slug];
     const title = c ? `${c.name} — Cataract & Eye Care` : "Eye Centre";
     const desc = c?.tagline ?? "Partnered eye hospital offering advanced cataract and eye care.";
+    const url = absoluteUrl(`/centres/${params.slug}`);
     return {
       meta: [
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: desc },
       ],
+      links: c ? [{ rel: "canonical", href: url }] : [],
+      scripts: c ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MedicalClinic",
+          name: c.name,
+          description: c.about,
+          url,
+          medicalSpecialty: "Ophthalmology",
+          telephone: c.locations[0]?.phone,
+          address: c.locations.map((location) => ({
+            "@type": "PostalAddress",
+            streetAddress: location.address,
+            addressCountry: "IN",
+          })),
+        }),
+      }] : [],
     };
   },
   loader: ({ params }) => {
@@ -43,10 +68,10 @@ export const Route = createFileRoute("/centres/$slug")({
       </Link>
     </div>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-24 text-center">
       <h1 className="text-2xl font-bold">Something went wrong</h1>
-      <p className="mt-2 text-muted-foreground">{error.message}</p>
+      <p className="mt-2 text-muted-foreground">Please refresh the page or return home and try again.</p>
     </div>
   ),
 });

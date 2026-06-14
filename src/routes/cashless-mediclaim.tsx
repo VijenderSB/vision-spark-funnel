@@ -1,24 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MediclaimPreCheck } from "@/components/MediclaimPreCheck";
 import { ShieldCheck, FileCheck2, Hospital, ClipboardCheck, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/cashless-mediclaim")({
-  head: () => ({
-    meta: [
-      { title: "Cashless Mediclaim for Cataract Surgery — Cataract Upgrade" },
-      {
-        name: "description",
-        content:
-          "Check eligibility and understand the cashless mediclaim approval process for premium cataract surgery. Network insurers, documents required, and step-by-step approval timeline.",
-      },
-      { property: "og:title", content: "Cashless Mediclaim for Cataract Surgery — Cataract Upgrade" },
-      {
-        property: "og:description",
-        content:
-          "Eligibility, required documents, and the step-by-step cashless approval process for premium cataract surgery.",
-      },
-    ],
-  }),
+  head: () => pageMeta(
+    "Cashless Mediclaim for Cataract Surgery",
+    "Check cashless cataract surgery eligibility, supported Indian insurers, required documents and the pre-authorisation process.",
+    "/cashless-mediclaim",
+  ),
   component: CashlessMediclaimPage,
 });
 

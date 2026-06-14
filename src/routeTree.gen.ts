@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -29,6 +30,11 @@ import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/abo
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
   path: '/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/lens-options'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms-of-service'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/lens-options'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms-of-service'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/lens-options'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms-of-service'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   LensOptionsRoute: typeof LensOptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   CentresSlugRoute: typeof CentresSlugRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/terms-of-service'
       fullPath: '/terms-of-service'
       preLoaderRoute: typeof TermsOfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -378,6 +398,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   LensOptionsRoute: LensOptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   CentresSlugRoute: CentresSlugRoute,
   LocationsLocationRoute: LocationsLocationRoute,

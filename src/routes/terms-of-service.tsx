@@ -1,12 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms-of-service")({
-  head: () => ({
-    meta: [
-      { title: "Terms of Service | Cataract Upgrade" },
-      { name: "description", content: "Terms of Service for Cataract Upgrade." },
-    ],
-  }),
+  head: () => pageMeta("Terms of Service | Cataract Upgrade", "Read the terms governing use of Cataract Upgrade, including medical information and treatment eligibility conditions.", "/terms-of-service"),
   component: TermsOfServicePage,
 });
 
