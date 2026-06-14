@@ -22,11 +22,62 @@ export const Route = createFileRoute("/cashless-mediclaim")({
   component: CashlessMediclaimPage,
 });
 
-const insurers = [
-  "Star Health", "HDFC ERGO", "ICICI Lombard", "Bajaj Allianz", "Niva Bupa",
-  "Care Health", "Tata AIG", "New India Assurance", "Oriental Insurance",
-  "United India", "National Insurance", "Aditya Birla Health", "ManipalCigna", "Reliance General",
-  "CGHS", "ECHS", "ESIC", "Ayushman Bharat (PMJAY)",
+const insurerGroups = [
+  {
+    title: "Standalone health insurers",
+    description: "Companies focused primarily on health insurance products.",
+    names: [
+      "Aditya Birla Health Insurance",
+      "Care Health Insurance",
+      "Galaxy Health Insurance",
+      "ManipalCigna Health Insurance",
+      "Narayana Health Insurance",
+      "Niva Bupa Health Insurance",
+      "Star Health and Allied Insurance",
+    ],
+  },
+  {
+    title: "General insurers offering health cover",
+    description: "General insurance companies with individual, family, group or specialised health policies.",
+    names: [
+      "Acko General Insurance",
+      "Bajaj General Insurance",
+      "Cholamandalam MS General Insurance",
+      "Generali Central Insurance",
+      "Go Digit General Insurance",
+      "HDFC ERGO General Insurance",
+      "ICICI Lombard General Insurance",
+      "IFFCO-TOKIO General Insurance",
+      "Liberty General Insurance",
+      "Magma General Insurance",
+      "National Insurance Company",
+      "Navi General Insurance",
+      "The New India Assurance Company",
+      "The Oriental Insurance Company",
+      "Raheja QBE General Insurance",
+      "Reliance General Insurance",
+      "Royal Sundaram General Insurance",
+      "SBI General Insurance",
+      "Shriram General Insurance",
+      "Tata AIG General Insurance",
+      "United India Insurance Company",
+      "Universal Sompo General Insurance",
+      "Zuno General Insurance",
+      "Zurich Kotak General Insurance",
+    ],
+  },
+  {
+    title: "Government and institutional schemes",
+    description: "Eligibility and hospital acceptance depend on beneficiary status and local empanelment.",
+    names: [
+      "Ayushman Bharat PM-JAY",
+      "Central Government Health Scheme (CGHS)",
+      "Ex-Servicemen Contributory Health Scheme (ECHS)",
+      "Employees’ State Insurance Scheme (ESIS / ESIC)",
+      "Railway and other PSU health schemes",
+      "State government health assurance schemes",
+    ],
+  },
 ];
 
 const documents = [
@@ -147,22 +198,41 @@ function CashlessMediclaimPage() {
         </ul>
       </section>
 
-      {/* Network Insurers */}
+      {/* Insurers operating in India */}
       <section className="border-t border-border/60 bg-secondary/30">
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Network insurers & TPAs</h2>
-          <p className="mt-3 text-muted-foreground">
-            We process cashless claims with all major insurers and government schemes.
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Health insurance providers operating in India
+          </h2>
+          <p className="mt-3 max-w-3xl text-muted-foreground">
+            This directory covers standalone health insurers, general insurers offering medical cover, and major government schemes. It helps you identify your provider before requesting a cashless cataract pre-authorisation.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {insurers.map((n) => (
-              <span
-                key={n}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground"
-              >
-                {n}
-              </span>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {insurerGroups.map((group) => (
+              <article key={group.title} className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
+                <ul className="mt-5 space-y-2.5">
+                  {group.names.map((name) => (
+                    <li key={name} className="flex items-start gap-2 text-sm text-foreground">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span>{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
+          </div>
+
+          <div className="mt-6 rounded-xl border border-border bg-background p-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="font-semibold text-foreground">Important coverage note</p>
+            <p className="mt-1">
+              Listing an insurer or scheme does not guarantee cashless service at every centre. Hospital network status, TPA assignment, waiting periods, cataract sub-limits, co-pay, room eligibility, lens category and pre-authorisation rules vary by policy and may change. Please share your current policy card and schedule of benefits with our insurance desk for confirmation before admission.
+            </p>
+            <p className="mt-2">
+              Insurer names follow the current IRDAI registered-entity lists; Bajaj General was formerly Bajaj Allianz General, and Generali Central was formerly Future Generali India Insurance.
+            </p>
           </div>
         </div>
       </section>
