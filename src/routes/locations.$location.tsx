@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CheckCircle2, MapPin, Phone } from "lucide-react";
 import bannerImg from "@/assets/centre-banner.jpg";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { centres, type Centre } from "@/lib/centres";
 import { microLocations } from "@/lib/micro-locations";
@@ -53,6 +54,28 @@ export const Route = createFileRoute("/locations/$location")({
 
 function MicroLocationPage() {
   const { location, nearbyCentres } = Route.useLoaderData();
+  const faqs = [
+    {
+      question: `Who is eligible for cataract surgery in ${location.name}?`,
+      answer: `Patients in ${location.name} with cataract-related blurred vision, glare, faded colours or difficulty with daily activities can request an evaluation. A surgeon confirms eligibility after an eye examination, measurements and a review of general health and medicines.`,
+    },
+    {
+      question: `Is cashless cataract surgery available near ${location.name}?`,
+      answer: `Cashless treatment may be available at a partnered centre, depending on your insurer, policy terms, room eligibility, waiting period and pre-authorisation approval. Our coordinator can check the current network status and help with documents before admission.`,
+    },
+    {
+      question: `Are CGHS, ECHS and DGEHS beneficiaries accepted near ${location.name}?`,
+      answer: `Selected partnered centres support CGHS, ECHS, DGEHS and other government or institutional panels. Empanelment and referral requirements can vary, so please share your beneficiary card and referral or permission documents for confirmation before booking surgery.`,
+    },
+    {
+      question: `How do I book a cataract appointment from ${location.name}?`,
+      answer: `Call the care team or use the FREE evaluation option on this page. We will confirm your preferred date, payment category and the most convenient partnered centre serving ${location.name}. Bring previous eye reports, a medicines list, photo ID and insurance or panel documents if applicable.`,
+    },
+    {
+      question: `Is a premium lens upgrade free for every patient in ${location.name}?`,
+      answer: `No. Any complimentary or subsidised premium IOL upgrade is subject to clinical suitability, the selected lens, package terms and insurance or panel rules. The surgeon and counsellor will explain the available options and any additional cost after evaluation.`,
+    },
+  ];
   return (
     <main className="min-h-screen bg-background">
       <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
@@ -103,6 +126,30 @@ function MicroLocationPage() {
             </div>
             <div className="mt-5 flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Serving {location.name} and nearby areas across {location.zone}.</div>
           </aside>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-muted/30">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">Patient questions</p>
+          <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">
+            Cataract surgery FAQs for {location.name}
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Practical guidance on eligibility, cashless claims, government panels and appointments near {location.name}.
+          </p>
+          <Accordion type="single" collapsible className="mt-7 border-t border-border">
+            {faqs.map((faq, index) => (
+              <AccordionItem key={faq.question} value={`faq-${index}`}>
+                <AccordionTrigger className="text-left text-base text-foreground hover:no-underline">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="pr-8 leading-relaxed text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
     </main>
