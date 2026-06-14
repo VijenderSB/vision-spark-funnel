@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
 import { pageMeta } from "@/lib/seo";
+import bannerImage from "@/assets/banner-cataract-diagnosis.jpg";
 
 export const Route = createFileRoute("/about-cataract/diagnosis")({
   head: () => pageMeta("Cataract Diagnosis and Eye Tests", "See how ophthalmologists diagnose cataracts and assess the cornea, retina, eye pressure and lens power before surgery.", "/about-cataract/diagnosis"),
@@ -10,6 +11,8 @@ export const Route = createFileRoute("/about-cataract/diagnosis")({
 function CataractDiagnosisPage() {
   return (
     <CataractGuidePage
+      bannerImage={bannerImage}
+      bannerAlt="Slit-lamp examination used to diagnose cataracts"
       eyebrow="Your clinical assessment"
       title="How cataracts are diagnosed"
       introduction="Diagnosis combines your symptoms with a complete eye examination. The goal is not only to confirm lens clouding, but also to check whether the cornea, retina, optic nerve or another condition contributes to reduced vision."
