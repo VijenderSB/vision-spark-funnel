@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { iolBrandMap, type IolBrand } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
+import { getIolBrandBanner } from "@/lib/iol-banners";
 
 export const Route = createFileRoute("/iol-brands/$brand")({
   head: ({ params }) => {
@@ -31,12 +32,15 @@ function BrandPage() {
   const { brand } = Route.useLoaderData();
   const manufacturer = brand.manufacturer;
   const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
+  const bannerImage = getIolBrandBanner(brand.type);
   return (
     <main className="min-h-screen bg-background">
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
-          <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase tracking-wide text-primary">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" className="mt-6" /></div></div>
+      <section className="relative isolate overflow-hidden border-b border-border bg-primary">
+        <img src={bannerImage} alt={`${brand.type} intraocular lens illustration`} width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
+        <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+          <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
+          <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase tracking-wide text-accent">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" className="mt-6" /></div></div>
         </div>
       </section>
 
