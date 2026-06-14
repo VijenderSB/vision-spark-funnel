@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { iolManufacturers } from "@/lib/iol-catalogue";
+import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
 
 export const Route = createFileRoute("/lens-options")({
   head: () => pageMeta(
@@ -356,6 +357,7 @@ function LensOptionsPage() {
                     <th className="px-5 py-4 font-semibold text-foreground">Material</th>
                     <th className="px-5 py-4 font-semibold text-foreground">Features</th>
                     <th className="px-5 py-4 font-semibold text-foreground">Benefits</th>
+                     <th className="px-5 py-4 font-semibold text-foreground">Price enquiry</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -373,6 +375,7 @@ function LensOptionsPage() {
                       <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.material}</td>
                       <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.features}</td>
                       <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.benefits}</td>
+                       <td className="w-40 px-5 py-5"><IolPriceEnquiry iolContext={`${lens.name} IOL lenses`} size="sm" /></td>
                     </tr>
                   ))}
                 </tbody>
