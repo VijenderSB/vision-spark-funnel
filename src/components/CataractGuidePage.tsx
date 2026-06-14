@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Eye, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageBanner } from "@/components/PageBanner";
 
 type GuideSection = {
   title: string;
@@ -15,6 +16,8 @@ type CataractGuidePageProps = {
   sections: GuideSection[];
   noteTitle: string;
   note: string;
+  bannerImage: string;
+  bannerAlt: string;
 };
 
 const guideLinks = [
@@ -32,23 +35,23 @@ export function CataractGuidePage({
   sections,
   noteTitle,
   note,
+  bannerImage,
+  bannerAlt,
 }: CataractGuidePageProps) {
   return (
     <main className="min-h-screen bg-background">
-      <section className="border-b border-border/60 bg-gradient-to-b from-secondary/50 to-background">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-            <Eye className="h-3.5 w-3.5 text-primary" />
+      <PageBanner image={bannerImage} alt={bannerAlt}>
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <Eye className="h-3.5 w-3.5 text-accent" />
             {eyebrow}
           </div>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-primary-foreground/80 sm:text-lg">
             {introduction}
           </p>
-        </div>
-      </section>
+      </PageBanner>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[240px_1fr] lg:py-16">
         <aside className="lg:sticky lg:top-24 lg:self-start">
