@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Eye, Focus, Layers3 } from "lucide
 import { Button } from "@/components/ui/button";
 import { iolBrandMap, type IolBrand } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
+import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
 
 export const Route = createFileRoute("/iol-brands/$brand")({
   head: ({ params }) => {
@@ -35,7 +36,7 @@ function BrandPage() {
       <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
-          <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase tracking-wide text-primary">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p></div></div>
+          <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase tracking-wide text-primary">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" className="mt-6" /></div></div>
         </div>
       </section>
 

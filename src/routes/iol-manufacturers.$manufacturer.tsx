@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Factory, Layers3 } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { iolManufacturerMap, type IolManufacturer } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
+import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
 
 export const Route = createFileRoute("/iol-manufacturers/$manufacturer")({
   head: ({ params }) => {
@@ -44,7 +45,7 @@ function ManufacturerPage() {
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>
           <div className="mt-7 flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Factory className="h-7 w-7" /></div>
-            <div><p className="text-sm font-medium uppercase tracking-wide text-primary">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Compare the {manufacturer.name} lens families commonly available through cataract centres in India.</p></div>
+            <div><p className="text-sm font-medium uppercase tracking-wide text-primary">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Compare the {manufacturer.name} lens families commonly available through cataract centres in India.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" className="mt-6" /></div>
           </div>
         </div>
       </section>
