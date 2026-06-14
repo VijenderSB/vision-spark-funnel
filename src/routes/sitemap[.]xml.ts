@@ -3,6 +3,7 @@ import type {} from "@tanstack/react-start";
 import { centreList } from "@/lib/centres";
 import { cityList } from "@/lib/cities";
 import { microLocationList } from "@/lib/micro-locations";
+import { iolBrandList, iolManufacturers } from "@/lib/iol-catalogue";
 import { SITE_URL } from "@/lib/seo";
 
 type SitemapEntry = {
@@ -44,6 +45,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...cityList.map((city) => ({ path: `/${city.slug}`, changefreq: "weekly" as const, priority: "0.8" })),
           ...centreList.map((centre) => ({ path: `/centres/${centre.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
           ...microLocationList.map((location) => ({ path: `/locations/${location.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+           ...iolManufacturers.map((manufacturer) => ({ path: `/iol-manufacturers/${manufacturer.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
+           ...iolBrandList.map((brand) => ({ path: `/iol-brands/${brand.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
         ];
         const urls = entries.map((entry) => [
           "  <url>",
