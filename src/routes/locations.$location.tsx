@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CheckCircle2, MapPin, Phone } from "lucide-react";
 import bannerImg from "@/assets/centre-banner.jpg";
 import { Button } from "@/components/ui/button";
-import { centres } from "@/lib/centres";
+import { centres, type Centre } from "@/lib/centres";
 import { microLocations } from "@/lib/micro-locations";
 
 export const Route = createFileRoute("/locations/$location")({
@@ -31,7 +31,9 @@ export const Route = createFileRoute("/locations/$location")({
     if (!location) throw notFound();
     return {
       location,
-      nearbyCentres: location.nearbyCentreSlugs.map((slug) => centres[slug]).filter(Boolean),
+      nearbyCentres: location.nearbyCentreSlugs
+        .map((slug) => centres[slug])
+        .filter((centre): centre is Centre => Boolean(centre)),
     };
   },
   component: MicroLocationPage,
@@ -91,7 +93,7 @@ function MicroLocationPage() {
           <aside>
             <h2 className="text-xl font-semibold text-foreground">Nearby partnered centres</h2>
             <div className="mt-4 space-y-4">
-              {nearbyCentres.map((centre) => (
+              {nearbyCentres.map((centre: Centre) => (
                 <Link key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} className="group block rounded-2xl border border-border bg-card p-5 transition hover:border-primary/50">
                   <div className="flex items-center gap-3"><Building2 className="h-5 w-5 text-primary" /><h3 className="font-semibold text-foreground">{centre.name}</h3></div>
                   <p className="mt-2 text-sm text-muted-foreground">{centre.tagline}</p>
