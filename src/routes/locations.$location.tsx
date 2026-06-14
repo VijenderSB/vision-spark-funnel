@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { centres, type Centre } from "@/lib/centres";
 import { microLocations } from "@/lib/micro-locations";
+import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/locations/$location")({
   head: ({ params }) => {
@@ -15,16 +16,35 @@ export const Route = createFileRoute("/locations/$location")({
     const description = location
       ? `Find cataract evaluation, premium IOL options and cashless surgery support near ${location.name}, ${location.city}.`
       : "Find trusted cataract care near you.";
+    const url = absoluteUrl(`/locations/${params.location}`);
+    const faqs = location ? getLocationFaqs(location.name) : [];
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
       links: location
-        ? [{ rel: "canonical", href: `https://www.cataractupgrade.com/locations/${location.slug}` }]
+        ? [{ rel: "canonical", href: url }]
         : [],
+      scripts: location ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }),
+      }] : [],
     };
   },
   loader: ({ params }) => {
@@ -52,30 +72,19 @@ export const Route = createFileRoute("/locations/$location")({
   ),
 });
 
+function getLocationFaqs(locationName: string) {
+  return [
+    { question: `Who is eligible for cataract surgery in ${locationName}?`, answer: `Patients in ${locationName} with cataract-related blurred vision, glare, faded colours or difficulty with daily activities can request an evaluation. A surgeon confirms eligibility after an eye examination, measurements and a review of general health and medicines.` },
+    { question: `Is cashless cataract surgery available near ${locationName}?`, answer: `Cashless treatment may be available at a partnered centre, depending on your insurer, policy terms, room eligibility, waiting period and pre-authorisation approval. Our coordinator can check the current network status and help with documents before admission.` },
+    { question: `Are CGHS, ECHS and DGEHS beneficiaries accepted near ${locationName}?`, answer: `Selected partnered centres support CGHS, ECHS, DGEHS and other government or institutional panels. Empanelment and referral requirements can vary, so please share your beneficiary card and referral or permission documents for confirmation before booking surgery.` },
+    { question: `How do I book a cataract appointment from ${locationName}?`, answer: `Call the care team or use the FREE evaluation option on this page. We will confirm your preferred date, payment category and the most convenient partnered centre serving ${locationName}. Bring previous eye reports, a medicines list, photo ID and insurance or panel documents if applicable.` },
+    { question: `Is a premium lens upgrade free for every patient in ${locationName}?`, answer: `No. Any complimentary or subsidised premium IOL upgrade is subject to clinical suitability, the selected lens, package terms and insurance or panel rules. The surgeon and counsellor will explain the available options and any additional cost after evaluation.` },
+  ];
+}
+
 function MicroLocationPage() {
   const { location, nearbyCentres } = Route.useLoaderData();
-  const faqs = [
-    {
-      question: `Who is eligible for cataract surgery in ${location.name}?`,
-      answer: `Patients in ${location.name} with cataract-related blurred vision, glare, faded colours or difficulty with daily activities can request an evaluation. A surgeon confirms eligibility after an eye examination, measurements and a review of general health and medicines.`,
-    },
-    {
-      question: `Is cashless cataract surgery available near ${location.name}?`,
-      answer: `Cashless treatment may be available at a partnered centre, depending on your insurer, policy terms, room eligibility, waiting period and pre-authorisation approval. Our coordinator can check the current network status and help with documents before admission.`,
-    },
-    {
-      question: `Are CGHS, ECHS and DGEHS beneficiaries accepted near ${location.name}?`,
-      answer: `Selected partnered centres support CGHS, ECHS, DGEHS and other government or institutional panels. Empanelment and referral requirements can vary, so please share your beneficiary card and referral or permission documents for confirmation before booking surgery.`,
-    },
-    {
-      question: `How do I book a cataract appointment from ${location.name}?`,
-      answer: `Call the care team or use the FREE evaluation option on this page. We will confirm your preferred date, payment category and the most convenient partnered centre serving ${location.name}. Bring previous eye reports, a medicines list, photo ID and insurance or panel documents if applicable.`,
-    },
-    {
-      question: `Is a premium lens upgrade free for every patient in ${location.name}?`,
-      answer: `No. Any complimentary or subsidised premium IOL upgrade is subject to clinical suitability, the selected lens, package terms and insurance or panel rules. The surgeon and counsellor will explain the available options and any additional cost after evaluation.`,
-    },
-  ];
+  const faqs = getLocationFaqs(location.name);
   return (
     <main className="min-h-screen bg-background">
       <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
