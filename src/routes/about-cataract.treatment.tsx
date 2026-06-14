@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about-cataract/treatment")({
-  head: () => ({
-    meta: [
-      { title: "Cataract Treatment and Surgery Guide" },
-      { name: "description", content: "Learn when cataract surgery is recommended, how the cloudy lens is replaced, and what recovery generally involves." },
-      { property: "og:title", content: "Cataract Treatment and Surgery Guide" },
-      { property: "og:description", content: "A patient-friendly guide to cataract treatment, lens replacement and recovery." },
-    ],
-  }),
+  head: () => pageMeta("Cataract Treatment and Surgery Guide", "Learn when cataract surgery is recommended, how the cloudy lens is replaced and what recovery generally involves.", "/about-cataract/treatment"),
   component: CataractTreatmentPage,
 });
 

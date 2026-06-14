@@ -137,6 +137,7 @@ function LeadForm({ id, ctaLabel }: { id: string; ctaLabel: string }) {
           <input
             type="text"
             required
+            maxLength={80}
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/30"
@@ -148,6 +149,7 @@ function LeadForm({ id, ctaLabel }: { id: string; ctaLabel: string }) {
             <input
               type="tel"
               required
+              maxLength={80}
               maxLength={10}
               pattern="[0-9]{10}"
               value={form.mobile}

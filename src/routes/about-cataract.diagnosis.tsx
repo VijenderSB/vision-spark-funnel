@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CataractGuidePage } from "@/components/CataractGuidePage";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about-cataract/diagnosis")({
-  head: () => ({
-    meta: [
-      { title: "Cataract Diagnosis and Eye Tests" },
-      { name: "description", content: "See how ophthalmologists diagnose cataracts and assess the cornea, retina, eye pressure and lens power before surgery." },
-      { property: "og:title", content: "Cataract Diagnosis and Eye Tests" },
-      { property: "og:description", content: "What to expect during cataract assessment and pre-surgery measurements." },
-    ],
-  }),
+  head: () => pageMeta("Cataract Diagnosis and Eye Tests", "See how ophthalmologists diagnose cataracts and assess the cornea, retina, eye pressure and lens power before surgery.", "/about-cataract/diagnosis"),
   component: CataractDiagnosisPage,
 });
 
