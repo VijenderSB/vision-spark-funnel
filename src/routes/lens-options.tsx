@@ -123,7 +123,7 @@ const iolBrands = [
   },
   {
     manufacturer: "Johnson & Johnson Vision",
-    brands: "TECNIS 1-Piece, Eyhance, Symfony OptiBlue, Synergy, TECNIS Toric II",
+    brands: "TECNIS 1-Piece, Eyhance, Symfony OptiBlue, Synergy, TECNIS Toric II, TECNIS PureSee, TECNIS Odyssey",
     types: "Monofocal, enhanced monofocal, EDOF, hybrid multifocal, toric",
     material: "Hydrophobic acrylic with UV-filtering chromophore",
     features: "Aspheric design, chromatic-aberration correction, continuous-range and toric platforms",
