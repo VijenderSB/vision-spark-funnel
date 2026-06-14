@@ -65,10 +65,10 @@ export const Route = createFileRoute("/$city")({
       </Link>
     </div>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-24 text-center">
       <h1 className="text-2xl font-bold">Something went wrong</h1>
-      <p className="mt-2 text-muted-foreground">{error.message}</p>
+      <p className="mt-2 text-muted-foreground">Please refresh the page or return home and try again.</p>
     </div>
   ),
 });

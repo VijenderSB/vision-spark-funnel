@@ -64,10 +64,10 @@ export const Route = createFileRoute("/locations/$location")({
       <Link to="/" className="mt-6 inline-block text-primary underline">Back to home</Link>
     </main>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <main className="mx-auto max-w-3xl px-6 py-24 text-center">
       <h1 className="text-2xl font-bold text-foreground">This page could not load</h1>
-      <p className="mt-2 text-muted-foreground">{error.message}</p>
+      <p className="mt-2 text-muted-foreground">Please refresh the page or return home and try again.</p>
     </main>
   ),
 });
