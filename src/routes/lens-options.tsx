@@ -10,6 +10,7 @@ import {
   CircleDot,
   Crosshair,
   Infinity,
+  Layers3,
 } from "lucide-react";
 
 export const Route = createFileRoute("/lens-options")({
@@ -123,6 +124,89 @@ const lensTypes = [
       "Requires precise axis alignment during surgery",
       "Rotation after implantation can reduce effect; enhancement possible",
     ],
+  },
+];
+
+const iolBrands = [
+  {
+    manufacturer: "Alcon",
+    brands: "Clareon, AcrySof IQ, PanOptix, Vivity, IQ Toric",
+    types: "Monofocal, enhanced monofocal, trifocal, EDOF, toric",
+    material: "Hydrophobic acrylic; UV and blue-light filtering options",
+    features: "Aspheric optics, foldable delivery systems, presbyopia-correcting and astigmatism-correcting designs",
+    benefits: "Broad vision-range choices, strong distance clarity and reduced dependence on spectacles with premium models",
+  },
+  {
+    manufacturer: "Johnson & Johnson Vision",
+    brands: "TECNIS 1-Piece, Eyhance, Symfony OptiBlue, Synergy, TECNIS Toric II",
+    types: "Monofocal, enhanced monofocal, EDOF, hybrid multifocal, toric",
+    material: "Hydrophobic acrylic with UV-filtering chromophore",
+    features: "Aspheric design, chromatic-aberration correction, continuous-range and toric platforms",
+    benefits: "High-quality contrast, useful intermediate vision and options for spectacle independence or astigmatism correction",
+  },
+  {
+    manufacturer: "ZEISS",
+    brands: "CT LUCIA, CT ASPHINA, AT LISA tri, AT LARA, AT TORBI",
+    types: "Monofocal, trifocal, EDOF, toric and trifocal-toric",
+    material: "Hydrophobic or hydrophilic acrylic with hydrophobic surface, depending on model",
+    features: "Aspheric optics, multiple focal zones, preloaded systems and toric alignment options",
+    benefits: "Choice across visual ranges, good intermediate performance and correction of corneal astigmatism",
+  },
+  {
+    manufacturer: "Bausch + Lomb",
+    brands: "enVista, Akreos AO, LuxSmart, enVista Toric",
+    types: "Monofocal, enhanced-range, EDOF and toric",
+    material: "Hydrophobic or hydrophilic acrylic, depending on model",
+    features: "Aspheric aberration-neutral optics, glistening-free material claims on selected models and toric designs",
+    benefits: "Stable image quality, useful depth of focus and options for eyes where an aberration-neutral design is preferred",
+  },
+  {
+    manufacturer: "Rayner",
+    brands: "RayOne Aspheric, RayOne EMV, RayOne Trifocal, RayOne Toric",
+    types: "Monofocal, enhanced monofocal, trifocal and toric",
+    material: "Hydrophilic acrylic with UV protection",
+    features: "Single-use preloaded injector, aspheric optics and compact premium optic designs",
+    benefits: "Small-incision delivery, intermediate or full-range options and astigmatism correction",
+  },
+  {
+    manufacturer: "HOYA Surgical Optics",
+    brands: "Vivinex, iSert, Vivinex Gemetric, Vivinex Toric",
+    types: "Monofocal, trifocal and toric",
+    material: "Hydrophobic acrylic with UV filtering",
+    features: "Preloaded injectors, aspheric optics, textured optic edge and premium multifocal platforms",
+    benefits: "Controlled delivery, clear distance vision and premium options for broader visual range",
+  },
+  {
+    manufacturer: "BVI / PhysIOL",
+    brands: "FineVision POD F, FineVision HP, ISOPURE, MicroPure",
+    types: "Monofocal, enhanced monofocal, trifocal and trifocal-toric",
+    material: "Hydrophilic or hydrophobic acrylic, depending on model",
+    features: "Diffractive trifocal optics, enhanced intermediate designs and toric availability",
+    benefits: "Near-to-distance vision options, improved intermediate range and reduced spectacle dependence",
+  },
+  {
+    manufacturer: "SIFI",
+    brands: "Mini WELL, Mini WELL PROXA, Mini WELL Toric",
+    types: "EDOF, progressive EDOF and toric EDOF",
+    material: "Hydrophilic acrylic with hydrophobic surface",
+    features: "Wavefront-engineered, non-diffractive extended-depth optics",
+    benefits: "Extended vision range with an emphasis on contrast and fewer dysphotopsias than some diffractive designs",
+  },
+  {
+    manufacturer: "Aurolab",
+    brands: "Aurovue, Auroflex, Aurovue EV, Aurovue Toric",
+    types: "Monofocal, enhanced-vision and toric",
+    material: "Hydrophobic or hydrophilic acrylic and PMMA, depending on model",
+    features: "Aspheric, foldable and rigid lens options with locally manufactured platforms",
+    benefits: "Accessible choices for standard cataract surgery, small-incision implantation and astigmatism correction",
+  },
+  {
+    manufacturer: "Appasamy Associates",
+    brands: "Appalens and SupraPhob lens families",
+    types: "Monofocal, multifocal and toric models",
+    material: "Hydrophobic or hydrophilic acrylic and PMMA, depending on model",
+    features: "Indian-manufactured foldable, aspheric and specialty optic options",
+    benefits: "Broad power availability and cost-conscious choices across standard and premium categories",
   },
 ];
 
@@ -256,6 +340,58 @@ function LensOptionsPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* IOL Brands */}
+      <section className="border-t border-border/60 bg-secondary/30">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Layers3 className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                IOL brands available in the market
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Major international and Indian lens families commonly available through cataract centres in India.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="overflow-x-auto">
+              <table className="min-w-[1100px] w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-secondary/60">
+                    <th className="px-5 py-4 font-semibold text-foreground">Manufacturer & brands</th>
+                    <th className="px-5 py-4 font-semibold text-foreground">Types</th>
+                    <th className="px-5 py-4 font-semibold text-foreground">Material</th>
+                    <th className="px-5 py-4 font-semibold text-foreground">Features</th>
+                    <th className="px-5 py-4 font-semibold text-foreground">Benefits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {iolBrands.map((lens) => (
+                    <tr key={lens.manufacturer} className="border-b border-border align-top last:border-b-0">
+                      <td className="w-60 px-5 py-5">
+                        <p className="font-semibold text-foreground">{lens.manufacturer}</p>
+                        <p className="mt-1 leading-relaxed text-muted-foreground">{lens.brands}</p>
+                      </td>
+                      <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.types}</td>
+                      <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.material}</td>
+                      <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.features}</td>
+                      <td className="px-5 py-5 leading-relaxed text-muted-foreground">{lens.benefits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            Brand and model availability changes by centre, lens power and regulatory supply. The surgeon recommends a lens only after examining the cornea, retina, biometry, lifestyle needs and ocular health. Brand names belong to their respective owners; inclusion does not imply endorsement.
+          </p>
         </div>
       </section>
 
