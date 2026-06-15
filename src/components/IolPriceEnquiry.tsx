@@ -25,6 +25,12 @@ export function IolPriceEnquiry({ iolContext, size = "default", variant = "defau
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    checkButtonContrast(triggerRef.current, `IolPriceEnquiry (${iolContext})`);
+  }, [iolContext, banner, variant]);
+
 
   const onOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
