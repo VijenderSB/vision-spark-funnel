@@ -13,9 +13,10 @@ type Props = {
   size?: ButtonProps["size"];
   variant?: ButtonProps["variant"];
   className?: string;
+  banner?: boolean;
 };
 
-export function IolPriceEnquiry({ iolContext, size = "default", variant = "default", className }: Props) {
+export function IolPriceEnquiry({ iolContext, size = "default", variant = "default", className, banner }: Props) {
   const [open, setOpen] = useState(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [paymentCategory, setPaymentCategory] = useState<(typeof PAYMENT_OPTIONS)[number]>("Cash");
