@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { cn } from "@/lib/utils";
 import { CheckCircle2, IndianRupee, Loader2, ShieldCheck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -13,9 +14,10 @@ type Props = {
   size?: ButtonProps["size"];
   variant?: ButtonProps["variant"];
   className?: string;
+  banner?: boolean;
 };
 
-export function IolPriceEnquiry({ iolContext, size = "default", variant = "default", className }: Props) {
+export function IolPriceEnquiry({ iolContext, size = "default", variant = "default", className, banner }: Props) {
   const [open, setOpen] = useState(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [paymentCategory, setPaymentCategory] = useState<(typeof PAYMENT_OPTIONS)[number]>("Cash");
@@ -65,7 +67,7 @@ export function IolPriceEnquiry({ iolContext, size = "default", variant = "defau
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild><Button type="button" size={size} variant={variant} className={className}><IndianRupee /> Price of IOL</Button></DialogTrigger>
+      <DialogTrigger asChild><Button type="button" size={size} variant={banner ? "ghost" : variant} className={cn(banner && "bg-primary-foreground text-primary shadow-lg hover:bg-primary-foreground/90", className)}><IndianRupee /> Price of IOL</Button></DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         {submitted ? (
           <div className="py-8 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/10"><CheckCircle2 className="h-8 w-8 text-success" /></div><DialogTitle className="mt-5 text-2xl">Enquiry received</DialogTitle><DialogDescription className="mx-auto mt-2 max-w-sm">Our cataract care coordinator will contact the patient with current pricing and availability for {iolContext}.</DialogDescription><Button type="button" className="mt-6" onClick={() => setOpen(false)}>Done</Button></div>
