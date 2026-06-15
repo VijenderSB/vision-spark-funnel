@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, IndianRupee, Loader2, ShieldCheck } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { iolPriceEnquirySchema, submitIolPriceEnquiry } from "@/lib/iol-price.functions";
+import { checkButtonContrast } from "@/lib/contrast-check";
 
 const PAYMENT_OPTIONS = ["Cash", "Insurance", "CGHS", "ECHS", "DGEHS", "PSU", "Corporate"] as const;
 
@@ -24,6 +25,12 @@ export function IolPriceEnquiry({ iolContext, size = "default", variant = "defau
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    checkButtonContrast(triggerRef.current, `IolPriceEnquiry (${iolContext})`);
+  }, [iolContext, banner, variant]);
+
 
   const onOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
@@ -67,7 +74,7 @@ export function IolPriceEnquiry({ iolContext, size = "default", variant = "defau
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild><Button type="button" size={size} variant={banner ? "ghost" : variant} className={cn(banner && "bg-primary-foreground text-primary shadow-lg hover:bg-primary-foreground/90", className)}><IndianRupee /> Price of IOL</Button></DialogTrigger>
+      <DialogTrigger asChild><Button ref={triggerRef} type="button" size={size} variant={banner ? "ghost" : variant} className={cn(banner && "bg-primary-foreground text-primary shadow-lg hover:bg-primary-foreground/90", className)}><IndianRupee /> Price of IOL</Button></DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         {submitted ? (
           <div className="py-8 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/10"><CheckCircle2 className="h-8 w-8 text-success" /></div><DialogTitle className="mt-5 text-2xl">Enquiry received</DialogTitle><DialogDescription className="mx-auto mt-2 max-w-sm">Our cataract care coordinator will contact the patient with current pricing and availability for {iolContext}.</DialogDescription><Button type="button" className="mt-6" onClick={() => setOpen(false)}>Done</Button></div>
