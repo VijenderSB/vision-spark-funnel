@@ -37,6 +37,7 @@ export function Header() {
           <NavLink to="/cataract-technologies" active={isActive("/cataract-technologies")}>Technologies</NavLink>
           <Dropdown label="Centres" items={centreList.map((centre) => ({ to: "/centres/$slug", params: { slug: centre.slug }, label: centre.name, icon: Building2 }))} />
           <CitiesDropdown />
+          <NavLink to="/forum" active={currentPath.startsWith("/forum")}>Forum</NavLink>
         </nav>
 
         <Button variant="ghost" size="icon" onClick={() => setOpen((value) => !value)} className="md:hidden" aria-label="Toggle menu">
@@ -56,6 +57,7 @@ export function Header() {
             ))}
             <MobileLink to="/lens-options" active={isActive("/lens-options")} onClick={() => setOpen(false)}><Glasses className="h-4 w-4 text-muted-foreground" />Lens Options</MobileLink>
             <MobileLink to="/cataract-technologies" active={isActive("/cataract-technologies")} onClick={() => setOpen(false)}><Microscope className="h-4 w-4 text-muted-foreground" />Technologies</MobileLink>
+            <MobileLink to="/forum" active={currentPath.startsWith("/forum")} onClick={() => setOpen(false)}><Eye className="h-4 w-4 text-muted-foreground" />Patient Forum</MobileLink>
             <MenuHeading>Centres</MenuHeading>
             {centreList.map((centre) => (
               <MobileLink key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} active={isActive(`/centres/${centre.slug}`)} onClick={() => setOpen(false)}><Building2 className="h-4 w-4 text-muted-foreground" />{centre.name}</MobileLink>
