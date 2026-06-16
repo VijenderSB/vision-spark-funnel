@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const scopeTypes = ["iol_brand", "iol_manufacturer", "centre", "location", "general"] as const;
+const TRUST_COOKIE = "fv_trust";
+const TRUST_DAYS = 30;
 
 export const forumPostSchema = z.object({
   scopeType: z.enum(scopeTypes),
@@ -9,6 +11,7 @@ export const forumPostSchema = z.object({
   scopeTitle: z.string().trim().min(2).max(160),
   parentId: z.string().uuid().nullable().optional(),
   authorName: z.string().trim().min(2, "Enter your name").max(60),
+  email: z.string().trim().email("Enter a valid email").max(120),
   mobile: z.string().regex(/^[6-9][0-9]{9}$/, "Enter a valid 10-digit Indian mobile number"),
   city: z.string().trim().max(60).optional(),
   body: z.string().trim().min(4, "Please write a longer message").max(2000, "Message too long"),
@@ -30,6 +33,50 @@ async function getFingerprint() {
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+async function getOrSetTrustCookie() {
+  const { getCookie, setCookie } = await import("@tanstack/react-start/server");
+  let token = getCookie(TRUST_COOKIE);
+  if (!token) {
+    token = crypto.randomUUID().replace(/-/g, "");
+    setCookie(TRUST_COOKIE, token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365, // identifier cookie; verification is per-email
+    });
+  }
+  return token;
+}
+
+function generateOtp() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function publishPost(supabaseAdmin: any, postId: string, threadId: string) {
+  await supabaseAdmin
+    .from("forum_posts")
+    .update({
+      status: "published",
+      verified_at: new Date().toISOString(),
+      verification_token: null,
+      otp_code: null,
+      otp_expires_at: null,
+    })
+    .eq("id", postId);
+
+  const countResult = await supabaseAdmin
+    .from("forum_posts")
+    .select("id", { count: "exact", head: true })
+    .eq("thread_id", threadId)
+    .eq("status", "published")
+    .not("verified_at", "is", null);
+  await supabaseAdmin
+    .from("forum_threads")
+    .update({ post_count: countResult.count ?? 0, last_post_at: new Date().toISOString() })
+    .eq("id", threadId);
+}
+
 export const submitForumPost = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => forumPostSchema.parse(input))
   .handler(async ({ data }) => {
@@ -37,6 +84,8 @@ export const submitForumPost = createServerFn({ method: "POST" })
     if (elapsed < 1500 || elapsed > 86_400_000) throw new Error("Please reopen the form and try again.");
 
     const fp = await getFingerprint();
+    const browserToken = await getOrSetTrustCookie();
+    const email = data.email.toLowerCase();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     // Rate limit: max 8 posts/hour per fingerprint, 4/hour per mobile
@@ -69,25 +118,112 @@ export const submitForumPost = createServerFn({ method: "POST" })
       if (parent.error || !parent.data || parent.data.thread_id !== threadId) throw new Error("Reply target not found.");
     }
 
-    const { error: postError } = await supabaseAdmin.from("forum_posts").insert({
+    // Trusted-browser shortcut: if this email + browser is verified and not expired, skip verification
+    const trust = await supabaseAdmin
+      .from("verified_identities")
+      .select("id, expires_at")
+      .eq("email", email)
+      .eq("browser_token", browserToken)
+      .gt("expires_at", new Date().toISOString())
+      .maybeSingle();
+    const trusted = Boolean(trust.data);
+
+    const token = crypto.randomUUID().replace(/-/g, "");
+    const otp = generateOtp();
+    const otpExpires = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+    const inserted = await supabaseAdmin.from("forum_posts").insert({
       thread_id: threadId,
       parent_id: data.parentId ?? null,
       author_name: data.authorName,
+      author_email: email,
       author_mobile: data.mobile,
       author_city: data.city || null,
       body: data.body,
       request_fingerprint: fp,
       source_path: data.sourcePath,
-    });
-    if (postError) throw new Error("Could not submit your post.");
+      status: trusted ? "published" : "pending_verification",
+      verification_token: trusted ? null : token,
+      otp_code: trusted ? null : otp,
+      otp_expires_at: trusted ? null : otpExpires,
+      verified_at: trusted ? new Date().toISOString() : null,
+    }).select("id").single();
+    if (inserted.error || !inserted.data) throw new Error("Could not submit your post.");
 
-    // Update thread counters (best-effort)
-    const countResult = await supabaseAdmin.from("forum_posts").select("id", { count: "exact", head: true }).eq("thread_id", threadId).eq("status", "published");
-    await supabaseAdmin.from("forum_threads").update({
-      post_count: countResult.count ?? 0,
-      last_post_at: new Date().toISOString(),
-    }).eq("id", threadId);
+    if (trusted) {
+      await publishPost(supabaseAdmin, inserted.data.id, threadId);
+      return { success: true as const, verified: true as const };
+    }
 
+    // DEV MODE: no email sender configured yet. Return token + OTP so the user
+    // can test the flow. Replace with real email send once the domain is live.
+    return {
+      success: true as const,
+      verified: false as const,
+      requiresVerification: true as const,
+      postId: inserted.data.id,
+      devToken: token,
+      devOtp: otp,
+      otpExpiresAt: otpExpires,
+    };
+  });
+
+const otpVerifySchema = z.object({
+  postId: z.string().uuid(),
+  otp: z.string().regex(/^[0-9]{6}$/, "Enter the 6-digit code"),
+});
+
+async function markIdentityTrusted(supabaseAdmin: any, email: string, browserToken: string) {
+  const expires = new Date(Date.now() + TRUST_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  await supabaseAdmin
+    .from("verified_identities")
+    .upsert({ email, browser_token: browserToken, expires_at: expires }, { onConflict: "email,browser_token" });
+}
+
+export const verifyForumPostByOtp = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => otpVerifySchema.parse(input))
+  .handler(async ({ data }) => {
+    const browserToken = await getOrSetTrustCookie();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const post = await supabaseAdmin
+      .from("forum_posts")
+      .select("id, thread_id, author_email, status, otp_code, otp_expires_at, verified_at")
+      .eq("id", data.postId)
+      .maybeSingle();
+    if (post.error || !post.data) throw new Error("Post not found.");
+    if (post.data.verified_at) return { success: true as const, alreadyVerified: true as const };
+    if (post.data.status !== "pending_verification") throw new Error("This post is no longer awaiting verification.");
+    if (!post.data.otp_code || !post.data.otp_expires_at) throw new Error("Verification expired. Please post again.");
+    if (new Date(post.data.otp_expires_at).getTime() < Date.now()) throw new Error("Code expired. Please post again.");
+    if (post.data.otp_code !== data.otp) throw new Error("Incorrect code. Please try again.");
+
+    await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
+    if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
+    return { success: true as const };
+  });
+
+const tokenVerifySchema = z.object({ token: z.string().min(8).max(80) });
+
+export const verifyForumPostByToken = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => tokenVerifySchema.parse(input))
+  .handler(async ({ data }) => {
+    const browserToken = await getOrSetTrustCookie();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const post = await supabaseAdmin
+      .from("forum_posts")
+      .select("id, thread_id, author_email, status, otp_expires_at, verified_at")
+      .eq("verification_token", data.token)
+      .maybeSingle();
+    if (post.error || !post.data) {
+      // Token may have been cleared after successful verification — treat as success-ish.
+      return { success: false as const, message: "This verification link is no longer valid." };
+    }
+    if (post.data.verified_at) return { success: true as const, alreadyVerified: true as const };
+    if (post.data.otp_expires_at && new Date(post.data.otp_expires_at).getTime() < Date.now()) {
+      return { success: false as const, message: "Link expired. Please post again." };
+    }
+    await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
+    if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
     return { success: true as const };
   });
 
@@ -119,7 +255,13 @@ export const getThreadWithPosts = createServerFn({ method: "GET" })
     const thread = await supabaseAdmin.from("forum_threads").select("id, scope_type, scope_slug, title, post_count, last_post_at, created_at").eq("scope_type", data.scopeType).eq("scope_slug", data.scopeSlug).maybeSingle();
     if (thread.error) throw new Error("Could not load discussion.");
     if (!thread.data) return { thread: null, posts: [] as Array<{ id: string; parent_id: string | null; author_name: string; author_city: string | null; body: string; created_at: string }> };
-    const posts = await supabaseAdmin.from("forum_posts").select("id, parent_id, author_name, author_city, body, created_at").eq("thread_id", thread.data.id).eq("status", "published").order("created_at", { ascending: true });
+    const posts = await supabaseAdmin
+      .from("forum_posts")
+      .select("id, parent_id, author_name, author_city, body, created_at")
+      .eq("thread_id", thread.data.id)
+      .eq("status", "published")
+      .not("verified_at", "is", null)
+      .order("created_at", { ascending: true });
     if (posts.error) throw new Error("Could not load posts.");
     return { thread: thread.data, posts: posts.data ?? [] };
   });

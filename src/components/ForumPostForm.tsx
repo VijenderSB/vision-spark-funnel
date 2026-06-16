@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Send, ShieldCheck } from "lucide-react";
-import { submitForumPost, forumPostSchema } from "@/lib/forum.functions";
+import { Loader2, Send, ShieldCheck, MailCheck } from "lucide-react";
+import { submitForumPost, verifyForumPostByOtp, forumPostSchema } from "@/lib/forum.functions";
 import type { ForumScope } from "@/lib/forum-scope";
 
 type Props = {
@@ -13,11 +13,28 @@ type Props = {
   compact?: boolean;
 };
 
+type PendingState = {
+  postId: string;
+  devToken?: string;
+  devOtp?: string;
+  otpExpiresAt?: string;
+};
+
 export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
   const [startedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [pending, setPending] = useState<PendingState | null>(null);
+  const [otp, setOtp] = useState("");
+  const [verifying, setVerifying] = useState(false);
+
+  const reset = () => {
+    setError("");
+    setDone(false);
+    setPending(null);
+    setOtp("");
+  };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,6 +46,7 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
       scopeTitle: scope.title,
       parentId: parentId ?? null,
       authorName: String(form.get("authorName") ?? ""),
+      email: String(form.get("email") ?? "").trim(),
       mobile: String(form.get("mobile") ?? "").replace(/\D/g, ""),
       city: String(form.get("city") ?? ""),
       body: String(form.get("body") ?? ""),
@@ -40,10 +58,20 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Check your details"); return; }
     setSubmitting(true);
     try {
-      await submitForumPost({ data: parsed.data });
-      setDone(true);
-      (e.currentTarget as HTMLFormElement).reset();
-      onPosted?.();
+      const result = await submitForumPost({ data: parsed.data });
+      if (result.verified) {
+        setDone(true);
+        (e.currentTarget as HTMLFormElement).reset();
+        onPosted?.();
+      } else {
+        setPending({
+          postId: result.postId,
+          devToken: result.devToken,
+          devOtp: result.devOtp,
+          otpExpiresAt: result.otpExpiresAt,
+        });
+        (e.currentTarget as HTMLFormElement).reset();
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not submit.");
     } finally {
@@ -51,12 +79,73 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
     }
   };
 
+  const onVerify = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!pending) return;
+    setError("");
+    setVerifying(true);
+    try {
+      await verifyForumPostByOtp({ data: { postId: pending.postId, otp } });
+      setPending(null);
+      setOtp("");
+      setDone(true);
+      onPosted?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not verify.");
+    } finally {
+      setVerifying(false);
+    }
+  };
+
   if (done) {
     return (
       <div className="rounded-lg border border-success/30 bg-success/5 p-4 text-sm">
         <p className="font-medium text-foreground">Posted ✓</p>
-        <p className="mt-1 text-muted-foreground">Your message is live. Your mobile number stays private.</p>
-        <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={() => setDone(false)}>Post another</Button>
+        <p className="mt-1 text-muted-foreground">Your message is live. Email & mobile stay private. We'll skip verification on this browser for the next 30 days.</p>
+        <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={reset}>Post another</Button>
+      </div>
+    );
+  }
+
+  if (pending) {
+    const verifyUrl = pending.devToken ? `/forum/verify/${pending.devToken}` : null;
+    return (
+      <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
+        <p className="flex items-center gap-2 font-medium text-foreground"><MailCheck className="h-4 w-4" /> One last step — verify your email</p>
+        <p className="mt-1 text-muted-foreground">
+          We've sent a 6-digit code and a verification link to your email. Enter the code here, or click the link in your inbox.
+          Your post will go live once verified.
+        </p>
+
+        {(pending.devOtp || verifyUrl) && (
+          <div className="mt-3 rounded-md border border-dashed border-warning/50 bg-warning/5 p-3 text-xs">
+            <p className="font-semibold text-foreground">Dev mode (email sender not yet configured)</p>
+            {pending.devOtp && <p className="mt-1">Your code: <code className="rounded bg-background px-1.5 py-0.5 font-mono text-foreground">{pending.devOtp}</code></p>}
+            {verifyUrl && (
+              <p className="mt-1">
+                Or open: <a href={verifyUrl} className="text-primary underline">{verifyUrl}</a>
+              </p>
+            )}
+          </div>
+        )}
+
+        <form onSubmit={onVerify} className="mt-3 flex flex-wrap items-center gap-2">
+          <Input
+            value={otp}
+            onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+            placeholder="6-digit code"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            maxLength={6}
+            className="w-40 font-mono tracking-widest"
+            aria-label="Verification code"
+          />
+          <Button type="submit" size="sm" disabled={otp.length !== 6 || verifying}>
+            {verifying ? <><Loader2 className="animate-spin" /> Verifying</> : "Verify & post"}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={reset}>Cancel</Button>
+        </form>
+        {error && <p role="alert" className="mt-2 rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</p>}
       </div>
     );
   }
@@ -66,15 +155,16 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <div className={compact ? "grid gap-3" : "grid gap-3 sm:grid-cols-3"}>
+      <div className={compact ? "grid gap-3" : "grid gap-3 sm:grid-cols-2"}>
         <Input name="authorName" required minLength={2} maxLength={60} placeholder="Your name" autoComplete="name" />
-        <Input name="mobile" type="tel" required inputMode="numeric" pattern="[6-9][0-9]{9}" minLength={10} maxLength={10} placeholder="10-digit mobile (kept private)" autoComplete="tel" />
+        <Input name="email" type="email" required maxLength={120} placeholder="Email (for verification)" autoComplete="email" />
+        <Input name="mobile" type="tel" required inputMode="numeric" pattern="[6-9][0-9]{9}" minLength={10} maxLength={10} placeholder="10-digit mobile (private)" autoComplete="tel" />
         <Input name="city" maxLength={60} placeholder="City (optional)" autoComplete="address-level2" />
       </div>
       <Textarea name="body" required minLength={4} maxLength={2000} placeholder={parentId ? "Write your reply..." : "Share your question or experience about cataract surgery, IOLs or pricing..."} rows={compact ? 3 : 4} />
       {error && <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" />Mobile stays private — only your name & city show.</p>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" />Email & mobile stay private — only your name & city show.</p>
         <Button type="submit" size="sm" disabled={submitting}>
           {submitting ? <><Loader2 className="animate-spin" /> Posting</> : <><Send /> {parentId ? "Reply" : "Post"}</>}
         </Button>
