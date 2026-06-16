@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { EyeOff, Eye, Trash2, ShieldAlert, LogOut } from "lucide-react";
+import { EyeOff, Eye, Trash2, ShieldAlert, LogOut, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { listAdminPosts, setPostStatus, deleteAdminPost, checkIsAdmin } from "@/lib/forum-admin.functions";
+import { listAdminPosts, setPostStatus, deleteAdminPost, checkIsAdmin, adminVerifyPost } from "@/lib/forum-admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/forum")({
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/admin/forum")({
 
 function AdminForum() {
   const qc = useQueryClient();
-  const [filter, setFilter] = useState<"all" | "published" | "hidden" | "reported">("all");
+  const [filter, setFilter] = useState<"all" | "pending" | "published" | "hidden" | "reported">("all");
 
   const { data: adminCheck, isLoading: checking } = useQuery({
     queryKey: ["is-admin"],
@@ -37,6 +37,10 @@ function AdminForum() {
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this post permanently?")) return;
     await deleteAdminPost({ data: { postId: id } });
+    refresh();
+  };
+  const handleVerify = async (id: string) => {
+    await adminVerifyPost({ data: { postId: id } });
     refresh();
   };
   const signOut = async () => {
@@ -70,7 +74,7 @@ function AdminForum() {
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        {(["all", "reported", "published", "hidden"] as const).map((f) => (
+        {(["all", "pending", "reported", "published", "hidden"] as const).map((f) => (
           <Button key={f} size="sm" variant={filter === f ? "default" : "outline"} onClick={() => setFilter(f)}>
             {f[0].toUpperCase() + f.slice(1)}
           </Button>
@@ -88,19 +92,27 @@ function AdminForum() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground">
-                    {p.author_name} <span className="text-xs font-normal text-muted-foreground">· {p.author_mobile}</span>
+                    {p.author_name}
+                    {p.author_email && <span className="ml-2 text-xs font-normal text-muted-foreground">· {p.author_email}</span>}
+                    <span className="ml-2 text-xs font-normal text-muted-foreground">· {p.author_mobile}</span>
                     {p.author_city && <span className="ml-2 text-xs font-normal text-muted-foreground">{p.author_city}</span>}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {p.forum_threads?.title} · {new Date(p.created_at).toLocaleString("en-IN")}
                     {p.reports_count > 0 && <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-destructive">⚑ {p.reports_count} reports</span>}
                     {p.status === "hidden" && <span className="ml-2 inline-flex items-center rounded-full bg-muted px-2 py-0.5">Hidden</span>}
+                    {p.status === "pending_verification" && <span className="ml-2 inline-flex items-center rounded-full bg-warning/15 px-2 py-0.5 text-warning-foreground">Awaiting email verification</span>}
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button size="sm" variant="outline" onClick={() => handleHide(p.id, p.status)}>
-                    {p.status === "hidden" ? <><Eye className="h-3.5 w-3.5" />Restore</> : <><EyeOff className="h-3.5 w-3.5" />Hide</>}
-                  </Button>
+                <div className="flex flex-wrap gap-2">
+                  {p.status === "pending_verification" && (
+                    <Button size="sm" variant="default" onClick={() => handleVerify(p.id)}><MailCheck className="h-3.5 w-3.5" />Approve</Button>
+                  )}
+                  {p.status !== "pending_verification" && (
+                    <Button size="sm" variant="outline" onClick={() => handleHide(p.id, p.status)}>
+                      {p.status === "hidden" ? <><Eye className="h-3.5 w-3.5" />Restore</> : <><EyeOff className="h-3.5 w-3.5" />Hide</>}
+                    </Button>
+                  )}
                   <Button size="sm" variant="destructive" onClick={() => handleDelete(p.id)}><Trash2 className="h-3.5 w-3.5" />Delete</Button>
                 </div>
               </div>

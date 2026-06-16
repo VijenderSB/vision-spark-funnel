@@ -32,6 +32,7 @@ import { Route as AboutCataractTreatmentRouteImport } from './routes/about-catar
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
+import { Route as ForumVerifyTokenRouteImport } from './routes/forum.verify.$token'
 import { Route as ForumScopeTypeScopeSlugRouteImport } from './routes/forum.$scopeType.$scopeSlug'
 import { Route as AuthenticatedAdminForumRouteImport } from './routes/_authenticated/admin.forum'
 
@@ -151,6 +152,11 @@ const AboutCataractCausesRiskFactorsRoute =
     path: '/causes-risk-factors',
     getParentRoute: () => AboutCataractRoute,
   } as any)
+const ForumVerifyTokenRoute = ForumVerifyTokenRouteImport.update({
+  id: '/verify/$token',
+  path: '/verify/$token',
+  getParentRoute: () => ForumRoute,
+} as any)
 const ForumScopeTypeScopeSlugRoute = ForumScopeTypeScopeSlugRouteImport.update({
   id: '/$scopeType/$scopeSlug',
   path: '/$scopeType/$scopeSlug',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/forum/': typeof ForumIndexRoute
   '/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
+  '/forum/verify/$token': typeof ForumVerifyTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/forum': typeof ForumIndexRoute
   '/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
+  '/forum/verify/$token': typeof ForumVerifyTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/forum/': typeof ForumIndexRoute
   '/_authenticated/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
+  '/forum/verify/$token': typeof ForumVerifyTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -267,6 +276,7 @@ export interface FileRouteTypes {
     | '/forum/'
     | '/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
+    | '/forum/verify/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -291,6 +301,7 @@ export interface FileRouteTypes {
     | '/forum'
     | '/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
+    | '/forum/verify/$token'
   id:
     | '__root__'
     | '/'
@@ -318,6 +329,7 @@ export interface FileRouteTypes {
     | '/forum/'
     | '/_authenticated/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
+    | '/forum/verify/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -503,6 +515,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutCataractCausesRiskFactorsRouteImport
       parentRoute: typeof AboutCataractRoute
     }
+    '/forum/verify/$token': {
+      id: '/forum/verify/$token'
+      path: '/verify/$token'
+      fullPath: '/forum/verify/$token'
+      preLoaderRoute: typeof ForumVerifyTokenRouteImport
+      parentRoute: typeof ForumRoute
+    }
     '/forum/$scopeType/$scopeSlug': {
       id: '/forum/$scopeType/$scopeSlug'
       path: '/$scopeType/$scopeSlug'
@@ -554,11 +573,13 @@ const AboutCataractRouteWithChildren = AboutCataractRoute._addFileChildren(
 interface ForumRouteChildren {
   ForumIndexRoute: typeof ForumIndexRoute
   ForumScopeTypeScopeSlugRoute: typeof ForumScopeTypeScopeSlugRoute
+  ForumVerifyTokenRoute: typeof ForumVerifyTokenRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
   ForumIndexRoute: ForumIndexRoute,
   ForumScopeTypeScopeSlugRoute: ForumScopeTypeScopeSlugRoute,
+  ForumVerifyTokenRoute: ForumVerifyTokenRoute,
 }
 
 const ForumRouteWithChildren = ForumRoute._addFileChildren(ForumRouteChildren)
