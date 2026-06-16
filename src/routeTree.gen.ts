@@ -13,12 +13,16 @@ import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
+import { Route as ForumRouteImport } from './routes/forum'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as CityRouteImport } from './routes/$city'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ForumIndexRouteImport } from './routes/forum.index'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as IolManufacturersManufacturerRouteImport } from './routes/iol-manufacturers.$manufacturer'
@@ -28,6 +32,8 @@ import { Route as AboutCataractTreatmentRouteImport } from './routes/about-catar
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
+import { Route as ForumScopeTypeScopeSlugRouteImport } from './routes/forum.$scopeType.$scopeSlug'
+import { Route as AuthenticatedAdminForumRouteImport } from './routes/_authenticated/admin.forum'
 
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
@@ -49,6 +55,11 @@ const LensOptionsRoute = LensOptionsRouteImport.update({
   path: '/lens-options',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForumRoute = ForumRouteImport.update({
+  id: '/forum',
+  path: '/forum',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
@@ -64,6 +75,11 @@ const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   path: '/cashless-mediclaim',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutCataractRoute = AboutCataractRouteImport.update({
   id: '/about-cataract',
   path: '/about-cataract',
@@ -74,10 +90,19 @@ const CityRoute = CityRouteImport.update({
   path: '/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ForumIndexRoute = ForumIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ForumRoute,
 } as any)
 const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
   id: '/',
@@ -126,14 +151,26 @@ const AboutCataractCausesRiskFactorsRoute =
     path: '/causes-risk-factors',
     getParentRoute: () => AboutCataractRoute,
   } as any)
+const ForumScopeTypeScopeSlugRoute = ForumScopeTypeScopeSlugRouteImport.update({
+  id: '/$scopeType/$scopeSlug',
+  path: '/$scopeType/$scopeSlug',
+  getParentRoute: () => ForumRoute,
+} as any)
+const AuthenticatedAdminForumRoute = AuthenticatedAdminForumRouteImport.update({
+  id: '/admin/forum',
+  path: '/admin/forum',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
+  '/auth': typeof AuthRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -147,10 +184,14 @@ export interface FileRoutesByFullPath {
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
+  '/forum/': typeof ForumIndexRoute
+  '/admin/forum': typeof AuthenticatedAdminForumRoute
+  '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
+  '/auth': typeof AuthRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -167,15 +208,21 @@ export interface FileRoutesByTo {
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract': typeof AboutCataractIndexRoute
+  '/forum': typeof ForumIndexRoute
+  '/admin/forum': typeof AuthenticatedAdminForumRoute
+  '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
+  '/auth': typeof AuthRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -189,6 +236,9 @@ export interface FileRoutesById {
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
+  '/forum/': typeof ForumIndexRoute
+  '/_authenticated/admin/forum': typeof AuthenticatedAdminForumRoute
+  '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -196,9 +246,11 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/about-cataract'
+    | '/auth'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/forum'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
@@ -212,10 +264,14 @@ export interface FileRouteTypes {
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
+    | '/forum/'
+    | '/admin/forum'
+    | '/forum/$scopeType/$scopeSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$city'
+    | '/auth'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
@@ -232,14 +288,20 @@ export interface FileRouteTypes {
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract'
+    | '/forum'
+    | '/admin/forum'
+    | '/forum/$scopeType/$scopeSlug'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/$city'
     | '/about-cataract'
+    | '/auth'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/forum'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
@@ -253,15 +315,21 @@ export interface FileRouteTypes {
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
+    | '/forum/'
+    | '/_authenticated/admin/forum'
+    | '/forum/$scopeType/$scopeSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   CityRoute: typeof CityRoute
   AboutCataractRoute: typeof AboutCataractRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  ForumRoute: typeof ForumRouteWithChildren
   LensOptionsRoute: typeof LensOptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -302,6 +370,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LensOptionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forum': {
+      id: '/forum'
+      path: '/forum'
+      fullPath: '/forum'
+      preLoaderRoute: typeof ForumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
@@ -323,6 +398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CashlessMediclaimRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about-cataract': {
       id: '/about-cataract'
       path: '/about-cataract'
@@ -337,12 +419,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/forum/': {
+      id: '/forum/'
+      path: '/'
+      fullPath: '/forum/'
+      preLoaderRoute: typeof ForumIndexRouteImport
+      parentRoute: typeof ForumRoute
     }
     '/about-cataract/': {
       id: '/about-cataract/'
@@ -407,8 +503,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutCataractCausesRiskFactorsRouteImport
       parentRoute: typeof AboutCataractRoute
     }
+    '/forum/$scopeType/$scopeSlug': {
+      id: '/forum/$scopeType/$scopeSlug'
+      path: '/$scopeType/$scopeSlug'
+      fullPath: '/forum/$scopeType/$scopeSlug'
+      preLoaderRoute: typeof ForumScopeTypeScopeSlugRouteImport
+      parentRoute: typeof ForumRoute
+    }
+    '/_authenticated/admin/forum': {
+      id: '/_authenticated/admin/forum'
+      path: '/admin/forum'
+      fullPath: '/admin/forum'
+      preLoaderRoute: typeof AuthenticatedAdminForumRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminForumRoute: typeof AuthenticatedAdminForumRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminForumRoute: AuthenticatedAdminForumRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface AboutCataractRouteChildren {
   AboutCataractCausesRiskFactorsRoute: typeof AboutCataractCausesRiskFactorsRoute
@@ -430,13 +551,28 @@ const AboutCataractRouteWithChildren = AboutCataractRoute._addFileChildren(
   AboutCataractRouteChildren,
 )
 
+interface ForumRouteChildren {
+  ForumIndexRoute: typeof ForumIndexRoute
+  ForumScopeTypeScopeSlugRoute: typeof ForumScopeTypeScopeSlugRoute
+}
+
+const ForumRouteChildren: ForumRouteChildren = {
+  ForumIndexRoute: ForumIndexRoute,
+  ForumScopeTypeScopeSlugRoute: ForumScopeTypeScopeSlugRoute,
+}
+
+const ForumRouteWithChildren = ForumRoute._addFileChildren(ForumRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   CityRoute: CityRoute,
   AboutCataractRoute: AboutCataractRouteWithChildren,
+  AuthRoute: AuthRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  ForumRoute: ForumRouteWithChildren,
   LensOptionsRoute: LensOptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -449,13 +585,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
