@@ -14,7 +14,7 @@ const securityHeaders: Record<string, string> = {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     "font-src 'self' data:",
-    "connect-src 'self'",
+    "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
     "upgrade-insecure-requests",
   ].join("; "),
   "Cross-Origin-Opener-Policy": "same-origin",
