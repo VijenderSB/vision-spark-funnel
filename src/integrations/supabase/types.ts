@@ -17,11 +17,14 @@ export type Database = {
       forum_posts: {
         Row: {
           author_city: string | null
+          author_email: string | null
           author_mobile: string
           author_name: string
           body: string
           created_at: string
           id: string
+          otp_code: string | null
+          otp_expires_at: string | null
           parent_id: string | null
           reports_count: number
           request_fingerprint: string
@@ -29,14 +32,19 @@ export type Database = {
           status: string
           thread_id: string
           updated_at: string
+          verification_token: string | null
+          verified_at: string | null
         }
         Insert: {
           author_city?: string | null
+          author_email?: string | null
           author_mobile: string
           author_name: string
           body: string
           created_at?: string
           id?: string
+          otp_code?: string | null
+          otp_expires_at?: string | null
           parent_id?: string | null
           reports_count?: number
           request_fingerprint: string
@@ -44,14 +52,19 @@ export type Database = {
           status?: string
           thread_id: string
           updated_at?: string
+          verification_token?: string | null
+          verified_at?: string | null
         }
         Update: {
           author_city?: string | null
+          author_email?: string | null
           author_mobile?: string
           author_name?: string
           body?: string
           created_at?: string
           id?: string
+          otp_code?: string | null
+          otp_expires_at?: string | null
           parent_id?: string | null
           reports_count?: number
           request_fingerprint?: string
@@ -59,6 +72,8 @@ export type Database = {
           status?: string
           thread_id?: string
           updated_at?: string
+          verification_token?: string | null
+          verified_at?: string | null
         }
         Relationships: [
           {
@@ -202,6 +217,30 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      verified_identities: {
+        Row: {
+          browser_token: string
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+        }
+        Insert: {
+          browser_token: string
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+        }
+        Update: {
+          browser_token?: string
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
         }
         Relationships: []
       }
