@@ -21,7 +21,8 @@ import {
   Building2,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cataract-tech.jpg";
-import patientsImg from "@/assets/happy-patients.jpg";
+import patientsAsset from "@/assets/happy-patients-family.png.asset.json";
+const patientsImg = patientsAsset.url;
 import lensAsset from "@/assets/tecnis.jpg.asset.json";
 const lensImg = lensAsset.url;
 import asphericIol from "@/assets/aspheric-iol.png.asset.json";
