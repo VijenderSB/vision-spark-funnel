@@ -27,7 +27,6 @@ function AuthPage() {
       if (mode === "sign-in") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/_authenticated/admin/forum" as never }).catch(() => window.location.replace("/admin/forum"));
         window.location.replace("/admin/forum");
       } else {
         const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/admin/forum" } });
