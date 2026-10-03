@@ -29,7 +29,7 @@ export const Route = createFileRoute("/iol-brands/$brand")({
 });
 
 function BrandPage() {
-  const loaderData = Route.useLoaderData();
+  const loaderData = Route.useLoaderData() as { brand: IolBrand; bannerImage: string } | undefined;
   if (!loaderData) return null;
   const { brand, bannerImage } = loaderData;
   const manufacturer = brand.manufacturer;
