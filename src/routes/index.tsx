@@ -105,7 +105,7 @@ function LeadForm({ id, ctaLabel }: { id: string; ctaLabel: string }) {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl bg-card p-8 text-center shadow-[var(--shadow-elevated)]">
+      <div className="bg-card p-8 text-center shadow-[var(--shadow-elevated)]">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/10">
           <CheckCircle2 className="h-8 w-8 text-success" />
         </div>
@@ -125,7 +125,7 @@ function LeadForm({ id, ctaLabel }: { id: string; ctaLabel: string }) {
     <form
       id={id}
       onSubmit={onSubmit}
-      className="rounded-2xl bg-card p-6 shadow-[var(--shadow-elevated)] ring-1 ring-border md:p-8"
+      className="bg-card p-6 shadow-[var(--shadow-elevated)] ring-1 ring-border md:p-8"
     >
       <div className="mb-5 flex items-center gap-2">
         <Sparkles className="h-5 w-5 text-gold-deep" />
@@ -330,7 +330,7 @@ function Index() {
               <Pill>PSU &amp; Corporate</Pill>
             </div>
 
-            <div className="mt-8 grid gap-3 rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur sm:grid-cols-2">
+            <div className="mt-8 grid gap-3 border-l-4 border-gold bg-white/10 p-5 backdrop-blur sm:grid-cols-2">
               <p className="col-span-full text-xs font-semibold uppercase tracking-wider text-gold">
                 Limited Period Benefits
               </p>
@@ -391,7 +391,7 @@ function Index() {
             ].map((s) => (
               <div
                 key={s}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]"
+                 className="flex items-center gap-3 border border-border bg-card p-4 shadow-[var(--shadow-soft)]"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                   <Eye className="h-5 w-5" />
@@ -411,7 +411,7 @@ function Index() {
             title="Why Thousands Are Choosing Advanced Cataract Surgery"
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+             <div className="border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
               <p className="text-sm font-semibold uppercase tracking-wider text-destructive">
                 Old Cataract Surgery
               </p>
@@ -429,7 +429,7 @@ function Index() {
                 ))}
               </ul>
             </div>
-            <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary to-[oklch(0.32_0.08_200)] p-6 text-white shadow-[var(--shadow-elevated)]">
+             <div className="relative overflow-hidden border border-primary/20 bg-gradient-to-br from-primary to-[oklch(0.32_0.08_200)] p-6 text-white shadow-[var(--shadow-elevated)]">
               <p className="text-sm font-semibold uppercase tracking-wider text-gold">
                 Modern Cataract Surgery
               </p>
@@ -461,7 +461,7 @@ function Index() {
             subtitle="Two world-class options. Our specialists guide you to the right choice."
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
+            <div className="border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
                 <Stethoscope className="h-6 w-6" />
               </div>
@@ -489,7 +489,7 @@ function Index() {
               </ul>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-gold/40 bg-card p-7 shadow-[var(--shadow-elevated)]">
+             <div className="relative overflow-hidden border-t-4 border-gold bg-card p-7 shadow-[var(--shadow-elevated)]">
               <div className="absolute right-4 top-4 rounded-full bg-[var(--gradient-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[oklch(0.22_0.05_200)]">
                 Most Advanced
               </div>
@@ -577,7 +577,7 @@ function Index() {
               <div
                 key={c.title}
                 className={
-                  "relative rounded-2xl border bg-card p-6 shadow-[var(--shadow-soft)] " +
+                   "relative border bg-card p-6 shadow-[var(--shadow-soft)] " +
                   (c.highlight
                     ? "border-gold/50 ring-2 ring-gold/30 shadow-[var(--shadow-elevated)]"
                     : "border-border")
@@ -619,7 +619,7 @@ function Index() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-8 rounded-2xl bg-card p-6 shadow-[var(--shadow-soft)] md:grid-cols-2 md:p-8">
+           <div className="mt-12 grid gap-8 border border-border bg-card p-6 shadow-[var(--shadow-soft)] md:grid-cols-2 md:p-8">
             <img
               src={lensImg}
               alt="Premium intraocular lens close-up"
@@ -694,7 +694,7 @@ function Index() {
             ].map((c) => (
               <div
                 key={c.title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+                 className="border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   {c.icon}
@@ -780,7 +780,7 @@ function Index() {
               ].map((c) => (
                 <div
                   key={c.t}
-                  className="flex items-start gap-3 rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
+                   className="flex items-start gap-3 border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                     {c.icon}
@@ -824,7 +824,7 @@ function Index() {
             ].map((t) => (
               <div
                 key={t.name}
-                className="relative rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+                 className="relative border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
               >
                 <Quote className="h-8 w-8 text-primary/20" />
                 <p className="mt-3 text-foreground leading-relaxed">{t.text}</p>
@@ -858,7 +858,7 @@ function Index() {
               { name: "Khanna Eye Centre", slug: "khanna" },
             ].map((h) => (
               <Link key={h.name} to="/centres/$slug" params={{ slug: h.slug }} className="block">
-                <div className="flex h-full items-center gap-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:border-primary/40 hover:shadow-md">
+                 <div className="flex h-full items-center gap-4 border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:border-primary/40 hover:shadow-md">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Building2 className="h-6 w-6" />
                   </div>

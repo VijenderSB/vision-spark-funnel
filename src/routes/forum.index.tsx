@@ -53,15 +53,15 @@ function ForumIndex() {
         ) : (
           <div className="mt-4 grid gap-6">
             {Array.from(grouped.entries()).map(([type, list]) => (
-              <div key={type}>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">{scopeLabels[type]}</h3>
-                <ul className="grid gap-2">
+              <div key={type} className="min-w-0">
+                <h3 className="mb-2 break-words text-xs font-semibold uppercase text-primary">{scopeLabels[type]}</h3>
+                <ul className="grid min-w-0 gap-2">
                   {list.map((t) => (
-                    <li key={t.id}>
-                      <Link to="/forum/$scopeType/$scopeSlug" params={{ scopeType: t.scope_type, scopeSlug: t.scope_slug }} className="flex items-center justify-between gap-3 border border-border bg-card p-4 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
+                    <li key={t.id} className="min-w-0">
+                      <Link to="/forum/$scopeType/$scopeSlug" params={{ scopeType: t.scope_type, scopeSlug: t.scope_slug }} className="flex max-w-full items-center justify-between gap-3 overflow-hidden border border-border bg-card p-4 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium text-foreground">{t.title}</p>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                             <MessageCircle className="h-3.5 w-3.5" />{t.post_count} {t.post_count === 1 ? "post" : "posts"}
                             {t.last_post_at && <span>· last activity {new Date(t.last_post_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}</span>}
                           </p>
