@@ -29,7 +29,9 @@ export const Route = createFileRoute("/iol-brands/$brand")({
 });
 
 function BrandPage() {
-  const { brand, bannerImage } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData();
+  if (!loaderData) return null;
+  const { brand, bannerImage } = loaderData;
   const manufacturer = brand.manufacturer;
   const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
   return (
