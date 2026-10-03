@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, Focus, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { iolBrandMap, type IolBrand } from "@/lib/iol-catalogue";
+import { iolBrandMap, type IolBrand, type IolManufacturer } from "@/lib/iol-catalogue";
 import { absoluteUrl } from "@/lib/seo";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
 import { getIolBrandBanner } from "@/lib/iol-banners";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/iol-brands/$brand")({
 });
 
 function BrandPage() {
-  const loaderData = Route.useLoaderData() as { brand: IolBrand; bannerImage: string } | undefined;
+  const loaderData = Route.useLoaderData() as { brand: IolBrand & { manufacturer: IolManufacturer }; bannerImage: string } | undefined;
   if (!loaderData) return null;
   const { brand, bannerImage } = loaderData;
   const manufacturer = brand.manufacturer;
