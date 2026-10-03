@@ -461,7 +461,7 @@ function Index() {
             subtitle="Two world-class options. Our specialists guide you to the right choice."
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-                 className="border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
+            <div className="border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
                 <Stethoscope className="h-6 w-6" />
               </div>
