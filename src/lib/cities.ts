@@ -1,4 +1,5 @@
 import { centreList, type Centre } from "@/lib/centres";
+import { nationalCities } from "@/lib/national-cities";
 
 export type City = {
   slug: string;
@@ -7,9 +8,11 @@ export type City = {
   tagline: string;
   intro: string;
   centreSlugs: string[];
+  seoTitle?: string;
+  established?: boolean;
 };
 
-export const cities: Record<string, City> = {
+export const regionalCities: Record<string, City> = {
   delhi: {
     slug: "delhi",
     name: "Delhi",
@@ -66,6 +69,11 @@ export const cities: Record<string, City> = {
   },
 };
 
+export const cities: Record<string, City> = {
+  ...nationalCities,
+  ...regionalCities,
+};
+
 export function getCityCentres(city: City): Centre[] {
   return city.centreSlugs
     .map((s) => centreList.find((c) => c.slug === s))
@@ -73,3 +81,4 @@ export function getCityCentres(city: City): Centre[] {
 }
 
 export const cityList = Object.values(cities);
+export const regionalCityList = Object.values(regionalCities);

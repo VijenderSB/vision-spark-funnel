@@ -24,6 +24,10 @@ const redirects: Record<string, string> = {
   "/healing-touch-eye-centre": "/centres/healing-touch-eye-centre",
   "/tewari-eye-centre": "/centres/tewari-eye-centre",
   "/khanna-eye-centre": "/centres/khanna-eye-centre",
+  "/meera-gupta-72-year-testimonial-premium-cataract-surgery": "/testimonials",
+  "/rajesh-pundit-65-year-testimonial-premium-cataract-surgery": "/testimonials",
+  "/ramesh-67-year-male-testimonial-premium-cataract-surgery": "/testimonials",
+  "/testimonials-category/common": "/testimonials",
 };
 
 export function getLegacyRedirect(pathname: string) {

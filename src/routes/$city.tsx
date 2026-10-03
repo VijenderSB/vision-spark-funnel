@@ -8,6 +8,8 @@ import {
   Phone,
   Sparkles,
   ArrowRight,
+  CircleHelp,
+  IndianRupee,
 } from "lucide-react";
 import bannerAsset from "@/assets/centre-banner.png.asset.json";
 import { cities, getCityCentres, type City } from "@/lib/cities";
@@ -18,7 +20,7 @@ export const Route = createFileRoute("/$city")({
   head: ({ params }) => {
     const c = cities[params.city];
     const title = c
-      ? `Cataract Surgery in ${c.name} — FREE Evaluation & Premium Lens Upgrade`
+      ? c.seoTitle ?? `Cataract Surgery in ${c.name} — FREE Evaluation & Premium Lens Upgrade`
       : "City not found";
     const desc =
       c?.intro ??
@@ -113,25 +115,22 @@ function CityPage() {
           <div className="space-y-10 lg:col-span-2">
             <div>
               <h2 className="text-2xl font-semibold text-foreground">
-                Partnered eye centres in {city.name}
+                {city.established && centres.length === 0 ? `Planning cataract surgery in ${city.name}` : `Partnered eye centres in ${city.name}`}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Hand-picked eye hospitals offering FREE cataract evaluation and premium
-                IOL upgrade for eligible patients.
+                {city.established && centres.length === 0
+                  ? `Use this guide to compare treatment choices, lens categories, likely cost factors and payment routes in ${city.name}.`
+                  : "Hand-picked eye hospitals offering FREE cataract evaluation and premium IOL upgrade for eligible patients."}
               </p>
 
               {centres.length === 0 ? (
-                <div className="mt-6 rounded-2xl border border-dashed border-border bg-card p-8 text-center">
-                  <Building2 className="mx-auto h-10 w-10 text-primary" />
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">
-                    Network expanding in {city.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    We are onboarding leading cataract surgeons in {city.name}.
-                    Share your details on the right and our care coordinator will
-                    arrange a FREE evaluation at the closest partnered centre.
-                  </p>
-                </div>
+                city.established ? <NationalCityGuide city={city} /> : (
+                  <div className="mt-6 rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+                    <Building2 className="mx-auto h-10 w-10 text-primary" />
+                    <h3 className="mt-4 text-lg font-semibold text-foreground">Network expanding in {city.name}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">We are onboarding leading cataract surgeons in {city.name}. Share your details on the right and our care coordinator will arrange a FREE evaluation at the closest partnered centre.</p>
+                  </div>
+                )
               ) : (
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   {centres.map((c) => (
@@ -258,8 +257,7 @@ function CityLeadForm({ city }: { city: City }) {
         <h3 className="mt-4 text-lg font-semibold text-foreground">Request received</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           Thank you, {form.name.split(" ")[0]}. Our cataract care coordinator will call
-          you on {form.phone} shortly and help you book a FREE evaluation at the nearest
-          partnered centre in {city.name}.
+          you on {form.phone} shortly and help with your cataract-care options in {city.name}.
         </p>
       </div>
     );
@@ -271,10 +269,12 @@ function CityLeadForm({ city }: { city: City }) {
       className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
     >
       <h3 className="text-lg font-semibold text-foreground">
-        Book FREE cataract evaluation
+        {city.established ? "Request cataract guidance" : "Book FREE cataract evaluation"}
       </h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        Available at our partnered centres in {city.name}.
+        {city.established
+          ? `Tell us what you need to compare in ${city.name}.`
+          : `Available at our partnered centres in ${city.name}.`}
       </p>
       <div className="mt-5 space-y-4">
         <Field label="Full name">
@@ -336,16 +336,53 @@ function CityLeadForm({ city }: { city: City }) {
           </select>
         </Field>
       </div>
-      <button
+      <Button
         type="submit"
         className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
       >
         <Phone className="h-4 w-4" /> Request callback
-      </button>
+      </Button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         🔒 Your details are confidential. Used only for cataract consultation.
       </p>
     </form>
+  );
+}
+
+function NationalCityGuide({ city }: { city: City }) {
+  const guides = [
+    {
+      icon: IndianRupee,
+      title: `Cataract surgery cost in ${city.name}`,
+      text: "The final package can vary by hospital, surgeon, diagnostics, surgery method, IOL model, medicines and follow-up care. Ask for a written, itemised estimate before admission.",
+    },
+    {
+      icon: Sparkles,
+      title: "Compare lens options",
+      text: "Monofocal lenses usually prioritise one distance. Toric lenses correct eligible astigmatism, while multifocal, trifocal and EDOF designs may reduce dependence on glasses for selected patients.",
+    },
+    {
+      icon: Building2,
+      title: `Choosing a surgeon and hospital in ${city.name}`,
+      text: "Compare the surgeon’s cataract experience, biometry and corneal testing, infection-control standards, lens traceability, emergency support and the follow-up plan—not advertising claims alone.",
+    },
+    {
+      icon: CircleHelp,
+      title: "Insurance and cashless checks",
+      text: `Confirm whether the ${city.name} hospital and surgeon are currently in network, then check waiting periods, sub-limits, room eligibility, consumables and pre-authorisation requirements with the insurer or TPA.`,
+    },
+  ];
+
+  return (
+    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      {guides.map(({ icon: Icon, title, text }) => (
+        <article key={title} className="border border-border bg-card p-5">
+          <Icon className="h-6 w-6 text-primary" />
+          <h3 className="mt-4 font-semibold text-foreground">{title}</h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+        </article>
+      ))}
+    </div>
   );
 }
 

@@ -23,6 +23,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/cataract-technologies", changefreq: "monthly", priority: "0.9" },
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
   { path: "/forum", changefreq: "weekly", priority: "0.7" },
+  { path: "/testimonials", changefreq: "monthly", priority: "0.7" },
   { path: "/privacy-policy", changefreq: "yearly", priority: "0.2" },
   { path: "/terms-of-service", changefreq: "yearly", priority: "0.2" },
   { path: "/disclaimer", changefreq: "yearly", priority: "0.2" },
