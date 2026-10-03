@@ -23,16 +23,20 @@ function ForumIndex() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><MessageSquareText className="h-6 w-6" /></div>
+    <main>
+      <section className="bg-primary py-14 text-primary-foreground sm:py-20">
+      <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 sm:px-6">
+        <div className="flex h-12 w-12 items-center justify-center bg-primary-foreground/10 text-accent"><MessageSquareText className="h-6 w-6" /></div>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Patient Forum</h1>
-          <p className="text-sm text-muted-foreground">Ask anything about cataract surgery, IOLs and pricing. Posts are anonymous — your mobile stays private.</p>
+          <p className="text-xs font-bold uppercase text-accent">Patient community</p>
+          <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Patient Forum</h1>
+          <p className="mt-2 text-sm text-primary-foreground/80">Ask anything about cataract surgery, IOLs and pricing. Posts are anonymous — your mobile stays private.</p>
         </div>
       </div>
+      </section>
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
 
-      <section className="mt-8 rounded-2xl border border-border bg-card p-5">
+      <section className="border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
         <h2 className="text-lg font-semibold text-foreground">Start a general discussion</h2>
         <p className="mt-1 text-sm text-muted-foreground">Looking for IOL or centre specific advice? Open the page and use the chat widget bottom-right to post in context.</p>
         <div className="mt-4">
@@ -54,7 +58,7 @@ function ForumIndex() {
                 <ul className="grid gap-2">
                   {list.map((t) => (
                     <li key={t.id}>
-                      <Link to="/forum/$scopeType/$scopeSlug" params={{ scopeType: t.scope_type, scopeSlug: t.scope_slug }} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-primary/50">
+                      <Link to="/forum/$scopeType/$scopeSlug" params={{ scopeType: t.scope_type, scopeSlug: t.scope_slug }} className="flex items-center justify-between gap-3 border border-border bg-card p-4 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium text-foreground">{t.title}</p>
                           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -72,6 +76,7 @@ function ForumIndex() {
           </div>
         )}
       </section>
+      </div>
     </main>
   );
 }

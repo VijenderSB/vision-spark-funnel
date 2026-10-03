@@ -41,13 +41,13 @@ function ManufacturerPage() {
   const { manufacturer, bannerImage } = Route.useLoaderData() as { manufacturer: IolManufacturer; bannerImage: string };
   return (
     <main className="min-h-screen bg-background">
-      <section className="relative isolate overflow-hidden border-b border-border bg-primary">
+       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary">
         <img src={bannerImage} alt="Intraocular lens research and manufacturing" width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
-        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+         <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>
           <div className="mt-7 flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/10 text-primary-foreground"><Factory className="h-7 w-7" /></div>
+             <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Factory className="h-7 w-7" /></div>
             <div><p className="text-sm font-medium uppercase tracking-wide text-accent">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Compare the {manufacturer.name} lens families commonly available through cataract centres in India.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" banner className="mt-6" /></div>
           </div>
         </div>
@@ -56,13 +56,13 @@ function ManufacturerPage() {
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[['Lens types', manufacturer.types], ['Material', manufacturer.material], ['Key features', manufacturer.features], ['Potential benefits', manufacturer.benefits]].map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-border bg-card p-5"><p className="text-xs font-semibold uppercase tracking-wider text-primary">{label}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value}</p></div>
+             <div key={label} className="border-t-4 border-primary bg-card p-5 shadow-[var(--shadow-soft)]"><p className="text-xs font-semibold uppercase text-primary">{label}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value}</p></div>
           ))}
         </div>
         <div className="mt-14 flex items-center gap-3"><Layers3 className="h-6 w-6 text-primary" /><h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{manufacturer.name} brand pages</h2></div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {manufacturer.brands.map((item) => (
-            <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group rounded-2xl border border-border bg-card p-6 transition hover:border-primary/50">
+             <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group border border-border bg-card p-6 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
               <p className="text-xs font-medium uppercase tracking-wide text-primary">{item.type}</p><h3 className="mt-2 text-xl font-semibold text-foreground">{item.name}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.benefit}</p><span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">View brand details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
             </Link>
           ))}

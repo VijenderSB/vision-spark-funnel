@@ -94,11 +94,11 @@ function CashlessMediclaimPage() {
     <div className="min-h-screen bg-background">
       {/* Hero */}
       <PageBanner image={bannerImage} alt="Cashless health insurance support for cataract care" maxWidth="max-w-5xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+           <div className="inline-flex items-center gap-2 border-l-2 border-accent bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
             <ShieldCheck className="h-3.5 w-3.5 text-accent" />
             Cashless Mediclaim Desk
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
+           <h1 className="mt-4 text-3xl font-semibold text-primary-foreground sm:text-5xl">
             Cashless Mediclaim for Cataract Surgery
           </h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
@@ -161,7 +161,7 @@ function CashlessMediclaimPage() {
           <p className="mt-3 text-muted-foreground">From first call to discharge — typically 1 to 3 days.</p>
           <ol className="mt-8 space-y-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
+               <li key={s.title} className="flex gap-4 border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <s.icon className="h-5 w-5" />
                 </div>
@@ -200,7 +200,7 @@ function CashlessMediclaimPage() {
 
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {insurerGroups.map((group) => (
-              <article key={group.title} className="rounded-2xl border border-border bg-card p-6">
+               <article key={group.title} className="border-t-4 border-primary bg-card p-6 shadow-[var(--shadow-soft)]">
                 <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
                 <ul className="mt-5 space-y-2.5">

@@ -42,9 +42,9 @@ function AuthPage() {
 
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-10 sm:px-6">
-      <div className="w-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-elevated)]">
+      <div className="w-full border border-border bg-card p-7 shadow-[var(--shadow-elevated)]">
         <div className="mb-4 flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><Shield className="h-5 w-5" /></div>
+          <div className="flex h-10 w-10 items-center justify-center bg-primary text-primary-foreground"><Shield className="h-5 w-5" /></div>
           <div>
             <h1 className="text-lg font-semibold text-foreground">Admin {mode === "sign-in" ? "sign in" : "sign up"}</h1>
             <p className="text-xs text-muted-foreground">Forum moderation access only.</p>

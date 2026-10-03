@@ -233,7 +233,7 @@ function CataractTechnologiesPage() {
             <div
               key={tech.id}
               id={tech.id}
-              className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+               className="border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8"
             >
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -297,7 +297,7 @@ function CataractTechnologiesPage() {
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             At-a-glance comparison
           </h2>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+           <div className="mt-6 overflow-hidden border border-border bg-card shadow-[var(--shadow-soft)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
@@ -372,7 +372,7 @@ function CataractTechnologiesPage() {
           {workflowSteps.map((s) => (
             <div
               key={s.step}
-              className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6"
+               className="flex items-start gap-4 border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-6"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <s.icon className="h-5 w-5" />
