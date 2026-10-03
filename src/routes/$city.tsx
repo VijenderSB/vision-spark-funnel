@@ -82,33 +82,26 @@ function CityPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
+        <img src={bannerAsset.url} alt={`Cataract surgery in ${city.name}`} className="absolute inset-0 h-full w-full object-cover" width={1344} height={512} />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+        <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-14 sm:px-6 sm:py-16">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
-          <div className="mt-6 flex flex-col items-start gap-6 lg:flex-row lg:items-center">
-            <div className="flex-1">
-              <p className="text-sm font-medium uppercase tracking-wide text-primary">
+          <div className="mt-6 max-w-3xl">
+            <div>
+              <p className="text-sm font-medium uppercase text-accent">
                 Cataract Care · {city.state}
               </p>
-              <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">
                 Cataract Surgery in {city.name}
               </h1>
-              <p className="mt-3 text-lg text-muted-foreground">{city.tagline}</p>
-              <p className="mt-4 max-w-2xl text-muted-foreground">{city.intro}</p>
-            </div>
-            <div className="w-full shrink-0 overflow-hidden rounded-2xl lg:w-[420px]">
-              <img
-                src={bannerAsset.url}
-                alt={`Cataract surgery in ${city.name}`}
-                className="h-48 w-full object-cover sm:h-56 lg:h-48"
-                width={1344}
-                height={512}
-              />
+              <p className="mt-3 text-lg text-primary-foreground/90">{city.tagline}</p>
+              <p className="mt-4 max-w-2xl text-primary-foreground/75">{city.intro}</p>
             </div>
           </div>
         </div>
@@ -146,7 +139,7 @@ function CityPage() {
                       key={c.slug}
                       to="/centres/$slug"
                       params={{ slug: c.slug }}
-                      className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]"
+                      className="group flex flex-col border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]"
                     >
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">

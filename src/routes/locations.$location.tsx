@@ -89,22 +89,23 @@ function MicroLocationPage() {
   const faqs = getLocationFaqs(location.name);
   return (
     <main className="min-h-screen bg-background">
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_420px] lg:items-center">
+      <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
+        <img src={bannerAsset.url} alt={`Cataract care near ${location.name}`} className="absolute inset-0 h-full w-full object-cover" width={1344} height={512} />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+        <div className="relative mx-auto flex min-h-[430px] max-w-6xl items-end px-4 py-14 sm:px-6 sm:py-16">
           <div>
-            <Link to="/$city" params={{ city: "delhi" }} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <Link to="/$city" params={{ city: "delhi" }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
               <ArrowLeft className="h-4 w-4" /> Delhi cataract care
             </Link>
-            <p className="mt-6 text-sm font-medium uppercase tracking-wide text-primary">{location.zone} · Local eye care</p>
-            <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground sm:text-4xl">Cataract Surgery in {location.name}</h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            <p className="mt-6 text-sm font-medium uppercase text-accent">{location.zone} · Local eye care</p>
+            <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">Cataract Surgery in {location.name}</h1>
+            <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80">
               Access trusted cataract surgeons, advanced diagnostics and premium lens options near {location.name}, {location.city}.
             </p>
             <Button asChild className="mt-7 gap-2">
               <a href="tel:+919999999999"><Phone className="h-4 w-4" /> Book FREE evaluation</a>
             </Button>
           </div>
-          <img src={bannerAsset.url} alt={`Cataract care near ${location.name}`} className="h-56 w-full rounded-2xl object-cover" width={1344} height={512} />
         </div>
       </section>
 
@@ -128,7 +129,7 @@ function MicroLocationPage() {
             <h2 className="text-xl font-semibold text-foreground">Nearby partnered centres</h2>
             <div className="mt-4 space-y-4">
               {nearbyCentres.map((centre: Centre) => (
-                <Link key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} className="group block rounded-2xl border border-border bg-card p-5 transition hover:border-primary/50">
+                <Link key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} className="group block border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
                   <div className="flex items-center gap-3"><Building2 className="h-5 w-5 text-primary" /><h3 className="font-semibold text-foreground">{centre.name}</h3></div>
                   <p className="mt-2 text-sm text-muted-foreground">{centre.tagline}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View centre <ArrowRight className="h-4 w-4" /></span>

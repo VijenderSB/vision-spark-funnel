@@ -82,33 +82,35 @@ function CentrePage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
+        <img src={bannerAsset.url} alt={`${centre.name} banner`} className="absolute inset-0 h-full w-full object-cover" width={1344} height={512} />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+        <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-14 sm:px-6 sm:py-16">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
-          <div className="mt-6 flex flex-col items-start gap-6 lg:flex-row lg:items-center">
-            <div className="flex-1">
+          <div className="mt-6 max-w-3xl">
+            <div>
               <div className="flex items-start gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-accent">
                   <Building2 className="h-7 w-7" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium uppercase tracking-wide text-primary">
+                  <p className="text-sm font-medium uppercase text-accent">
                     Partnered Eye Hospital
                   </p>
-                  <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+                  <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">
                     {centre.name}
                   </h1>
-                  <p className="mt-3 text-lg text-muted-foreground">{centre.tagline}</p>
+                  <p className="mt-3 text-lg text-primary-foreground/80">{centre.tagline}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {centre.locations.map((l) => (
                       <span
                         key={l.label}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground"
+                        className="inline-flex items-center gap-1.5 border border-primary-foreground/20 bg-primary/30 px-3 py-1 text-xs font-medium"
                       >
                         <MapPin className="h-3.5 w-3.5 text-primary" /> {l.label}
                       </span>
@@ -116,15 +118,6 @@ function CentrePage() {
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="w-full shrink-0 overflow-hidden rounded-2xl lg:w-[420px]">
-              <img
-                src={bannerAsset.url}
-                alt={`${centre.name} banner`}
-                className="h-48 w-full object-cover sm:h-56 lg:h-48"
-                width={1344}
-                height={512}
-              />
             </div>
           </div>
         </div>
