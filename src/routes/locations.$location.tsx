@@ -83,7 +83,9 @@ function getLocationFaqs(locationName: string) {
 }
 
 function MicroLocationPage() {
-  const { location, nearbyCentres } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData() as { location: (typeof microLocations)[string]; nearbyCentres: Centre[] } | undefined;
+  if (!loaderData) return null;
+  const { location, nearbyCentres } = loaderData;
   const faqs = getLocationFaqs(location.name);
   return (
     <main className="min-h-screen bg-background">

@@ -17,11 +17,13 @@ export const Route = createFileRoute("/forum/$scopeType/$scopeSlug")({
   }) : { meta: [] },
   component: ThreadPage,
   notFoundComponent: () => <p className="mx-auto max-w-3xl px-4 py-10">Discussion not found.</p>,
-  errorComponent: ({ error }) => <p className="mx-auto max-w-3xl px-4 py-10 text-sm text-destructive">{error.message}</p>,
+  errorComponent: ({ error }) => <p className="mx-auto max-w-3xl px-4 py-10 text-sm text-destructive">{error instanceof Error ? error.message : "This discussion could not load."}</p>,
 });
 
 function ThreadPage() {
-  const { scope } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData();
+  if (!loaderData) return null;
+  const { scope } = loaderData;
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <Link to="/forum" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All discussions</Link>

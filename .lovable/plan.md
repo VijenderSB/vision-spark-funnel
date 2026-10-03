@@ -1,79 +1,97 @@
-## What we'll build
+# Cataract Upgrade redesign plan
 
-A patient discussion forum focused on cataract concerns (especially IOL prices), reachable from every page.
+## Objective
 
-### 1. Posting model — anonymous (name + mobile)
-- Posters enter **name, mobile, city, message** (same trust pattern as the existing IOL price enquiry).
-- Server-side rate limiting per mobile + fingerprint (mirrors `submitIolPriceEnquiry`).
-- Mobile number is stored but **never displayed publicly** — only the name + city shows on the post.
-- Honeypot + min-time-on-form anti-bot, same as existing forms.
+Modernize the existing website using CataractRx only as a structural reference, while preserving every current public URL, the specific content already written for each page, the current page-to-image assignments, forum functionality, enquiry forms, and search visibility.
 
-### 2. Discussion structure — per-IOL & per-centre threads (auto-attached)
-Each discussion thread is tied to a "scope":
-- `iol_brand` (e.g. Tecnis Symfony) — auto-linked from `/iol-brands/$brand`
-- `iol_manufacturer` (e.g. J&J) — auto-linked from `/iol-manufacturers/$manufacturer`
-- `centre` — auto-linked from `/centres/$slug`
-- `location` — auto-linked from `/locations/$location` and `/$city`
-- `general` — fallback for the standalone forum page
+The result will remain an original Cataract Upgrade design and will not copy CataractRx branding, wording, testimonials, prices, claims, or images.
 
-When a patient posts from an IOL/centre page, the post automatically lands in that page's thread. The same thread is shown inline on that page and on the central `/forum` index.
+## Reference findings
 
-### 3. Surfaces
-- **`/forum`** — full forum page. Lists threads grouped by category (IOLs, Centres, General). Click → thread detail with all replies + reply box.
-- **`/forum/$scopeType/$scopeSlug`** — thread detail page.
-- **Floating widget** — bottom-right "Discuss prices 💬" button on every page (added in `__root.tsx`). Opens a side sheet showing the current page's thread (if scoped) + recent activity + quick post form.
-- **Header link** to `/forum` so it's reachable from main nav too.
+Useful ideas to adapt from CataractRx:
+- Clear patient journeys for cataract education, IOL selection, technology, insurance, locations, and treatment planning.
+- Strong first-screen hierarchy with one primary action.
+- Scannable lens comparisons, benefit summaries, FAQs, trust evidence, and next-step links.
+- Topic clusters that connect overview pages to detailed pages.
 
-### 4. Admin moderation
-- Lovable Cloud auth (email/password) — single sign-in at `/auth`.
-- `user_roles` table + `has_role()` security-definer function + `app_role` enum (`admin`, `user`) — follows the standard pattern, not stored on profile.
-- `/admin/forum` (under `_authenticated`, gated by admin role) — list posts, hide/unhide, delete, see reporter count + reported posts at the top.
-- Public "Report" button on each post increments a counter (rate-limited per fingerprint).
-- Posts default to **published**; admin can `hide` to remove from public view.
+Ideas not to copy:
+- Aggressive discounts, countdown-style urgency, unsupported superlatives, or guaranteed outcomes.
+- Dense, repetitive keyword copy and near-duplicate location content.
+- Crowded pricing cards or claims such as “completely glasses-free” without clinical qualification.
+- Reference-site assets, testimonials, contact details, or brand presentation.
 
-### 5. Database (one migration)
-```
-app_role enum: 'admin' | 'user'
-user_roles(user_id, role)                          + has_role() SECURITY DEFINER
-forum_threads(scope_type, scope_slug, title, slug) unique(scope_type, scope_slug)
-forum_posts(thread_id, parent_id, author_name, author_mobile, author_city,
-            body, status['published'|'hidden'], reports_count, fingerprint)
-forum_reports(post_id, fingerprint)                unique(post_id, fingerprint)
-```
-RLS:
-- `forum_threads`: anon + authenticated SELECT (public read).
-- `forum_posts`: anon + authenticated SELECT where `status='published'`; admins SELECT all. No public INSERT — writes go through server functions with service role.
-- `user_roles`, `forum_reports`: locked to admin / service role.
-- All public mutations (create post, report) go through `createServerFn` with rate-limiting, validation (Zod), and `supabaseAdmin` writes.
+## URL and content preservation
 
-### 6. Files
+No current public URL will be renamed or removed.
 
-**New**
-- `supabase/migrations/...sql` — schema above.
-- `src/lib/forum.functions.ts` — `listThreads`, `getThread`, `createPost`, `reportPost`.
-- `src/lib/forum-admin.functions.ts` — `listAllPostsAdmin`, `setPostStatus`, `deletePost` (require `requireSupabaseAuth` + admin check).
-- `src/lib/forum-scope.ts` — maps current pathname → `{scopeType, scopeSlug, title}`.
-- `src/components/ForumPostForm.tsx` — shared anonymous post form.
-- `src/components/ForumThreadView.tsx` — shared thread + replies renderer (used on `/forum/...` and inline on IOL/centre pages later if wanted).
-- `src/components/ForumWidget.tsx` — floating bottom-right button + Sheet panel.
-- `src/routes/forum.tsx` + `src/routes/forum.index.tsx` — index listing.
-- `src/routes/forum.$scopeType.$scopeSlug.tsx` — thread page.
-- `src/routes/auth.tsx` — sign-in / sign-up (email + password, no Google to avoid extra config churn).
-- `src/routes/_authenticated/route.tsx` — managed auth gate (if not present).
-- `src/routes/_authenticated/admin.forum.tsx` — moderation dashboard.
+| Current URL group | Content and imagery to retain | Planned presentation improvement |
+|---|---|---|
+| `/` | Current offer, eligibility content, forms, technology/lens sections, family image, IOL images, and current main image | Reorder into a calmer patient journey: understand the offer, compare choices, confirm eligibility, review trust information, then enquire |
+| `/about-cataract` and its symptoms, causes, diagnosis, and treatment pages | Existing medical copy and each topic-specific banner | Apply one consistent educational layout with contents navigation, readable sections, clinical notes, related pages, and clear next steps |
+| `/lens-options` | All current IOL types, manufacturers, brands, materials, features, benefits, and lens banner | Improve comparison tables, filters/anchors, decision guidance, and links to every manufacturer and brand page |
+| `/iol-manufacturers/{manufacturer}` | Existing manufacturer data and rotating manufacturer banners | Create a consistent manufacturer overview with brand directory, comparison cues, disclaimer, and price enquiry action |
+| `/iol-brands/{brand}` | Existing per-brand data, assigned lens-topic banners, and Price of IOL form | Present material, lens type, features, benefits, suitability questions, related brands, and enquiry action in a more legible hierarchy |
+| `/cataract-technologies` | Current technology content and uploaded surgery-equipment banner | Organize standard, laser, and robotic options into a neutral comparison and a clear treatment timeline |
+| `/cashless-mediclaim` | Existing insurer list, schemes, documents, approval process, form, and mediclaim banner | Make policy checks, exclusions, documents, and approval steps easier to scan without implying guaranteed approval |
+| `/{city}` | Existing city-specific copy, centres, FAQs, structured data, and operating-room image | Use a consistent local-care layout with genuinely city-specific information and linked nearby centres |
+| `/locations/{location}` | Existing micro-location copy, FAQs, nearby centres, and operating-room image | Standardize local navigation, centre cards, eligibility guidance, and location-specific FAQs |
+| `/centres/{slug}` | Existing centre details, doctor details/photos, address, services, and centre image | Improve centre identity, surgeon information, facilities, coverage, directions/contact actions, and related local links |
+| `/forum` and `/forum/{scopeType}/{scopeSlug}` | Existing 99 seeded discussions, posting, email verification, reports, and page-context threads | Improve browsing by topic, discussion readability, verification status, report action, and mobile posting flow |
+| `/forum/verify/{token}`, `/auth`, `/admin/forum` | Existing verification, sign-in, role checks, and moderation behavior | Visual alignment only; keep security and access behavior unchanged |
+| Legal pages | Existing legal wording and legal banner | Improve typography and section navigation only |
+| `/sitemap.xml` | Existing indexable URL coverage | Keep all retained URLs indexed and verify generated entries after each phase |
 
-**Edited**
-- `src/routes/__root.tsx` — mount `<ForumWidget />`.
-- `src/components/Header.tsx` — add "Forum" nav link.
-- `src/start.ts` — ensure `attachSupabaseAuth` middleware is registered (needed for admin server fns).
+## Implementation phases
 
-### 7. Out of scope (for this first cut)
-- No email/SMS notifications.
-- No edit/delete by the original poster (admin only) — keeps anonymous flow simple.
-- No likes/voting.
-- No rich text — plain text + line breaks only, escaped on render.
-- No inline thread embed inside IOL/centre pages yet — only the floating widget surfaces the page's thread there. Can add inline embed in a follow-up.
+### Phase 1 — Shared visual system and navigation
+- Refine typography, spacing, color roles, buttons, focus states, and section rhythm for a calm, trustworthy medical-information style.
+- Rework the header into clear groups: Cataract, Lens Options, Technology, Insurance, Centres/Locations, and Forum.
+- Balance the footer against the header, retaining all valid links.
+- Preserve the global patient-forum button and make sure it does not cover page actions on mobile.
+- Keep the current page-specific images; improve crops, overlays, text contrast, and accessible alternative text.
 
-### Notes
-- The first admin user: after deploying, sign up at `/auth`, then I'll run a one-time insert to grant your account the `admin` role (you'll tell me the email).
-- All schema changes go through one migration; you'll see the SQL for approval first.
+### Phase 2 — Home and primary patient journeys
+- Restructure the home page around one primary action and supporting pathways for lens choice, insurance, technology, locations, and the forum.
+- Retain current copy and imagery, editing only presentation and small clarity issues unless new copy is explicitly approved.
+- Keep existing form fields, validation, bot protection, and data handling unchanged.
+- Surface factual trust information only; do not invent patient counts, accreditations, prices, or outcomes.
+
+### Phase 3 — Cataract education and decision support
+- Redesign the shared cataract guide layout once, then apply it consistently across all five existing cataract URLs.
+- Improve lens and technology comparison layouts for accessibility on phones and desktops.
+- Add contextual links among diagnosis, treatment, technology, IOL, insurance, and forum discussions without creating duplicate pages.
+
+### Phase 4 — Manufacturer, brand, centre, city, and micro-location templates
+- Standardize each dynamic page family so all existing slugs inherit the new design without URL changes.
+- Retain every current manufacturer, brand, centre, doctor, city, location, and assigned image.
+- Keep the existing rotating IOL banner behavior unless later replaced by a fixed brand-specific image set.
+- Preserve each page’s unique title, description, canonical URL, structured data, FAQs, and relevant discussion scope.
+
+### Phase 5 — Forum and protected areas
+- Improve the forum index around the five seeded topic groups and make recent activity easier to scan.
+- Refine thread pages, replies, verification prompts, and reporting while preserving privacy controls and moderation behavior.
+- Align sign-in and moderation screens visually without changing role checks or protected access.
+
+### Phase 6 — SEO, accessibility, and final verification
+- Keep current URLs, canonical tags, metadata, structured data, robots rules, and sitemap coverage intact.
+- Correct the production site address used by canonical tags and structured data before launch.
+- Check headings, keyboard navigation, focus visibility, form labels, contrast, image descriptions, and readable tap targets.
+- Test every static route plus representative city, location, centre, manufacturer, brand, forum, verification, and admin routes on desktop and mobile.
+- Confirm enquiry submission, forum posting/verification, reporting, and moderation continue to work end to end.
+- Run broken-link, missing-image, console, runtime, and preview-health checks before publishing.
+
+## Important dependencies and safeguards
+
+- The footer currently contains placeholder phone/contact information. It should not be promoted more prominently until real details are supplied.
+- Testimonials, patient numbers, package prices, insurer acceptance, and clinical outcome claims will remain unchanged unless verified source material is provided.
+- New blog, standalone FAQ, contact, package, or treatment-planning URLs are not part of this first redesign because the requirement is to retain and improve the existing URL set.
+- The redesign will be implemented phase by phase so high-traffic pages can be reviewed before applying the same system to all dynamic pages.
+
+## Acceptance criteria
+
+- Every current public URL continues to resolve at the same address.
+- Every page retains its intended subject matter and current assigned image.
+- No reference-site wording, branding, media, testimonials, or pricing is copied.
+- Header, footer, page actions, enquiry forms, and forum work on mobile and desktop.
+- Dynamic city, location, centre, manufacturer, and brand pages remain individually indexable.
+- No broken links, missing images, build errors, serious accessibility failures, or regressions in enquiry/forum workflows remain.
