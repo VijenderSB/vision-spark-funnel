@@ -9,8 +9,8 @@
 
 # CataractRx launch migration
 
-- [ ] Inventory current CataractRx URLs and owned IOL images
-- [ ] Map legacy URLs to retained pages or permanent redirects
-- [ ] Assign owned product images to matching manufacturer and IOL pages
-- [ ] Change canonical URLs, social metadata, sitemap, and robots to www.cataractrx.com
+- [x] Inventory current CataractRx URLs and owned IOL images
+- [x] Map legacy URLs to retained pages or permanent redirects
+- [x] Assign owned product images to matching manufacturer and IOL pages
+- [x] Change canonical URLs, social metadata, sitemap, and robots to www.cataractrx.com
 - [ ] Verify legacy redirects, image rendering, and key pages before domain cutover

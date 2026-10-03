@@ -5,6 +5,7 @@ import { iolBrandMap, type IolBrand, type IolManufacturer } from "@/lib/iol-cata
 import { absoluteUrl } from "@/lib/seo";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
 import { getIolBrandBanner } from "@/lib/iol-banners";
+import { getIolProductImage } from "@/lib/iol-product-images";
 
 export const Route = createFileRoute("/iol-brands/$brand")({
   head: ({ params }) => {
@@ -12,8 +13,9 @@ export const Route = createFileRoute("/iol-brands/$brand")({
     const title = brand ? `${brand.name} IOL: Material, Features & Benefits` : "IOL Brand";
     const description = brand ? `Learn about ${brand.name} by ${brand.manufacturer.name}: lens type, material, key optical features and potential vision benefits.` : "Explore intraocular lens brand information.";
     const url = absoluteUrl(`/iol-brands/${params.brand}`);
+    const productImage = getIolProductImage(params.brand);
     return {
-      meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { property: "og:url", content: url }],
+      meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { property: "og:url", content: url }, { name: "twitter:card", content: productImage ? "summary_large_image" : "summary" }],
       links: brand ? [{ rel: "canonical", href: url }] : [],
       scripts: brand ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "MedicalWebPage", name: title, description, url, about: { "@type": "MedicalDevice", name: brand.name, manufacturer: { "@type": "Organization", name: brand.manufacturer.name } } }) }] : [],
     };
@@ -33,6 +35,7 @@ function BrandPage() {
   if (!loaderData) return null;
   const { brand, bannerImage } = loaderData;
   const manufacturer = brand.manufacturer;
+  const productImage = getIolProductImage(brand.slug);
   const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
   return (
     <main className="min-h-screen bg-background">
@@ -46,6 +49,18 @@ function BrandPage() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        {productImage && (
+          <div className="mb-10 grid items-center gap-8 border-b border-border pb-10 md:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
+            <div>
+              <p className="text-sm font-semibold uppercase text-primary">Product image</p>
+              <h2 className="mt-2 text-2xl font-semibold text-foreground">{brand.name} lens design</h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">View the lens image alongside its optical type, material, features and potential benefits. The surgeon should confirm the exact model and power selected for your eye.</p>
+            </div>
+            <div className="flex min-h-72 items-center justify-center bg-muted p-6">
+              <img src={productImage.src} alt={productImage.alt} width={productImage.width} height={productImage.height} className="max-h-80 w-auto max-w-full object-contain" />
+            </div>
+          </div>
+        )}
         <div className="grid gap-5 md:grid-cols-2">
           <Info icon={Layers3} label="Lens type" value={brand.type} />
           <Info icon={Focus} label="Material" value={manufacturer.material} />
