@@ -25,6 +25,8 @@ import patientsAsset from "@/assets/happy-patients-family.png.asset.json";
 const patientsImg = patientsAsset.url;
 import micsSurgeryAsset from "@/assets/mics-surgery.png.asset.json";
 const micsSurgeryImg = micsSurgeryAsset.url;
+import roboticMicsAsset from "@/assets/robotic-assisted-mics.png.asset.json";
+const roboticMicsImg = roboticMicsAsset.url;
 import lensAsset from "@/assets/tecnis.jpg.asset.json";
 const lensImg = lensAsset.url;
 import asphericIol from "@/assets/aspheric-iol.png.asset.json";
@@ -470,7 +472,7 @@ function Index() {
                 width={768}
                 height={768}
                 loading="lazy"
-                className="aspect-[16/9] w-full object-cover object-center"
+                className="aspect-[16/9] w-full object-cover object-[center_38%]"
               />
               <div className="p-7">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
@@ -501,10 +503,19 @@ function Index() {
               </div>
             </div>
 
-             <div className="relative overflow-hidden border-t-4 border-gold bg-card p-7 shadow-[var(--shadow-elevated)]">
-              <div className="absolute right-4 top-4 rounded-full bg-[var(--gradient-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[oklch(0.22_0.05_200)]">
+             <div className="relative overflow-hidden border-t-4 border-gold bg-card shadow-[var(--shadow-elevated)]">
+               <img
+                 src={roboticMicsImg}
+                 alt="Robotic-assisted micro incision cataract surgery with image-guided eye monitoring"
+                 width={1365}
+                 height={768}
+                 loading="lazy"
+                 className="aspect-[16/9] w-full object-cover object-center"
+               />
+               <div className="absolute right-4 top-4 rounded-full bg-[var(--gradient-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[oklch(0.22_0.05_200)]">
                 Most Advanced
               </div>
+               <div className="p-7">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Cpu className="h-6 w-6" />
               </div>
@@ -534,6 +545,7 @@ function Index() {
               <p className="mt-5 text-sm font-semibold text-gold-deep">
                 Nothing beyond Robotic Assisted MICS.
               </p>
+               </div>
             </div>
           </div>
         </div>
