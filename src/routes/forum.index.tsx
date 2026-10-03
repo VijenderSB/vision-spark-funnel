@@ -55,9 +55,9 @@ function ForumIndex() {
             {Array.from(grouped.entries()).map(([type, list]) => (
               <div key={type} className="min-w-0">
                 <h3 className="mb-2 break-words text-xs font-semibold uppercase text-primary">{scopeLabels[type]}</h3>
-                <ul className="grid gap-2">
+                <ul className="grid min-w-0 gap-2">
                   {list.map((t) => (
-                    <li key={t.id}>
+                    <li key={t.id} className="min-w-0">
                       <Link to="/forum/$scopeType/$scopeSlug" params={{ scopeType: t.scope_type, scopeSlug: t.scope_slug }} className="flex max-w-full items-center justify-between gap-3 overflow-hidden border border-border bg-card p-4 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
                         <div className="min-w-0 flex-1">
                           <p className="truncate font-medium text-foreground">{t.title}</p>
