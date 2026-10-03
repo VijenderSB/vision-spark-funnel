@@ -17,5 +17,5 @@
 
 ## Cutover blockers
 
-- [ ] Rebuild 97 established city pages before changing the domain; their location-specific content has no equivalent in the current NCR-only site.
-- [ ] Decide whether the legacy testimonials page should be rebuilt or redirected after its patient content is reviewed.
+- [x] Rebuild 97 established city pages before changing the domain, preserving every flat legacy URL.
+- [x] Rebuild the legacy testimonials page and consolidate its individual thin story URLs into it.

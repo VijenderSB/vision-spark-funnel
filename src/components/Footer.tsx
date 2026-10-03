@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Eye, Mail, MapPin, MessageSquareText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cities } from "@/lib/cities";
+import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 
 const learning = [
@@ -34,9 +34,9 @@ export function Footer() {
           </div>
         </div>
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
-        <FooterColumn title="Find care" links={[...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...Object.values(cities).slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
+        <FooterColumn title="Find care" links={[...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...regionalCityList.slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
         <FooterColumn title="Support & policies" links={[
-          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient forum", to: "/forum" },
+          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient stories", to: "/testimonials" }, { label: "Patient forum", to: "/forum" },
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
         ]} />
       </div>
