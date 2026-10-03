@@ -41,11 +41,11 @@ export function CataractGuidePage({
   return (
     <main className="min-h-screen bg-background">
       <PageBanner image={bannerImage} alt={bannerAlt}>
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+          <div className="inline-flex items-center gap-2 border-l-2 border-accent bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
             <Eye className="h-3.5 w-3.5 text-accent" />
             {eyebrow}
           </div>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-primary-foreground sm:text-5xl">
             {title}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-primary-foreground/80 sm:text-lg">
@@ -66,7 +66,7 @@ export function CataractGuidePage({
                 activeOptions={{ exact: true }}
                 activeProps={{ className: "bg-secondary text-foreground" }}
                 inactiveProps={{ className: "text-muted-foreground hover:bg-secondary/70 hover:text-foreground" }}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium transition"
+                className="border-l-2 border-transparent px-3 py-2.5 text-sm font-medium transition"
               >
                 {item.label}
               </Link>
@@ -87,7 +87,7 @@ export function CataractGuidePage({
                 {section.points && (
                   <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                     {section.points.map((point) => (
-                      <li key={point} className="flex gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-6 text-foreground shadow-[var(--shadow-soft)]">
+                      <li key={point} className="flex gap-3 border border-border bg-card p-4 text-sm leading-6 text-foreground shadow-[var(--shadow-soft)]">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <span>{point}</span>
                       </li>
@@ -98,9 +98,9 @@ export function CataractGuidePage({
             ))}
           </div>
 
-          <section className="mt-4 rounded-2xl bg-secondary p-6 sm:p-8">
+          <section className="mt-4 border-l-4 border-primary bg-secondary p-6 sm:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary text-primary-foreground">
                 <Stethoscope className="h-5 w-5" />
               </div>
               <div>

@@ -53,7 +53,7 @@ function AdminForum() {
   if (!isAdmin) {
     return (
       <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
+        <div className="border border-destructive/30 bg-destructive/5 p-6 text-center">
           <ShieldAlert className="mx-auto h-10 w-10 text-destructive" />
           <h1 className="mt-3 text-lg font-semibold text-foreground">Admin access required</h1>
           <p className="mt-2 text-sm text-muted-foreground">Your account is signed in but doesn't have the admin role yet. Send your email to the site owner to be granted access.</p>
@@ -88,7 +88,7 @@ function AdminForum() {
       ) : (
         <ul className="mt-5 grid gap-3">
           {posts.map((p: any) => (
-            <li key={p.id} className="rounded-xl border border-border bg-card p-4">
+            <li key={p.id} className="border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-foreground">

@@ -4,7 +4,7 @@ import { ChevronDown, Eye, Menu, MessageSquareText, ShieldCheck, X } from "lucid
 import { Button } from "@/components/ui/button";
 import { cities } from "@/lib/cities";
 import { centres } from "@/lib/centres";
-import { microLocationZones } from "@/lib/micro-locations";
+import { microLocationGroups } from "@/lib/micro-locations";
 
 const cataractLinks = [
   { to: "/about-cataract", label: "Cataract overview" },
@@ -40,7 +40,7 @@ export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const cityLinks = Object.values(cities).map((city) => ({ to: `/${city.slug}`, label: city.name }));
   const centreLinks = Object.values(centres).map((centre) => ({ to: `/centres/${centre.slug}`, label: centre.name }));
-  const locationLinks = microLocationZones.flatMap((zone) => zone.locations.map((location) => ({ to: `/locations/${location.slug}`, label: location.name })));
+  const locationLinks = microLocationGroups.flatMap((zone) => zone.locations.map((location) => ({ to: `/locations/${location.slug}`, label: location.name })));
 
   const close = () => setMobileOpen(false);
   const topLinks = [

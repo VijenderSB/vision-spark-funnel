@@ -30,13 +30,13 @@ export function ForumThreadView({ scope, compact }: Props) {
 
   return (
     <div className="grid gap-4">
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="border-l-4 border-primary bg-secondary p-5">
         <p className="text-xs font-medium uppercase tracking-wider text-primary">{scope.contextLabel}</p>
         <h3 className="mt-1 text-lg font-semibold text-foreground">{scope.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground flex items-center gap-1.5"><MessageCircle className="h-4 w-4" />{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-4">
+      <div className="border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
         <p className="mb-3 text-sm font-medium text-foreground">Start a new post</p>
         <ForumPostForm scope={scope} onPosted={refresh} compact={compact} />
       </div>
@@ -44,11 +44,11 @@ export function ForumThreadView({ scope, compact }: Props) {
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Loading discussion…</p>
       ) : roots.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">No posts yet. Be the first to ask about pricing or share your experience.</p>
+        <p className="border border-dashed border-border p-6 text-center text-sm text-muted-foreground">No posts yet. Be the first to ask about pricing or share your experience.</p>
       ) : (
         <ul className="grid gap-3">
           {roots.map((p) => (
-            <li key={p.id} className="rounded-xl border border-border bg-card p-4">
+            <li key={p.id} className="border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
               <PostBody post={p} onReport={refresh} />
               <Button variant="ghost" size="sm" className="mt-2 h-8" onClick={() => setReplyTo(replyTo === p.id ? null : p.id)}>
                 <Reply className="h-3.5 w-3.5" /> Reply
