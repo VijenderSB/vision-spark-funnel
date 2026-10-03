@@ -23,6 +23,8 @@ import {
 import heroImg from "@/assets/hero-cataract-tech.jpg";
 import patientsAsset from "@/assets/happy-patients-family.png.asset.json";
 const patientsImg = patientsAsset.url;
+import micsSurgeryAsset from "@/assets/mics-surgery.png.asset.json";
+const micsSurgeryImg = micsSurgeryAsset.url;
 import lensAsset from "@/assets/tecnis.jpg.asset.json";
 const lensImg = lensAsset.url;
 import asphericIol from "@/assets/aspheric-iol.png.asset.json";
@@ -461,32 +463,42 @@ function Index() {
             subtitle="Two world-class options. Our specialists guide you to the right choice."
           />
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
-                <Stethoscope className="h-6 w-6" />
+            <div className="overflow-hidden border border-border bg-card shadow-[var(--shadow-soft)]">
+              <img
+                src={micsSurgeryImg}
+                alt="Surgeon performing micro incision cataract surgery with an operating microscope"
+                width={768}
+                height={768}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover object-center"
+              />
+              <div className="p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <Stethoscope className="h-6 w-6" />
+                </div>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Option 1
+                </p>
+                <h3 className="mt-1 text-2xl font-semibold text-foreground">
+                  MICS — Micro Incision Cataract Surgery
+                </h3>
+                <p className="mt-2 text-muted-foreground">
+                  Ultra advanced cataract surgery through incisions less than 2 mm.
+                </p>
+                <ul className="mt-5 space-y-2">
+                  {[
+                    "Faster Healing",
+                    "Minimal Discomfort",
+                    "Better Wound Stability",
+                    "Reduced Astigmatism",
+                    "Faster Visual Recovery",
+                  ].map((b) => (
+                    <li key={b} className="flex items-start gap-2 text-foreground">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 text-success" /> {b}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Option 1
-              </p>
-              <h3 className="mt-1 text-2xl font-semibold text-foreground">
-                MICS — Micro Incision Cataract Surgery
-              </h3>
-              <p className="mt-2 text-muted-foreground">
-                Ultra advanced cataract surgery through incisions less than 2 mm.
-              </p>
-              <ul className="mt-5 space-y-2">
-                {[
-                  "Faster Healing",
-                  "Minimal Discomfort",
-                  "Better Wound Stability",
-                  "Reduced Astigmatism",
-                  "Faster Visual Recovery",
-                ].map((b) => (
-                  <li key={b} className="flex items-start gap-2 text-foreground">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 text-success" /> {b}
-                  </li>
-                ))}
-              </ul>
             </div>
 
              <div className="relative overflow-hidden border-t-4 border-gold bg-card p-7 shadow-[var(--shadow-elevated)]">
