@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -36,6 +37,11 @@ import { Route as ForumVerifyTokenRouteImport } from './routes/forum.verify.$tok
 import { Route as ForumScopeTypeScopeSlugRouteImport } from './routes/forum.$scopeType.$scopeSlug'
 import { Route as AuthenticatedAdminForumRouteImport } from './routes/_authenticated/admin.forum'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
   path: '/terms-of-service',
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/testimonials': typeof TestimonialsRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/testimonials': typeof TestimonialsRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/testimonials': typeof TestimonialsRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/testimonials'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/testimonials'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/testimonials'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   CentresSlugRoute: typeof CentresSlugRoute
   IolBrandsBrandRoute: typeof IolBrandsBrandRoute
   IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
@@ -354,6 +367,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms-of-service': {
       id: '/terms-of-service'
       path: '/terms-of-service'
@@ -598,6 +618,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
+  TestimonialsRoute: TestimonialsRoute,
   CentresSlugRoute: CentresSlugRoute,
   IolBrandsBrandRoute: IolBrandsBrandRoute,
   IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,
