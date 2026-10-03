@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://vision-spark-funnel.lovable.app/sitemap.xml
+Sitemap: https://www.cataractrx.com/sitemap.xml

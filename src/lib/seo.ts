@@ -1,5 +1,5 @@
-export const SITE_URL = "https://vision-spark-funnel.lovable.app";
-export const SITE_NAME = "Cataract Upgrade";
+export const SITE_URL = "https://www.cataractrx.com";
+export const SITE_NAME = "CataractRx";
 
 export function absoluteUrl(path: string) {
   const normalizedPath = path === "/" ? "" : `/${path.replace(/^\/+|\/+$/g, "")}`;

@@ -57,7 +57,7 @@ export const Route = createFileRoute("/")({
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "Cataract Upgrade",
+        name: "CataractRx",
         url: absoluteUrl("/"),
         description: "Cataract evaluation, advanced surgery, premium IOL guidance and cashless assistance across Delhi NCR.",
       }),
