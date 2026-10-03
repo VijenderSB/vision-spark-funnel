@@ -272,7 +272,7 @@ function LensOptionsPage() {
             <div
               key={lens.id}
               id={lens.id}
-              className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+               className="border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8"
             >
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -347,7 +347,7 @@ function LensOptionsPage() {
             </div>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+           <div className="mt-8 overflow-hidden border border-border bg-card shadow-[var(--shadow-soft)]">
             <div className="overflow-x-auto">
               <table className="min-w-[1100px] w-full text-left text-sm">
                 <thead>
@@ -394,7 +394,7 @@ function LensOptionsPage() {
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             At-a-glance comparison
           </h2>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+           <div className="mt-6 overflow-hidden border border-border bg-card shadow-[var(--shadow-soft)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>

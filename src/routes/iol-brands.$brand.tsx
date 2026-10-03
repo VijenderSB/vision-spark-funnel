@@ -36,12 +36,12 @@ function BrandPage() {
   const relatedBrands = manufacturer.brands.filter((item: IolBrand) => item.slug !== brand.slug);
   return (
     <main className="min-h-screen bg-background">
-      <section className="relative isolate overflow-hidden border-b border-border bg-primary">
+       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary">
         <img src={bannerImage} alt={`${brand.type} intraocular lens illustration`} width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
-        <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+         <div className="relative mx-auto flex min-h-[430px] max-w-5xl flex-col justify-end px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
-          <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase tracking-wide text-accent">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" banner className="mt-6" /></div></div>
+           <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase text-accent">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" banner className="mt-6" /></div></div>
         </div>
       </section>
 
@@ -55,7 +55,7 @@ function BrandPage() {
 
         <div className="mt-12 border-t border-border pt-10"><h2 className="text-2xl font-semibold text-foreground">Who may consider {brand.name}?</h2><p className="mt-3 leading-relaxed text-muted-foreground">This {brand.type.toLowerCase()} lens may be discussed when its visual range and optical profile match the patient's daily activities, spectacle goals and eye health. A cataract surgeon must confirm suitability after corneal measurements, retinal evaluation and biometry.</p></div>
 
-        {relatedBrands.length > 0 && <div className="mt-12"><h2 className="text-2xl font-semibold text-foreground">Other {manufacturer.name} IOL brands</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedBrands.map((item: IolBrand) => <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group rounded-xl border border-border bg-card p-5 transition hover:border-primary/50"><p className="font-semibold text-foreground">{item.name}</p><p className="mt-1 text-sm text-muted-foreground">{item.type}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View details <ArrowRight className="h-4 w-4" /></span></Link>)}</div></div>}
+         {relatedBrands.length > 0 && <div className="mt-12"><h2 className="text-2xl font-semibold text-foreground">Other {manufacturer.name} IOL brands</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedBrands.map((item: IolBrand) => <Link key={item.slug} to="/iol-brands/$brand" params={{ brand: item.slug }} className="group border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]"><p className="font-semibold text-foreground">{item.name}</p><p className="mt-1 text-sm text-muted-foreground">{item.type}</p><span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View details <ArrowRight className="h-4 w-4" /></span></Link>)}</div></div>}
 
         <div className="mt-12 rounded-2xl bg-secondary p-6 sm:flex sm:items-center sm:justify-between"><div><h2 className="text-xl font-semibold text-foreground">Compare before choosing</h2><p className="mt-1 text-sm text-muted-foreground">Review monofocal, EDOF, multifocal, trifocal and toric options with a surgeon.</p></div><Button asChild className="mt-4 sm:mt-0"><Link to="/lens-options">Compare IOL types</Link></Button></div>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">This page provides general educational information, not a prescription or guarantee of visual outcome. Availability and specifications may change. Brand names belong to their respective owners.</p>
@@ -65,5 +65,5 @@ function BrandPage() {
 }
 
 function Info({ icon: Icon, label, value }: { icon: typeof Eye; label: string; value: string }) {
-  return <div className="rounded-2xl border border-border bg-card p-6"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{label}</p><p className="mt-2 leading-relaxed text-muted-foreground">{value}</p></div>;
+   return <div className="border-t-4 border-primary bg-card p-6 shadow-[var(--shadow-soft)]"><div className="flex h-10 w-10 items-center justify-center bg-secondary text-primary"><Icon className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold uppercase text-primary">{label}</p><p className="mt-2 leading-relaxed text-muted-foreground">{value}</p></div>;
 }
