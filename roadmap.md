@@ -13,4 +13,9 @@
 - [x] Map legacy URLs to retained pages or permanent redirects
 - [x] Assign owned product images to matching manufacturer and IOL pages
 - [x] Change canonical URLs, social metadata, sitemap, and robots to www.cataractrx.com
-- [ ] Verify legacy redirects, image rendering, and key pages before domain cutover
+- [x] Verify legacy redirects, image rendering, and key pages before domain cutover
+
+## Cutover blockers
+
+- [ ] Rebuild 97 established city pages before changing the domain; their location-specific content has no equivalent in the current NCR-only site.
+- [ ] Decide whether the legacy testimonials page should be rebuilt or redirected after its patient content is reviewed.
