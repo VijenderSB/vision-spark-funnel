@@ -176,17 +176,24 @@ function CityPage() {
 
             <div>
               <h2 className="text-2xl font-semibold text-foreground">
-                What you get with us
+                {city.established ? `Questions to ask before surgery in ${city.name}` : "What you get with us"}
               </h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {[
+                {(city.established ? [
+                  "Which tests are included before surgery?",
+                  "Which exact IOL model is being recommended and why?",
+                  "What is included in the written package estimate?",
+                  "Is cashless approval confirmed in writing?",
+                  "Who handles urgent concerns after discharge?",
+                  "When are the first follow-up visits scheduled?",
+                ] : [
                   "FREE comprehensive cataract evaluation",
                   "FREE premium lens upgrade* for eligible patients",
                   "Robotic laser & bladeless surgery options",
                   "Cashless mediclaim, CGHS, ECHS, DGEHS support",
                   "PSU & corporate panel assistance",
                   "Day-care surgery with quick recovery",
-                ].map((s) => (
+                ]).map((s) => (
                   <li
                     key={s}
                     className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
@@ -200,15 +207,20 @@ function CityPage() {
 
             <div>
               <h2 className="text-2xl font-semibold text-foreground">
-                Why patients in {city.name} choose us
+                {city.established ? `How to compare providers in ${city.name}` : `Why patients in ${city.name} choose us`}
               </h2>
               <ul className="mt-4 space-y-3">
-                {[
+                {(city.established ? [
+                  "Confirm the operating surgeon and their cataract experience",
+                  "Compare the same IOL model across itemised estimates",
+                  "Check hospital accreditation and infection-control practices",
+                  "Review realistic spectacle needs and possible visual side effects",
+                ] : [
                   "Surgeon-led care across every partnered centre",
                   "Premium IOL portfolio (Tecnis, AcrySof, Zeiss)",
                   "Transparent pricing — no hidden charges",
                   "Personalised counselling on lens options",
-                ].map((h) => (
+                ]).map((h) => (
                   <li key={h} className="flex items-start gap-3">
                     <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                     <span className="text-foreground">{h}</span>
