@@ -152,7 +152,7 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-3" noValidate>
-      <div className="absolute -left-[9999px]" aria-hidden="true">
+      <div className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
         <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <div className={compact ? "grid gap-3" : "grid gap-3 sm:grid-cols-2"}>
