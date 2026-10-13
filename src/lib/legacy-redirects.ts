@@ -79,7 +79,6 @@ const redirects: Record<string, string> = {
   "/best-cataract-surgery-in-noida": "/noida",
   "/best-cataract-surgey-in-gurugram": "/gurugram",
   "/is-cataract-surgery-in-gurugram-safe-effective-and-worth-it": "/gurugram",
-  "/tiruchirappalli": "/tiruchirappalli",
   "/painless-cataract-surgery-in-delhi-with-fast-recovery": "/delhi",
   // Pre-surgery & education articles -> guide sections
   "/pre-surgery-tests-for-cataract-surgery": "/about-cataract/diagnosis",
