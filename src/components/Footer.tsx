@@ -40,15 +40,17 @@ export function Footer() {
         ]} />
       </div>
       <div className="border-t border-background/15">
-        <div className="mx-auto max-w-7xl space-y-3 px-4 py-6 text-xs leading-6 text-background/70 sm:px-6">
-          <h2 className="text-[11px] font-bold uppercase tracking-wide text-accent">Important disclaimer</h2>
-          <p>All prices shown on this site, including in the menus above, are indicative and provided for informational purposes only. Actual treatment charges may vary depending on the healthcare provider, location, technology, individual clinical requirements and services included. Final pricing and treatment suitability shall be determined by the treating healthcare provider following clinical evaluation. The information does not constitute a treatment offer, price guarantee or recommendation to undergo any particular procedure.</p>
-          <p>Parts of this site are drafted with AI assistance from published source material and reviewed before publication. This site provides patient information and is not a substitute for examination by an ophthalmologist.</p>
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">Important disclaimer</p>
+          <div className="mt-1.5 grid gap-x-8 gap-y-1 text-[11px] leading-[1.5] text-background/60 md:grid-cols-2">
+            <p>All prices shown on this site, including in the menus above, are indicative and provided for informational purposes only. Actual treatment charges may vary depending on the healthcare provider, location, technology, individual clinical requirements and services included. Final pricing and treatment suitability shall be determined by the treating healthcare provider following clinical evaluation. The information does not constitute a treatment offer, price guarantee or recommendation to undergo any particular procedure.</p>
+            <p>Parts of this site are drafted with AI assistance from published source material and reviewed before publication. This site provides patient information and is not a substitute for examination by an ophthalmologist.</p>
+          </div>
+          <p className="mt-1 text-[11px] leading-[1.5] text-background/45">Educational copy is AI-assisted and illustrations are AI-generated; images are illustrative, not documented patient outcomes. Directory listings are not rankings or endorsements. Named practitioner profiles are withheld pending verified registration and credentials.</p>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 pb-6 text-xs leading-6 text-background/70 sm:px-6"><p>AI-assisted educational copy and AI-generated topic illustrations are used on this website. Images are illustrative, not documented patient outcomes or proof of a centre’s equipment. Information requires clinical and source verification.</p><p>Directory listings are not rankings or endorsements. Named practitioner profiles are withheld pending verified registration and credentials.</p></div>
       <div className="border-t border-background/15">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pb-24 pt-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} CataractRx. All rights reserved.</p>
           <p>Educational information only. No treatment guarantees or provider endorsements.</p>
         </div>
