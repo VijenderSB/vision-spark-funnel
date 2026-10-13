@@ -10,3 +10,4 @@
 - Keep consent validation and publication predicates in the browser-safe forum publication module so client/server rules share testable safeguards; record affirmative consent privately and require it before moderator publication.
 - Pricing windows provide factual cost guidance without patient lead collection; unavailable booking, verification and contact services must not claim success or send data to placeholder destinations.
 - Share screening enquiry validation between browser and server; mount the reusable form in the home banner and shared layout elsewhere to cover every page without duplicating the home form, and store requests alongside existing enquiries without claiming appointment confirmation.
+- List lead enquiries in the existing authenticated editorial area with server-side role verification and admin-only SELECT policies; private contact details must never be returned by public endpoints.
