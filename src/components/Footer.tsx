@@ -25,7 +25,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center" aria-label="CataractRx home">
-            <img src={footerLogoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-9.5 w-auto" />
+            <img src={footerLogoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-[53px] w-auto" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-background/70">Clear, practical information about cataract symptoms, surgery, intraocular lenses, insurance and local care options in India.</p>
           <div className="mt-5 space-y-2 text-sm text-background/70">
