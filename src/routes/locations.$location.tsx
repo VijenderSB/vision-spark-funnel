@@ -29,6 +29,8 @@ export const Route = createFileRoute("/locations/$location")({
         { name: "twitter:card", content: "summary" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
+        { property: "og:image", content: bannerAsset.url },
+        { name: "twitter:image", content: bannerAsset.url },
       ],
       links: location
         ? [{ rel: "canonical", href: url }]

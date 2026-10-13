@@ -38,6 +38,8 @@ export const Route = createFileRoute("/$city")({
         { name: "twitter:card", content: "summary" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc.slice(0, 160) },
+        { property: "og:image", content: bannerAsset.url },
+        { name: "twitter:image", content: bannerAsset.url },
       ],
       links: c ? [{ rel: "canonical", href: url }] : [],
       scripts: c ? [{

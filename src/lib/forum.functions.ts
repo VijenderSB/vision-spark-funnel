@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { canPublishForumPost } from "./forum-publication";
+import { canPublishForumPost, forumConsentSchema } from "./forum-publication";
 import { createClient } from "@supabase/supabase-js";
 
 const scopeTypes = ["iol_brand", "iol_manufacturer", "centre", "location", "general"] as const;
@@ -16,7 +16,7 @@ export const forumPostSchema = z.object({
   body: z.string().trim().min(4, "Please write a longer message").max(2000, "Message too long"),
   sourcePath: z.string().trim().min(1).max(200).regex(/^\/[a-z0-9/_-]*$/i),
   website: z.string().max(0),
-  consent: z.literal(true, { errorMap: () => ({ message: "Consent is required before submitting." }) }),
+  consent: forumConsentSchema,
   startedAt: z.number().int().positive(),
 });
 
