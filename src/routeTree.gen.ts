@@ -23,6 +23,9 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as VisionProblemsWithCataractsRouteImport } from './routes/vision-problems-with-cataracts'
+import { Route as WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport } from './routes/what-causes-cataracts-and-the-different-types-you-should-know'
+import { Route as WhatIsCataractRouteImport } from './routes/what-is-cataract'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
@@ -104,6 +107,23 @@ const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionProblemsWithCataractsRoute =
+  VisionProblemsWithCataractsRouteImport.update({
+    id: '/vision-problems-with-cataracts',
+    path: '/vision-problems-with-cataracts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute =
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport.update({
+    id: '/what-causes-cataracts-and-the-different-types-you-should-know',
+    path: '/what-causes-cataracts-and-the-different-types-you-should-know',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhatIsCataractRoute = WhatIsCataractRouteImport.update({
+  id: '/what-is-cataract',
+  path: '/what-is-cataract',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
@@ -188,6 +208,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -214,6 +237,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -244,6 +270,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -274,6 +303,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -300,6 +332,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -329,6 +364,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -359,6 +397,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  VisionProblemsWithCataractsRoute: typeof VisionProblemsWithCataractsRoute
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  WhatIsCataractRoute: typeof WhatIsCataractRoute
   CentresSlugRoute: typeof CentresSlugRoute
   IolBrandsBrandRoute: typeof IolBrandsBrandRoute
   IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
@@ -463,6 +504,27 @@ declare module '@tanstack/react-router' {
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision-problems-with-cataracts': {
+      id: '/vision-problems-with-cataracts'
+      path: '/vision-problems-with-cataracts'
+      fullPath: '/vision-problems-with-cataracts'
+      preLoaderRoute: typeof VisionProblemsWithCataractsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-causes-cataracts-and-the-different-types-you-should-know': {
+      id: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      path: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      fullPath: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      preLoaderRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-is-cataract': {
+      id: '/what-is-cataract'
+      path: '/what-is-cataract'
+      fullPath: '/what-is-cataract'
+      preLoaderRoute: typeof WhatIsCataractRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-cataract/': {
@@ -619,6 +681,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   TestimonialsRoute: TestimonialsRoute,
+  VisionProblemsWithCataractsRoute: VisionProblemsWithCataractsRoute,
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute:
+    WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute,
+  WhatIsCataractRoute: WhatIsCataractRoute,
   CentresSlugRoute: CentresSlugRoute,
   IolBrandsBrandRoute: IolBrandsBrandRoute,
   IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,
