@@ -22,6 +22,7 @@ Two treatments, chosen per address:
 
 ## Implementation
 
+- **Content source:** fetch each indexed address from the live www.cataractrx.com site (user-owned) and read its actual headings, text and structure. New real pages reuse that content, rewritten into the new design and kept factual/educational; forwarded addresses are matched to the closest existing page by their real topic, not guessed from the slug.
 - Extend `src/lib/legacy-redirects.ts` with the full 58-address mapping (it already powers the 301 middleware in `src/server.ts`); create the handful of new route files for the real pages listed above, each with its own SEO head (title, description, canonical to www.cataractrx.com).
 - All new page wording stays factual and educational (no promotional claims, per the compliance rules); retired promotional articles forward to neutral guides rather than reappearing.
 - Add the new real pages to the sitemap; forwarded addresses stay out of it (correct SEO practice).
