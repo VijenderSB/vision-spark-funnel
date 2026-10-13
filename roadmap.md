@@ -1,5 +1,10 @@
 # Redesign roadmap
 
+## FLACS technology directory
+- [ ] Research manufacturer-documented FLACS systems, companies and technology categories with source links and limitations.
+- [ ] Create system, company and technology pages plus a comparison matrix linked from the existing technology page.
+- [ ] Add the new pages to the sitemap and verify navigation, comparison filters and phone/desktop layouts.
+
 ## Medical communication review
 - [x] Replace promotional claims, incentives, testimonials and misleading enquiry confirmations while preserving URLs and assigned educational imagery.
 - [x] Review shared content, metadata, lens/centre/location pages and public forum presentation.
