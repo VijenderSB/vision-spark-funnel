@@ -33,10 +33,10 @@ const faqs = [
 function HomePage() {
   return <main className="bg-background text-foreground">
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[82%_60%] sm:object-right" />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/95 to-primary/80 sm:bg-gradient-to-r sm:from-primary sm:via-primary/90 sm:to-primary/40" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-        <p className="text-sm font-semibold uppercase text-accent">Patient education · India</p>
+      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-x-0 bottom-0 h-52 w-full object-cover object-[82%_55%] sm:inset-0 sm:h-full sm:object-right" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/95 to-primary/45 sm:bg-gradient-to-r sm:from-primary sm:via-primary/90 sm:to-primary/40" />
+      <div className="relative mx-auto max-w-7xl px-4 pt-14 pb-60 sm:px-6 sm:py-24">
+        <p className="text-sm font-semibold uppercase text-accent-on-dark">Patient education · India</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">CataractRx</h1>
         <p className="mt-5 max-w-2xl text-xl leading-8">Cataract surgery, lens choices and insurance information</p>
         <p className="mt-4 max-w-2xl leading-7 text-primary-foreground/85">Understand the options, limitations and questions to discuss with an ophthalmologist before making a treatment decision.</p>
