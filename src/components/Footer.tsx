@@ -50,7 +50,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-background/15">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pb-24 pt-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} CataractRx. All rights reserved.</p>
           <p>Educational information only. No treatment guarantees or provider endorsements.</p>
         </div>
