@@ -64,6 +64,9 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <Button variant="ghost" size="sm" asChild className={pathname === "/" ? "bg-secondary text-primary" : ""}>
+            <Link to="/">Home</Link>
+          </Button>
           <DesktopMenu label="About cataract" links={[...cataractLinks]} />
           {topLinks.map((item) => (
             <Button key={item.to} variant="ghost" size="sm" asChild className={pathname === item.to ? "bg-secondary text-primary" : ""}>
@@ -90,7 +93,7 @@ export function Header() {
               </div>
             </div>
             <div className="grid gap-1">
-              {[...topLinks, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">{item.label}</Link>)}
+              {[{ to: "/", label: "Home" }, ...topLinks, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">{item.label}</Link>)}
             </div>
             <div>
               <p className="mb-2 text-xs font-bold uppercase text-primary">Centres and cities</p>
