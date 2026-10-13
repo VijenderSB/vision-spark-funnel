@@ -9,7 +9,9 @@ import { leadEnquirySchema } from "@/lib/lead-enquiry-schema";
 import { submitLeadEnquiry } from "@/lib/lead-enquiry.functions";
 import { cn } from "@/lib/utils";
 
-export function ScreeningEnquiryForm({ className }: { className?: string }) {
+export function ScreeningEnquiryForm({ className, tone = "solid" }: { className?: string; tone?: "solid" | "glass" }) {
+  const glass = tone === "glass";
+  const fieldClass = glass ? "bg-background/80" : undefined;
   const id = useId();
   const submitEnquiry = useServerFn(submitLeadEnquiry);
   const [startedAt, setStartedAt] = useState(0);
