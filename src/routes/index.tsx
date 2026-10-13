@@ -33,8 +33,8 @@ const faqs = [
 function HomePage() {
   return <main className="bg-background text-foreground">
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[80%_60%] sm:object-right" />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/85 to-primary/60 sm:bg-gradient-to-r sm:from-primary sm:via-primary/90 sm:to-primary/40" />
+      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[82%_60%] sm:object-right" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/95 to-primary/80 sm:bg-gradient-to-r sm:from-primary sm:via-primary/90 sm:to-primary/40" />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
         <p className="text-sm font-semibold uppercase text-accent">Patient education · India</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">CataractRx</h1>
