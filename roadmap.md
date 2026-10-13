@@ -1,9 +1,9 @@
 # Redesign roadmap
 
 ## FLACS technology directory
-- [ ] Research manufacturer-documented FLACS systems, companies and technology categories with source links and limitations.
-- [ ] Create system, company and technology pages plus a comparison matrix linked from the existing technology page.
-- [ ] Add the new pages to the sitemap and verify navigation, comparison filters and phone/desktop layouts.
+- [x] Research manufacturer-documented FLACS systems, companies and technology categories with source links and limitations; distinguish LENSAR from Alcon following the March 2026 merger termination.
+- [x] Create seven system pages, five company pages, five technology pages and a comparison matrix linked from the existing technology page.
+- [x] Add all 18 new pages to the sitemap; verify every page, search/company/technology/reset filters, phone/desktop layouts and five catalogue tests; build clean.
 
 ## Medical communication review
 - [x] Replace promotional claims, incentives, testimonials and misleading enquiry confirmations while preserving URLs and assigned educational imagery.
