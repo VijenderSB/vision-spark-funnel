@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export function ScreeningEnquiryForm({ className, tone = "solid" }: { className?: string; tone?: "solid" | "glass" }) {
   const glass = tone === "glass";
-  const fieldClass = glass ? "bg-background/80" : undefined;
+  const fieldClass = glass ? "border-foreground/25 bg-background/80" : undefined;
   const id = useId();
   const submitEnquiry = useServerFn(submitLeadEnquiry);
   const [startedAt, setStartedAt] = useState(0);
@@ -66,7 +66,7 @@ export function ScreeningEnquiryForm({ className, tone = "solid" }: { className?
       <input name="website" value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <Button type="submit" className="w-full" disabled={pending || !startedAt}>{pending ? <Loader2 className="animate-spin" /> : <Send />} {pending ? "Submitting…" : "Submit"}</Button>
-      <p className="text-xs leading-5 text-muted-foreground">Your details are used to respond to this request. Submission does not confirm an appointment, price or treatment suitability.</p>
+      <p className={cn("text-xs leading-5 text-muted-foreground", glass && "text-foreground/80")}>Your details are used to respond to this request. Submission does not confirm an appointment, price or treatment suitability.</p>
     </form>}
   </div>;
 }
