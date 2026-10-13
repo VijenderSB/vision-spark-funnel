@@ -468,11 +468,11 @@ function Index() {
             <div className="overflow-hidden border border-border bg-card shadow-[var(--shadow-soft)]">
               <img
                 src={micsSurgeryImg}
-                alt="Surgeon performing micro incision cataract surgery with an operating microscope"
-                width={768}
-                height={768}
+                alt="Illustration of a lens being placed inside the eye through a micro incision during cataract surgery"
+                width={1600}
+                height={900}
                 loading="lazy"
-                className="aspect-[16/9] w-full object-cover object-[center_38%]"
+                className="aspect-[16/9] w-full object-cover object-center"
               />
               <div className="p-7">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
@@ -506,9 +506,9 @@ function Index() {
              <div className="relative overflow-hidden border-t-4 border-gold bg-card shadow-[var(--shadow-elevated)]">
                <img
                  src={roboticMicsImg}
-                 alt="Robotic-assisted micro incision cataract surgery with image-guided eye monitoring"
-                 width={1365}
-                 height={768}
+                 alt="Patient undergoing image-guided laser-assisted cataract surgery with alignment beams centred on the eye"
+                  width={1672}
+                 height={941}
                  loading="lazy"
                  className="aspect-[16/9] w-full object-cover object-center"
                />
