@@ -102,6 +102,7 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
         <Input name="city" maxLength={60} placeholder="City (optional)" autoComplete="address-level2" />
       </div>
       <Textarea name="body" required minLength={4} maxLength={2000} placeholder={parentId ? "Write an educational reply..." : "Ask an educational question about cataract, IOLs, insurance or charges..."} rows={compact ? 3 : 4} />
+      <p className="text-xs leading-5 text-muted-foreground">Email delivery and public publication are currently paused. Submissions are stored privately; no verification message will be sent yet.</p>
       <p className="text-xs leading-5 text-muted-foreground">No testimonials, provider ratings, product endorsements, referral offers or promotional outcomes. Do not include identifiable patient records. Submitted posts require email verification and editorial approval.</p>
       <label className="flex items-start gap-2 text-xs leading-5 text-muted-foreground"><input type="checkbox" name="consent" required className="mt-0.5" />I consent to storage for moderation and verification. If approved, my display name, city and message will be public. I will not include private patient records.</label>
       {error && <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}

@@ -3,14 +3,14 @@ import { pageMeta } from "@/lib/seo";
 import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/terms-of-service")({
-  head: () => pageMeta("Terms of Service | Cataract Upgrade", "Read the terms governing use of Cataract Upgrade, including medical information and treatment eligibility conditions.", "/terms-of-service"),
+  head: () => pageMeta("Terms of Service | CataractRx", "Read the terms governing use of CataractRx, including medical information and treatment eligibility conditions.", "/terms-of-service"),
   component: TermsOfServicePage,
 });
 
 function TermsOfServicePage() {
   return (
     <main>
-      <LegalPageBanner title="Terms of Service" introduction="Please read these Terms of Service carefully before using the Cataract Upgrade website." />
+      <LegalPageBanner title="Terms of Service" introduction="Please read these Terms of Service carefully before using the CataractRx website." />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">
@@ -37,7 +37,7 @@ function TermsOfServicePage() {
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Contact Us</h2>
         <p className="text-muted-foreground">
-          If you have any questions about these Terms, please contact us at info@cataractupgrade.com.
+          The operator’s verified legal contact is awaiting confirmation. This website does not offer online appointments or treatment contracts.
         </p>
       </section>
       </div>

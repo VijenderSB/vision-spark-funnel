@@ -41,7 +41,7 @@ const lensTypes = [
       "Patients discussing a single-focus target with their surgeon",
     ],
     tradeOffs: [
-      "Reading glasses required for near work",
+      "Glasses may be needed outside the selected focus target",
       "No intermediate (computer) focus without additional power",
     ],
   },
@@ -51,7 +51,7 @@ const lensTypes = [
     icon: ScanEye,
     tagline: "Reduced dependence on glasses for near and distance.",
     description:
-      "Multifocal IOLs split light into multiple focal points, giving you useful vision at both near and distance. They reduce your reliance on spectacles for everyday tasks like driving and reading.",
+      "Multifocal IOLs split light into multiple focal points, giving you useful vision at both near and distance. They may reduce reliance on spectacles; glasses may still be needed, and glare, halos or reduced contrast can affect tasks such as night driving.",
     bestFor: [
       "Active lifestyles needing near + distance vision",
       "Patients who want to minimise spectacle use",
@@ -84,11 +84,11 @@ const lensTypes = [
     id: "edof",
     name: "EDOF",
     icon: Infinity,
-    tagline: "Extended Depth of Focus — seamless range of vision.",
+    tagline: "Designed to extend the range of focus.",
     description:
       "EDOF (Extended Depth of Focus) designs extend the range of focus. Optical approaches differ by model; halos, glare, reduced contrast and near-glasses needs remain possible.",
     bestFor: [
-      "Patients sensitive to glare and halos (night drivers)",
+      "Discuss glare and halo risks, especially when driving at night",
       "Selected eyes targeting distance and intermediate tasks",
       "Retinal disease requires individual specialist assessment",
     ],
@@ -123,7 +123,7 @@ function LensOptionsPage() {
       <PageBanner image={bannerImage} alt="Premium multifocal intraocular lens options" maxWidth="max-w-5xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
             <Glasses className="h-3.5 w-3.5 text-accent" />
-            Premium Intraocular Lenses
+            Intraocular Lens Information
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">
             Lens (IOL) Options for Cataract Surgery
@@ -318,16 +318,16 @@ function LensOptionsPage() {
                     [
                       "Intermediate (PC)",
                       "Limited",
-                      "Moderate",
+                      "Model / eye dependent",
                       "Model / eye dependent",
                       "Model / eye dependent",
                     ],
                     [
                       "Near (reading)",
                       "Requires glasses",
-                      "Good",
                       "Model / eye dependent",
-                      "Moderate",
+                      "Model / eye dependent",
+                      "Model / eye dependent",
                     ],
                     [
                       "Night driving",
@@ -346,9 +346,9 @@ function LensOptionsPage() {
                     [
                       "Insurance cover",
                       "Policy dependent",
-                      "Partial / capped",
-                      "Partial / capped",
-                      "Partial / capped",
+                      "Policy dependent",
+                      "Policy dependent",
+                      "Policy dependent",
                     ],
                   ].map((row, idx) => (
                     <tr

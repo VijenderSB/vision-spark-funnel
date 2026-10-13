@@ -25,11 +25,10 @@ export function Footer() {
         <div>
           <Link to="/" className="flex items-center gap-3 text-background">
             <span className="flex h-11 w-11 items-center justify-center bg-primary"><Eye className="h-6 w-6" /></span>
-            <span className="text-xl font-bold">Cataract Upgrade</span>
+            <span className="text-xl font-bold">CataractRx</span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-background/70">Clear, practical information about cataract symptoms, surgery, intraocular lenses, insurance and local care options in India.</p>
           <div className="mt-5 space-y-2 text-sm text-background/70">
-            <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent" />info@cataractupgrade.com</p>
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent" />Delhi NCR, India</p>
           </div>
         </div>
@@ -43,7 +42,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pb-6 text-xs leading-6 text-background/70 sm:px-6"><p>AI-assisted educational copy and AI-generated topic illustrations are used on this website. Images are illustrative, not documented patient outcomes or proof of a centre’s equipment. Information requires clinical and source verification.</p><p>Directory listings are not rankings or endorsements. Named practitioner profiles are withheld pending verified registration and credentials.</p></div>
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Cataract Upgrade. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} CataractRx. All rights reserved.</p>
           <p>Educational information only. No treatment guarantees or provider endorsements.</p>
         </div>
       </div>

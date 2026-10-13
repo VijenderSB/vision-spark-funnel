@@ -3,14 +3,14 @@ import { pageMeta } from "@/lib/seo";
 import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => pageMeta("Privacy Policy | Cataract Upgrade", "Learn how Cataract Upgrade collects, uses and protects information submitted through this website.", "/privacy-policy"),
+  head: () => pageMeta("Privacy Policy | CataractRx", "Learn how CataractRx collects, uses and protects information submitted through this website.", "/privacy-policy"),
   component: PrivacyPolicyPage,
 });
 
 function PrivacyPolicyPage() {
   return (
     <main>
-      <LegalPageBanner title="Privacy Policy" introduction="This Privacy Policy describes how your personal information is collected, used, and shared when you visit Cataract Upgrade." />
+      <LegalPageBanner title="Privacy Policy" introduction="This Privacy Policy describes how your personal information is collected, used, and shared when you visit CataractRx." />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">
@@ -37,7 +37,7 @@ function PrivacyPolicyPage() {
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Contact Us</h2>
         <p className="text-muted-foreground">
-          For more information about our privacy practices, or if you have questions, please contact us at info@cataractupgrade.com.
+          The operator’s verified privacy contact, retention periods and grievance arrangements are awaiting confirmation. Do not submit personal information if you require these details before consenting.
         </p>
       </section>
       </div>

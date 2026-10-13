@@ -3,14 +3,14 @@ import { pageMeta } from "@/lib/seo";
 import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/disclaimer")({
-  head: () => pageMeta("Medical Disclaimer | Cataract Upgrade", "Important limitations of the general medical information, eligibility tools and treatment claims on Cataract Upgrade.", "/disclaimer"),
+  head: () => pageMeta("Medical Disclaimer | CataractRx", "Important limitations of the general medical information, eligibility tools and treatment claims on CataractRx.", "/disclaimer"),
   component: DisclaimerPage,
 });
 
 function DisclaimerPage() {
   return (
     <main>
-      <LegalPageBanner title="Disclaimer" introduction="The information contained on the Cataract Upgrade website is for general informational purposes only." />
+      <LegalPageBanner title="Disclaimer" introduction="The information contained on the CataractRx website is for general informational purposes only." />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">

@@ -35,7 +35,7 @@ export function ForumWidget() {
             <div>
               <div>
                 <SheetTitle className="flex items-center gap-2 text-base"><MessageSquareText className="h-4 w-4 text-primary" />Patient Forum</SheetTitle>
-                <SheetDescription className="text-xs">Discuss IOLs, prices & experiences. Anonymous & private.</SheetDescription>
+                <SheetDescription className="text-xs">Educational questions about cataract, IOLs and charges. Contact details stay private; approved posts show your display name.</SheetDescription>
               </div>
             </div>
           </SheetHeader>

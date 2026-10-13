@@ -138,9 +138,11 @@ export const listRecentThreads = createServerFn({ method: "GET" })
       .order("created_at", { ascending: false })
       .limit(data.limit ?? 30);
     if (error) throw new Error("Could not load discussions.");
-    const counts = await client.from("forum_posts").select("thread_id, status, verified_at, editorial_approved");
-    if (counts.error) throw new Error("Could not load discussions.");
-    return (rows ?? []).map(row => ({ ...row, post_count: (counts.data ?? []).filter(post => post.thread_id === row.id && canPublishForumPost(post)).length, last_post_at: null }));
+    return await Promise.all((rows ?? []).map(async row => {
+      const count = await client.from("forum_posts").select("id", { count: "exact", head: true }).eq("thread_id", row.id);
+      if (count.error) throw new Error("Could not load discussions.");
+      return { ...row, post_count: count.count ?? 0, last_post_at: null };
+    }));
   });
 
 const threadSchema = z.object({

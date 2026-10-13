@@ -14,7 +14,7 @@ export const Route = createFileRoute("/locations/$location")({
       ? `Cataract Surgery in ${location.name} | Eye Centres`
       : "Location not found";
     const description = location
-      ? `Find cataract evaluation, premium IOL options and cashless surgery support near ${location.name}, ${location.city}.`
+      ? `Educational cataract, lens and insurance questions for ${location.name}, ${location.city}; confirm local services and charges directly.`
       : "Cataract care information near you.";
     const url = absoluteUrl(`/locations/${params.location}`);
     const faqs = location ? getLocationFaqs(location.name) : [];
