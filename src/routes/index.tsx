@@ -3,7 +3,7 @@ import { Eye, ShieldCheck, Stethoscope, Cpu, ArrowRight, Building2 } from "lucid
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { pageMeta } from "@/lib/seo";
-import heroImg from "@/assets/hero-cataract-tech.jpg";
+import heroAsset from "@/assets/hero-precision-eye-surgery.png.asset.json";
 import micsAsset from "@/assets/mics-surgery.png.asset.json";
 import roboticAsset from "@/assets/robotic-assisted-mics.png.asset.json";
 import asphericAsset from "@/assets/aspheric-iol.png.asset.json";
@@ -33,7 +33,7 @@ const faqs = [
 function HomePage() {
   return <main className="bg-background text-foreground">
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <img src={heroImg} alt="Cataract surgical equipment, shown for illustration" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-right" />
       <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/40" />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
         <p className="text-sm font-semibold uppercase text-accent">Patient education · India</p>
