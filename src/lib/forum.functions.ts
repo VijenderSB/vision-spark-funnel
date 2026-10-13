@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { canPublishForumPost } from "./forum-publication";
+import { createClient } from "@supabase/supabase-js";
 
 const scopeTypes = ["iol_brand", "iol_manufacturer", "centre", "location", "general"] as const;
 const TRUST_COOKIE = "fv_trust";
@@ -57,7 +59,7 @@ async function publishPost(supabaseAdmin: any, postId: string, threadId: string)
   await supabaseAdmin
     .from("forum_posts")
     .update({
-      status: "published",
+      status: "pending_verification",
       verified_at: new Date().toISOString(),
       verification_token: null,
       otp_code: null,
@@ -142,7 +144,8 @@ export const submitForumPost = createServerFn({ method: "POST" })
       body: data.body,
       request_fingerprint: fp,
       source_path: data.sourcePath,
-      status: trusted ? "published" : "pending_verification",
+      status: "pending_verification",
+      editorial_approved: false,
       verification_token: trusted ? null : token,
       otp_code: trusted ? null : otp,
       otp_expires_at: trusted ? null : otpExpires,
@@ -155,15 +158,13 @@ export const submitForumPost = createServerFn({ method: "POST" })
       return { success: true as const, verified: true as const };
     }
 
-    // DEV MODE: no email sender configured yet. Return token + OTP so the user
-    // can test the flow. Replace with real email send once the domain is live.
+    // Verification delivery is not configured: never reveal the secret code or
+    // claim it was emailed. Keep the submission private for moderation.
     return {
       success: true as const,
       verified: false as const,
       requiresVerification: true as const,
       postId: inserted.data.id,
-      devToken: token,
-      devOtp: otp,
       otpExpiresAt: otpExpires,
     };
   });
@@ -183,6 +184,8 @@ async function markIdentityTrusted(supabaseAdmin: any, email: string, browserTok
 export const verifyForumPostByOtp = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => otpVerifySchema.parse(input))
   .handler(async ({ data }) => {
+    throw new Error("Email verification is unavailable until delivery is configured. Your post remains private.");
+    /*
     const browserToken = await getOrSetTrustCookie();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const post = await supabaseAdmin
@@ -200,6 +203,7 @@ export const verifyForumPostByOtp = createServerFn({ method: "POST" })
     await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
     if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
     return { success: true as const };
+    */
   });
 
 const tokenVerifySchema = z.object({ token: z.string().min(8).max(80) });
@@ -207,6 +211,8 @@ const tokenVerifySchema = z.object({ token: z.string().min(8).max(80) });
 export const verifyForumPostByToken = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => tokenVerifySchema.parse(input))
   .handler(async ({ data }) => {
+    return { success: false as const, alreadyVerified: false, message: "Email verification is unavailable until delivery is configured. Your post remains private." };
+    /*
     const browserToken = await getOrSetTrustCookie();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const post = await supabaseAdmin
@@ -225,6 +231,7 @@ export const verifyForumPostByToken = createServerFn({ method: "POST" })
     await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
     if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
     return { success: true as const };
+    */
   });
 
 const listSchema = z.object({ limit: z.number().int().min(1).max(50).optional() });
@@ -232,15 +239,20 @@ const listSchema = z.object({ limit: z.number().int().min(1).max(50).optional() 
 export const listRecentThreads = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) => listSchema.parse(input ?? {}))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: rows, error } = await supabaseAdmin
+    const client = createClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => { const headers = new Headers(init?.headers); const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!; if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization"); headers.set("apikey", key); return fetch(input, { ...init, headers }); } },
+    });
+    const { data: rows, error } = await client
       .from("forum_threads")
       .select("id, scope_type, scope_slug, title, post_count, last_post_at, created_at")
       .order("last_post_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(data.limit ?? 30);
     if (error) throw new Error("Could not load discussions.");
-    return rows ?? [];
+    const counts = await client.from("forum_posts").select("thread_id, status, verified_at, editorial_approved");
+    if (counts.error) throw new Error("Could not load discussions.");
+    return (rows ?? []).map(row => ({ ...row, post_count: (counts.data ?? []).filter(post => post.thread_id === row.id && canPublishForumPost(post)).length, last_post_at: null }));
   });
 
 const threadSchema = z.object({
@@ -251,19 +263,23 @@ const threadSchema = z.object({
 export const getThreadWithPosts = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) => threadSchema.parse(input))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const thread = await supabaseAdmin.from("forum_threads").select("id, scope_type, scope_slug, title, post_count, last_post_at, created_at").eq("scope_type", data.scopeType).eq("scope_slug", data.scopeSlug).maybeSingle();
+    const client = createClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => { const headers = new Headers(init?.headers); const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!; if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization"); headers.set("apikey", key); return fetch(input, { ...init, headers }); } },
+    });
+    const thread = await client.from("forum_threads").select("id, scope_type, scope_slug, title, post_count, last_post_at, created_at").eq("scope_type", data.scopeType).eq("scope_slug", data.scopeSlug).maybeSingle();
     if (thread.error) throw new Error("Could not load discussion.");
     if (!thread.data) return { thread: null, posts: [] as Array<{ id: string; parent_id: string | null; author_name: string; author_city: string | null; body: string; created_at: string }> };
-    const posts = await supabaseAdmin
+    const posts = await client
       .from("forum_posts")
       .select("id, parent_id, author_name, author_city, body, created_at")
       .eq("thread_id", thread.data.id)
       .eq("status", "published")
+      .eq("editorial_approved", true)
       .not("verified_at", "is", null)
       .order("created_at", { ascending: true });
     if (posts.error) throw new Error("Could not load posts.");
-    return { thread: thread.data, posts: posts.data ?? [] };
+    return { thread: { ...thread.data, post_count: posts.data?.length ?? 0, last_post_at: posts.data?.at(-1)?.created_at ?? null }, posts: posts.data ?? [] };
   });
 
 const reportSchema = z.object({ postId: z.string().uuid(), reason: z.string().trim().max(300).optional() });
