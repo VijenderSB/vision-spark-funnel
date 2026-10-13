@@ -3,41 +3,41 @@ import { pageMeta } from "@/lib/seo";
 import { LegalPageBanner } from "@/components/PageBanner";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => pageMeta("Privacy Policy | Cataract Upgrade", "Learn how Cataract Upgrade collects, uses and protects information submitted through this website.", "/privacy-policy"),
+  head: () => pageMeta("Privacy Policy | CataractRx", "Learn how CataractRx collects, uses and protects information submitted through this website.", "/privacy-policy"),
   component: PrivacyPolicyPage,
 });
 
 function PrivacyPolicyPage() {
   return (
     <main>
-      <LegalPageBanner title="Privacy Policy" introduction="This Privacy Policy describes how your personal information is collected, used, and shared when you visit Cataract Upgrade." />
+      <LegalPageBanner title="Privacy Policy" introduction="This Privacy Policy describes how your personal information is collected, used, and shared when you visit CataractRx." />
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Information We Collect</h2>
         <p className="text-muted-foreground">
-          We collect information you provide directly to us, such as when you fill out our eligibility check form or contact us. This may include your name, age, city, diagnosis status, payment category, and contact details.
+          Forum submissions collect a display name, email, mobile number, optional city, message, page context and technical request identifiers for abuse prevention. Pricing windows and insurance checklists do not collect patient or policy details. Previously submitted enquiries may remain stored pending the operator’s retention review.
         </p>
       </section>
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">How We Use Your Information</h2>
         <p className="text-muted-foreground">
-          We use the information we collect to evaluate your candidacy for robotic laser cataract surgery, assess your eligibility for premium lens upgrades, communicate with you, and improve our services.
+          Forum information is used for verification, moderation and abuse prevention, not diagnosis or surgical eligibility. Email and mobile are excluded from public access; approved messages display the chosen name and city. Do not include private patient records or other people’s personal information in a message.
         </p>
       </section>
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Sharing Your Information</h2>
         <p className="text-muted-foreground">
-          We do not sell your personal information. We may share your information with our network of empanelled hospitals and surgical centres solely for the purpose of scheduling evaluations and procedures.
+          Authorised moderators can review submissions and contact details. This website does not automatically forward forum submissions to hospitals or arrange appointments. Avoid sending identity, insurance or medical documents through unverified channels.
         </p>
       </section>
 
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Contact Us</h2>
         <p className="text-muted-foreground">
-          For more information about our privacy practices, or if you have questions, please contact us at info@cataractupgrade.com.
+          The operator’s verified privacy contact, retention periods and grievance arrangements are awaiting confirmation. Do not submit personal information if you require these details before consenting.
         </p>
       </section>
       </div>

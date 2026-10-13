@@ -16,6 +16,7 @@ export function PageBanner({ image, alt, children, maxWidth = "max-w-6xl" }: Pag
       <div className={`relative mx-auto flex min-h-[360px] ${maxWidth} items-end px-4 py-12 sm:min-h-[430px] sm:px-6 sm:py-16`}>
         <div className="w-full">
         {children}
+        <p className="mt-5 text-xs leading-5 text-primary-foreground/80">Topic illustration; not a documented patient outcome or verified facility photograph. Educational content may be AI-assisted.</p>
         </div>
       </div>
     </section>

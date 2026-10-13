@@ -1,5 +1,11 @@
 # Redesign roadmap
 
+## Medical communication review
+- [x] Replace promotional claims, incentives, testimonials and misleading enquiry confirmations while preserving URLs and assigned educational imagery.
+- [x] Review shared content, metadata, lens/centre/location pages and public forum presentation.
+- [x] Verify representative pages and document remaining official-source/legal, factual and operational checks.
+- [ ] Full-compliance sign-off — blocked on qualified medical/legal review, verified provider credentials and image safeguards, operational privacy/retention decisions and real forum email delivery (see medical-communication-review.md).
+
 - [x] Phase 1: shared visual system, header, footer, banners, and global forum placement
 - [x] Phase 2: home page and primary patient journeys
 - [x] Phase 3: cataract education, lens, technology, and insurance pages

@@ -1,0 +1,2 @@
+ALTER TABLE public.forum_posts ADD COLUMN IF NOT EXISTS submission_consent_at timestamptz;
+COMMENT ON COLUMN public.forum_posts.submission_consent_at IS 'Recorded consent to storage for moderation and verification, and display-name/city/message publication only after verification and editorial approval. Historical submissions require a consent review.';

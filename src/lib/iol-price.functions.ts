@@ -19,45 +19,6 @@ export type IolPriceEnquiryInput = z.input<typeof iolPriceEnquirySchema>;
 
 export const submitIolPriceEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => iolPriceEnquirySchema.parse(input))
-  .handler(async ({ data }) => {
-    const elapsed = Date.now() - data.startedAt;
-    if (elapsed < 1800 || elapsed > 86_400_000) {
-      throw new Error("Please reopen the form and try again.");
-    }
-
-    const { getRequest } = await import("@tanstack/react-start/server");
-    const request = getRequest();
-    const forwardedFor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    const clientAddress = forwardedFor || request.headers.get("cf-connecting-ip") || "unknown";
-    const userAgent = request.headers.get("user-agent")?.slice(0, 200) || "unknown";
-    const fingerprintBytes = new TextEncoder().encode(`${clientAddress}|${userAgent}`);
-    const fingerprintHash = await crypto.subtle.digest("SHA-256", fingerprintBytes);
-    const requestFingerprint = Array.from(new Uint8Array(fingerprintHash), (byte) => byte.toString(16).padStart(2, "0")).join("");
-
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const [fingerprintResult, mobileResult] = await Promise.all([
-      supabaseAdmin.from("iol_price_enquiries").select("id", { count: "exact", head: true }).eq("request_fingerprint", requestFingerprint).gte("created_at", oneHourAgo),
-      supabaseAdmin.from("iol_price_enquiries").select("id", { count: "exact", head: true }).eq("mobile", data.mobile).gte("created_at", oneDayAgo),
-    ]);
-
-    if (fingerprintResult.error || mobileResult.error) throw new Error("We could not submit your enquiry. Please try again.");
-    if ((fingerprintResult.count ?? 0) >= 5 || (mobileResult.count ?? 0) >= 2) {
-      throw new Error("Too many enquiries have been submitted. Please try again later.");
-    }
-
-    const { error } = await supabaseAdmin.from("iol_price_enquiries").insert({
-      patient_name: data.patientName,
-      mobile: data.mobile,
-      city: data.city,
-      age: data.age,
-      payment_category: data.paymentCategory,
-      iol_context: data.iolContext,
-      source_path: data.sourcePath,
-      request_fingerprint: requestFingerprint,
-    });
-    if (error) throw new Error("We could not submit your enquiry. Please try again.");
-
-    return { success: true as const };
+  .handler(async () => {
+    throw new Error("Patient price-enquiry collection is unavailable. Please obtain a written estimate directly from the treating provider.");
   });

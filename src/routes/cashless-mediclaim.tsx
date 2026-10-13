@@ -8,7 +8,7 @@ import bannerImage from "@/assets/banner-mediclaim.jpg";
 export const Route = createFileRoute("/cashless-mediclaim")({
   head: () => pageMeta(
     "Cashless Mediclaim for Cataract Surgery",
-    "Check cashless cataract surgery eligibility, supported Indian insurers, required documents and the pre-authorisation process.",
+    "Check cashless cataract surgery eligibility, Indian insurer information, required documents and the pre-authorisation process.",
     "/cashless-mediclaim",
   ),
   component: CashlessMediclaimPage,
@@ -82,11 +82,11 @@ const documents = [
 ];
 
 const steps = [
-  { icon: PhoneCall, title: "Step 1 — Share Policy Details", desc: "Send a photo of your insurance card and ID proof to our coordinator. We confirm your network hospital tie-up within minutes." },
-  { icon: ClipboardCheck, title: "Step 2 — Eligibility Check", desc: "We verify sum insured, sub-limits on cataract, room rent caps, and any waiting period or co-pay applicable on your policy." },
-  { icon: FileCheck2, title: "Step 3 — Pre-Authorisation Request", desc: "Our insurance desk submits the pre-auth form with the surgeon's note, investigations and cost estimate to your TPA." },
-  { icon: Hospital, title: "Step 4 — Approval & Surgery", desc: "TPA approval is typically received in 4–24 hours. You walk in on the scheduled date — no upfront hospital bill payment for covered amount." },
-  { icon: CheckCircle2, title: "Step 5 — Discharge & Final Settlement", desc: "Final bill is settled directly between hospital and insurer. You pay only non-payables (premium lens upgrade, consumables not covered)." },
+  { icon: PhoneCall, title: "Step 1 — Verify contacts and coverage", desc: "Use verified insurer and hospital contacts to check policy conditions and current network status. Do not post identity or policy documents publicly." },
+  { icon: ClipboardCheck, title: "Step 2 — Check applicable limits", desc: "Confirm waiting periods, cataract and IOL limits, room entitlement, exclusions, co-pay and remaining cover." },
+  { icon: FileCheck2, title: "Step 3 — Request pre-authorisation", desc: "The hospital submits required clinical documents and a written estimate through the insurer’s approved process." },
+  { icon: Hospital, title: "Step 4 — Confirm written approval", desc: "Review the approved amount, conditions and patient-payable estimate. Approval timing varies and cashless payment is not guaranteed." },
+  { icon: CheckCircle2, title: "Step 5 — Review the final bill", desc: "Check final insurer approval, exclusions and patient-payable items before settlement. Retain the itemised bill and supporting documents." },
 ];
 
 function CashlessMediclaimPage() {
@@ -96,27 +96,26 @@ function CashlessMediclaimPage() {
       <PageBanner image={bannerImage} alt="Cashless health insurance support for cataract care" maxWidth="max-w-5xl">
            <div className="inline-flex items-center gap-2 border-l-2 border-accent bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
             <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-            Cashless Mediclaim Desk
+            Insurance information
           </div>
            <h1 className="mt-4 text-3xl font-semibold text-primary-foreground sm:text-5xl">
             Cashless Mediclaim for Cataract Surgery
           </h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
-            Get your cataract surgery approved under cashless mediclaim at our network hospitals.
-            Our dedicated insurance desk handles paperwork, follow-up and approval — so you focus only on your vision.
+            Understand policy conditions, documents and pre-authorisation. Only the insurer or scheme can confirm coverage; hospital network status requires current verification.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#precheck"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
             >
-              Check My Eligibility
+              Coverage checklist
             </a>
             <a
-              href="tel:+919999999999"
+              href="#precheck"
               className="rounded-lg border border-primary-foreground/30 bg-primary/30 px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/50"
             >
-              Talk to Insurance Desk
+              Read policy checks
             </a>
           </div>
       </PageBanner>
@@ -127,16 +126,16 @@ function CashlessMediclaimPage() {
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Who is eligible?</h2>
         <p className="mt-3 text-muted-foreground">
-          Most health insurance policies in India cover cataract surgery. You are typically eligible if:
+          Cataract coverage varies by policy or scheme. Confirm all applicable conditions:
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {[
             "You hold an active individual or family floater health policy.",
-            "The 24-month waiting period for cataract is completed (varies by insurer).",
+            "The cataract waiting period specified in your policy is completed.",
             "Cataract is medically advised by an ophthalmologist.",
-            "Your hospital is in the insurer's cashless network — all our centres are empanelled with leading TPAs.",
+            "The hospital and treating surgeon are currently eligible under your policy or scheme.",
             "Sum insured is sufficient to cover the chosen IOL and procedure.",
-            "Government schemes — CGHS, ECHS, ESIC, Ayushman Bharat — accepted at select centres.",
+            "Government scheme acceptance and referral requirements are verified against current official lists.",
           ].map((item) => (
             <li key={item} className="flex gap-2 rounded-xl border border-border bg-card p-4 text-sm text-foreground">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -149,7 +148,7 @@ function CashlessMediclaimPage() {
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <p>
             <span className="font-medium">Note:</span> Premium IOL upgrades (Trifocal, EDOF, Toric) may have sub-limits.
-            The base surgery is covered; the upgrade cost above policy cap is payable by the patient. Our team gives you a clear estimate before surgery.
+            Base surgery is not automatically covered. Confirm the written approved amount and an itemised estimate of all patient-payable charges before surgery.
           </p>
         </div>
       </section>
@@ -158,7 +157,7 @@ function CashlessMediclaimPage() {
       <section className="border-t border-border/60 bg-secondary/30">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Approval process</h2>
-          <p className="mt-3 text-muted-foreground">From first call to discharge — typically 1 to 3 days.</p>
+          <p className="mt-3 text-muted-foreground">Timing varies with the insurer, documents, clinical assessment and hospital process.</p>
           <ol className="mt-8 space-y-4">
             {steps.map((s, i) => (
                <li key={s.title} className="flex gap-4 border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
@@ -218,10 +217,10 @@ function CashlessMediclaimPage() {
           <div className="mt-6 rounded-xl border border-border bg-background p-5 text-sm leading-relaxed text-muted-foreground">
             <p className="font-semibold text-foreground">Important coverage note</p>
             <p className="mt-1">
-              Listing an insurer or scheme does not guarantee cashless service at every centre. Hospital network status, TPA assignment, waiting periods, cataract sub-limits, co-pay, room eligibility, lens category and pre-authorisation rules vary by policy and may change. Please share your current policy card and schedule of benefits with our insurance desk for confirmation before admission.
+              Listing an insurer or scheme does not guarantee cashless service at every centre. Hospital network status, TPA assignment, waiting periods, cataract sub-limits, co-pay, room eligibility, lens category and pre-authorisation rules vary by policy and may change. Confirm benefits directly with your insurer or scheme before admission.
             </p>
             <p className="mt-2">
-              Insurer names follow the current IRDAI registered-entity lists; Bajaj General was formerly Bajaj Allianz General, and Generali Central was formerly Future Generali India Insurance.
+              This is an informational list, not a verified exhaustive register or hospital tie-up list. Confirm current legal names, registration and products with IRDAI and the insurer.
             </p>
           </div>
         </div>
@@ -232,20 +231,20 @@ function CashlessMediclaimPage() {
         <div className="rounded-3xl border border-border bg-gradient-to-br from-primary/10 to-background p-8 sm:p-10">
           <h3 className="text-2xl font-semibold tracking-tight text-foreground">Not sure if you are covered?</h3>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            Share your policy details and we will confirm eligibility, sub-limits and out-of-pocket cost — usually within the same day.
+            Contact your insurer or scheme and the hospital through verified secure channels to confirm limits, exclusions and written approval.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="#precheck"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
             >
-              Check My Eligibility
+              Coverage checklist
             </a>
             <a
-              href="tel:+919999999999"
+              href="#precheck"
               className="rounded-lg border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-secondary"
             >
-              Call Insurance Desk
+              Read policy checks
             </a>
           </div>
         </div>

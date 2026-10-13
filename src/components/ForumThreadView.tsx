@@ -33,6 +33,7 @@ export function ForumThreadView({ scope, compact }: Props) {
       <div className="border-l-4 border-primary bg-secondary p-5">
         <p className="text-xs font-medium uppercase tracking-wider text-primary">{scope.contextLabel}</p>
         <h3 className="mt-1 text-lg font-semibold text-foreground">{scope.title}</h3>
+        <p className="mt-2 text-sm text-muted-foreground">Educational questions only. No provider or product endorsements, ratings, promotional outcomes, referral offers or identifying medical records. Email verification and editorial review are required before public display.</p>
         <p className="mt-1 text-sm text-muted-foreground flex items-center gap-1.5"><MessageCircle className="h-4 w-4" />{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
       </div>
 
@@ -44,7 +45,7 @@ export function ForumThreadView({ scope, compact }: Props) {
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Loading discussion…</p>
       ) : roots.length === 0 ? (
-        <p className="border border-dashed border-border p-6 text-center text-sm text-muted-foreground">No posts yet. Be the first to ask about pricing or share your experience.</p>
+        <p className="border border-dashed border-border p-6 text-center text-sm text-muted-foreground">No approved educational posts in this discussion.</p>
       ) : (
         <ul className="grid gap-3">
           {roots.map((p) => (

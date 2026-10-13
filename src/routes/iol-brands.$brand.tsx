@@ -44,7 +44,7 @@ function BrandPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
          <div className="relative mx-auto flex min-h-[430px] max-w-5xl flex-col justify-end px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
-           <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase text-accent">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and potential patient benefits of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" banner className="mt-6" /></div></div>
+           <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase text-accent">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and intended optical functions of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" banner className="mt-6" /></div></div>
         </div>
       </section>
 
@@ -54,7 +54,7 @@ function BrandPage() {
             <div>
               <p className="text-sm font-semibold uppercase text-primary">Product image</p>
               <h2 className="mt-2 text-2xl font-semibold text-foreground">{brand.name} lens design</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">View the lens image alongside its optical type, material, features and potential benefits. The surgeon should confirm the exact model and power selected for your eye.</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">View the lens image alongside its optical type, material, features and intended optical functions. The surgeon should confirm the exact model and power selected for your eye.</p>
             </div>
             <div className="flex min-h-72 items-center justify-center bg-muted p-6">
               <img src={productImage.src} alt={productImage.alt} width={productImage.width} height={productImage.height} className="max-h-80 w-auto max-w-full object-contain" />
@@ -65,7 +65,7 @@ function BrandPage() {
           <Info icon={Layers3} label="Lens type" value={brand.type} />
           <Info icon={Focus} label="Material" value={manufacturer.material} />
           <Info icon={Eye} label="Key features" value={brand.feature} />
-          <Info icon={CheckCircle2} label="Potential benefits" value={brand.benefit} />
+          <Info icon={CheckCircle2} label="Intended optical function" value={brand.benefit} />
         </div>
 
         <div className="mt-12 border-t border-border pt-10"><h2 className="text-2xl font-semibold text-foreground">Who may consider {brand.name}?</h2><p className="mt-3 leading-relaxed text-muted-foreground">This {brand.type.toLowerCase()} lens may be discussed when its visual range and optical profile match the patient's daily activities, spectacle goals and eye health. A cataract surgeon must confirm suitability after corneal measurements, retinal evaluation and biometry.</p></div>
@@ -74,6 +74,7 @@ function BrandPage() {
 
         <div className="mt-12 rounded-2xl bg-secondary p-6 sm:flex sm:items-center sm:justify-between"><div><h2 className="text-xl font-semibold text-foreground">Compare before choosing</h2><p className="mt-1 text-sm text-muted-foreground">Review monofocal, EDOF, multifocal, trifocal and toric options with a surgeon.</p></div><Button asChild className="mt-4 sm:mt-0"><Link to="/lens-options">Compare IOL types</Link></Button></div>
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">This page provides general educational information, not a prescription or guarantee of visual outcome. Availability and specifications may change. Brand names belong to their respective owners.</p>
+        <section className="mt-8 border-t border-border pt-6"><h2 className="text-xl font-semibold text-foreground">Limitations and model verification</h2><p className="mt-3 leading-7 text-muted-foreground">Glare, halos, reduced contrast, residual prescription and continued spectacle needs are possible. Suitability depends on the individual eye. Family-level material descriptions may not apply to every model: confirm the exact model’s current manufacturer instructions, indications, contraindications and local regulatory availability. Inclusion does not establish superiority or endorsement.</p></section>
       </section>
     </main>
   );

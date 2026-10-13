@@ -22,6 +22,7 @@ export type Database = {
           author_name: string
           body: string
           created_at: string
+          editorial_approved: boolean
           id: string
           otp_code: string | null
           otp_expires_at: string | null
@@ -30,6 +31,7 @@ export type Database = {
           request_fingerprint: string
           source_path: string | null
           status: string
+          submission_consent_at: string | null
           thread_id: string
           updated_at: string
           verification_token: string | null
@@ -42,6 +44,7 @@ export type Database = {
           author_name: string
           body: string
           created_at?: string
+          editorial_approved?: boolean
           id?: string
           otp_code?: string | null
           otp_expires_at?: string | null
@@ -50,6 +53,7 @@ export type Database = {
           request_fingerprint: string
           source_path?: string | null
           status?: string
+          submission_consent_at?: string | null
           thread_id: string
           updated_at?: string
           verification_token?: string | null
@@ -62,6 +66,7 @@ export type Database = {
           author_name?: string
           body?: string
           created_at?: string
+          editorial_approved?: boolean
           id?: string
           otp_code?: string | null
           otp_expires_at?: string | null
@@ -70,6 +75,7 @@ export type Database = {
           request_fingerprint?: string
           source_path?: string | null
           status?: string
+          submission_consent_at?: string | null
           thread_id?: string
           updated_at?: string
           verification_token?: string | null
