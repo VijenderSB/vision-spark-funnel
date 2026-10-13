@@ -14,9 +14,11 @@ import { Route as CityRouteImport } from './routes/$city'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForumRouteImport } from './routes/forum'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -64,6 +66,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   id: '/cashless-mediclaim',
   path: '/cashless-mediclaim',
@@ -77,6 +84,11 @@ const CataractTechnologiesRoute = CataractTechnologiesRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForumRoute = ForumRouteImport.update({
@@ -199,9 +211,11 @@ export interface FileRoutesByFullPath {
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -229,9 +243,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -261,9 +277,11 @@ export interface FileRoutesById {
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -294,9 +312,11 @@ export interface FileRouteTypes {
     | '/$city'
     | '/about-cataract'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
@@ -324,9 +344,11 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
@@ -355,9 +377,11 @@ export interface FileRouteTypes {
     | '/$city'
     | '/about-cataract'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
@@ -388,9 +412,11 @@ export interface RootRouteChildren {
   CityRoute: typeof CityRoute
   AboutCataractRoute: typeof AboutCataractRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  FaqRoute: typeof FaqRoute
   ForumRoute: typeof ForumRouteWithChildren
   LensOptionsRoute: typeof LensOptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -443,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cashless-mediclaim': {
       id: '/cashless-mediclaim'
       path: '/cashless-mediclaim'
@@ -462,6 +495,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forum': {
@@ -672,9 +712,11 @@ const rootRouteChildren: RootRouteChildren = {
   CityRoute: CityRoute,
   AboutCataractRoute: AboutCataractRouteWithChildren,
   AuthRoute: AuthRoute,
+  BlogRoute: BlogRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  FaqRoute: FaqRoute,
   ForumRoute: ForumRouteWithChildren,
   LensOptionsRoute: LensOptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
