@@ -94,6 +94,7 @@ const nationalCitySeeds: NationalCitySeed[] = [
   { slug: "solapur", name: "Solapur", state: "Maharashtra" },
   { slug: "srinagar", name: "Srinagar", state: "Jammu and Kashmir" },
   { slug: "surat", name: "Surat", state: "Gujarat" },
+  { slug: "tiruchirappalli", name: "Tiruchirappalli", state: "Tamil Nadu" },
   { slug: "thrissur", name: "Thrissur", state: "Kerala" },
   { slug: "tirunelveli", name: "Tirunelveli", state: "Tamil Nadu" },
   { slug: "tiruppur", name: "Tiruppur", state: "Tamil Nadu" },
