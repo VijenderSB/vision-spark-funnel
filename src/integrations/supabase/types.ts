@@ -205,6 +205,42 @@ export type Database = {
         }
         Relationships: []
       }
+      lead_enquiries: {
+        Row: {
+          city: string
+          created_at: string
+          id: string
+          message: string | null
+          mobile: string
+          name: string
+          request_fingerprint: string
+          source_path: string
+          topic: string
+        }
+        Insert: {
+          city: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          mobile: string
+          name: string
+          request_fingerprint: string
+          source_path: string
+          topic: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          mobile?: string
+          name?: string
+          request_fingerprint?: string
+          source_path?: string
+          topic?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

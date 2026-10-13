@@ -15,6 +15,13 @@
       "when": 1791864867032,
       "tag": "0001_record_forum_submission_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791865478993,
+      "tag": "0002_create_lead_enquiries",
+      "breakpoints": true
     }
   ]
 }
