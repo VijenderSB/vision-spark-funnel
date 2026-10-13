@@ -22,6 +22,7 @@ export type Database = {
           author_name: string
           body: string
           created_at: string
+          editorial_approved: boolean
           id: string
           otp_code: string | null
           otp_expires_at: string | null
@@ -42,6 +43,7 @@ export type Database = {
           author_name: string
           body: string
           created_at?: string
+          editorial_approved?: boolean
           id?: string
           otp_code?: string | null
           otp_expires_at?: string | null
@@ -62,6 +64,7 @@ export type Database = {
           author_name?: string
           body?: string
           created_at?: string
+          editorial_approved?: boolean
           id?: string
           otp_code?: string | null
           otp_expires_at?: string | null
