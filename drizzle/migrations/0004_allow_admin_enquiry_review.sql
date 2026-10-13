@@ -1,0 +1,2 @@
+GRANT SELECT ON public.lead_enquiries TO authenticated;
+CREATE POLICY "Admins can review lead enquiries" ON public.lead_enquiries FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'));

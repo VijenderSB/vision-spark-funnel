@@ -1,20 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
-
-export const leadTopics = ["Appointment callback", "Price estimate", "Insurance & cashless", "General question"] as const;
-
-export const leadEnquirySchema = z.object({
-  name: z.string().trim().min(2, "Enter your full name").max(80),
-  mobile: z.string().regex(/^[6-9][0-9]{9}$/, "Enter a valid 10-digit Indian mobile number"),
-  city: z.string().trim().min(2, "Enter your city").max(80).regex(/^[\p{L}\p{M} .'-]+$/u, "Enter a valid city"),
-  topic: z.enum(leadTopics),
-  message: z.string().trim().max(500, "Keep the message under 500 characters").optional().or(z.literal("")),
-  sourcePath: z.string().trim().min(1).max(200).regex(/^\/[a-z0-9/_-]*$/i),
-  website: z.string().max(0),
-  startedAt: z.number().int().positive(),
-});
-
-export type LeadEnquiryInput = z.input<typeof leadEnquirySchema>;
+import { leadEnquirySchema } from "@/lib/lead-enquiry-schema";
+export { leadTopics, leadEnquirySchema } from "@/lib/lead-enquiry-schema";
+export type { LeadEnquiryInput } from "@/lib/lead-enquiry-schema";
 
 async function requestFingerprint(): Promise<string> {
   const { getRequest } = await import("@tanstack/react-start/server");
@@ -43,6 +30,9 @@ export const submitLeadEnquiry = createServerFn({ method: "POST" })
       supabaseAdmin.from("lead_enquiries").select("id", { count: "exact", head: true }).eq("request_fingerprint", fp).gte("created_at", oneHourAgo),
       supabaseAdmin.from("lead_enquiries").select("id", { count: "exact", head: true }).eq("mobile", data.mobile).gte("created_at", oneHourAgo),
     ]);
+    if (fpCount.error || mobileCount.error) {
+      throw new Error("Your enquiry could not be saved. Please try again.");
+    }
     if ((fpCount.count ?? 0) >= 5 || (mobileCount.count ?? 0) >= 3) {
       throw new Error("Too many enquiries submitted. Please try again later.");
     }
@@ -55,6 +45,7 @@ export const submitLeadEnquiry = createServerFn({ method: "POST" })
       message: data.message || null,
       source_path: data.sourcePath,
       request_fingerprint: fp,
+      ...{ age: data.age ?? null },
     });
     if (error) throw new Error("Your enquiry could not be saved. Please try again.");
     return { success: true as const };

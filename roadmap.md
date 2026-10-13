@@ -1,5 +1,11 @@
 # Redesign roadmap
 
+## Screening enquiry forms
+- [x] Add a screening request box to every page and to the right side of the home banner; preserve existing forms.
+- [x] Validate and store age and screening requests; verify a real submission and phone/desktop layouts (6 validation tests pass).
+- [ ] Verify private admin enquiry list end-to-end — blocked on an existing signed-in admin account; no auth users exist. Submissions are accessible now through Cloud → Database → lead_enquiries.
+- [ ] Owner email notifications — blocked on a paid plan, verified owned email domain and owner email address; stored enquiries work without email.
+
 ## FLACS technology directory
 - [x] Research manufacturer-documented FLACS systems, companies and technology categories with source links and limitations; distinguish LENSAR from Alcon following the March 2026 merger termination.
 - [x] Create seven system pages, five company pages, five technology pages and a comparison matrix linked from the existing technology page.

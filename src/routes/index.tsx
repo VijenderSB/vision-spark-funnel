@@ -10,9 +10,13 @@ import asphericAsset from "@/assets/aspheric-iol.png.asset.json";
 import multifocalAsset from "@/assets/multifocal-iol.png.asset.json";
 import edofAsset from "@/assets/edof-iol.png.asset.json";
 import { centreList } from "@/lib/centres";
+import { ScreeningEnquiryForm } from "@/components/ScreeningEnquiryForm";
 
 export const Route = createFileRoute("/")({
-  head: () => pageMeta("CataractRx | Cataract Surgery, Lens & Insurance Information", "Patient education about cataract symptoms, surgery methods, intraocular lens choices, risks, recovery and insurance checks in India.", "/"),
+  head: () => {
+    const metadata = pageMeta("CataractRx | Cataract Surgery, Lens & Insurance Information", "Patient education about cataract symptoms, surgery methods, intraocular lens choices, risks, recovery and insurance checks in India.", "/");
+    return { ...metadata, meta: [...metadata.meta, { property: "og:image", content: heroAsset.url }, { name: "twitter:image", content: heroAsset.url }] };
+  },
   component: HomePage,
 });
 
@@ -36,13 +40,16 @@ function HomePage() {
       <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-x-0 top-[-45px] h-[269px] w-full object-cover object-[88%_55%] sm:top-[-20%] sm:h-[120%] sm:object-right" />
       <div className="absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,transparent_60%,var(--primary))] sm:hidden" />
       <div className="absolute inset-0 hidden bg-gradient-to-r from-primary via-primary/90 to-primary/40 sm:block" />
-      <div className="relative mx-auto max-w-7xl px-4 pt-64 pb-14 sm:px-6 sm:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-64 pb-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-12 lg:py-14">
+        <div>
         <p className="text-sm font-semibold uppercase text-accent-on-dark">Patient education · India</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">CataractRx</h1>
         <p className="mt-5 max-w-2xl text-xl leading-8">Cataract surgery, lens choices and insurance information</p>
         <p className="mt-4 max-w-2xl leading-7 text-primary-foreground/85">Understand the options, limitations and questions to discuss with an ophthalmologist before making a treatment decision.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="secondary" size="lg"><Link to="/about-cataract">About cataract <ArrowRight /></Link></Button><Button asChild variant="secondary" size="lg"><Link to="/lens-options">Compare IOL types</Link></Button></div>
         <p className="mt-8 max-w-2xl pr-16 text-sm text-primary-foreground/80 sm:pr-0">General information, not a diagnosis or treatment recommendation. Images illustrate topics and do not establish a hospital’s equipment or a patient’s outcome.</p>
+        </div>
+        <ScreeningEnquiryForm />
       </div>
     </section>
     <section className="border-b border-border py-14 sm:py-16"><div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="text-xs font-semibold uppercase text-primary">Symptoms</p><h2 className="mt-2 text-3xl font-semibold">Changes in vision worth checking</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">Blur, glare, faded colours and difficulty reading or driving can occur with cataract or other eye conditions. Seek an examination rather than relying on a symptom checklist.</p><div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{["Blurred vision", "Glare around lights", "Difficulty reading", "Night-driving difficulties", "Faded colours", "Frequent prescription changes"].map(x => <div key={x} className="flex items-center gap-3 border border-border bg-card p-4"><Eye className="h-5 w-5 shrink-0 text-primary" /><p>{x}</p></div>)}</div></div></section>

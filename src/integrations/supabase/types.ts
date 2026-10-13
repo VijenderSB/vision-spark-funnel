@@ -207,6 +207,7 @@ export type Database = {
       }
       lead_enquiries: {
         Row: {
+          age: number | null
           city: string
           created_at: string
           id: string
@@ -218,6 +219,7 @@ export type Database = {
           topic: string
         }
         Insert: {
+          age?: number | null
           city: string
           created_at?: string
           id?: string
@@ -229,6 +231,7 @@ export type Database = {
           topic: string
         }
         Update: {
+          age?: number | null
           city?: string
           created_at?: string
           id?: string
