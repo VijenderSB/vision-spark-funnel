@@ -32,13 +32,13 @@ const lensTypes = [
     id: "monofocal",
     name: "Monofocal",
     icon: CircleDot,
-    tagline: "Clear vision at one distance — best for distance or near.",
+    tagline: "Focus designed primarily for one distance.",
     description:
-      "A monofocal IOL gives you excellent clarity at a single focal point. Most patients choose distance vision and use reading glasses for close-up tasks. It is the standard lens covered by insurance and government schemes.",
+      "A monofocal IOL targets a single focal distance. Glasses may be needed for other tasks. Coverage and exact lens model depend on the policy or scheme.",
     bestFor: [
       "Patients happy with reading glasses after surgery",
       "Those on tight budgets or covered by basic insurance",
-      "People with very high astigmatism needing simplicity",
+      "Patients discussing a single-focus target with their surgeon",
     ],
     tradeOffs: [
       "Reading glasses required for near work",
@@ -69,15 +69,15 @@ const lensTypes = [
     icon: Eye,
     tagline: "Near, intermediate and distance — all in one lens.",
     description:
-      "Trifocal lenses add a third focal point for intermediate vision (computers, dashboards, kitchen work), on top of near and distance. This is the closest modern technology comes to restoring natural youthful vision across all ranges.",
+      "Trifocal lenses add a third focal point for intermediate vision (computers, dashboards, kitchen work), on top of near and distance. Performance differs from a natural lens, and spectacle independence is not guaranteed.",
     bestFor: [
       "Professionals spending long hours on computers",
-      "Patients wanting the most spectacle-free experience",
+      "Selected patients discussing reduced spectacle dependence",
       "Active drivers who also read and use smartphones frequently",
     ],
     tradeOffs: [
       "Premium cost — may have partial insurance sub-limits",
-      "Small chance of night-time halos; most adapt within weeks",
+      "Halos and glare can occur and may persist",
     ],
   },
   {
@@ -86,143 +86,33 @@ const lensTypes = [
     icon: Infinity,
     tagline: "Extended Depth of Focus — seamless range of vision.",
     description:
-      "EDOF (Extended Depth of Focus) lenses elongate the focal range rather than splitting it into discrete points. The result is a smooth transition from distance to intermediate with fewer optical side effects like halos.",
+      "EDOF (Extended Depth of Focus) designs extend the range of focus. Optical approaches differ by model; halos, glare, reduced contrast and near-glasses needs remain possible.",
     bestFor: [
       "Patients sensitive to glare and halos (night drivers)",
-      "Those wanting excellent distance + intermediate clarity",
-      "People with early macular changes where multifocal may be risky",
+      "Selected eyes targeting distance and intermediate tasks",
+      "Retinal disease requires individual specialist assessment",
     ],
     tradeOffs: [
       "Reading glasses may still be needed for very fine print",
-      "Premium price tier, though often partially covered",
+      "Confirm written charges and exact policy coverage",
     ],
   },
   {
     id: "toric",
     name: "Toric",
     icon: Crosshair,
-    tagline: "Corrects corneal astigmatism for sharper, distortion-free vision.",
+    tagline: "Designed to correct suitable corneal astigmatism.",
     description:
-      "Toric IOLs are monofocal or premium lenses with built-in astigmatism correction. If you have significant corneal astigmatism, a standard lens will leave blurred or distorted vision even after cataract removal.",
+      "Toric IOLs are monofocal or premium lenses with built-in astigmatism correction. Residual astigmatism can affect unaided vision; treatment depends on measurements and clinical assessment.",
     bestFor: [
-      "Patients with >0.75 diopters of corneal astigmatism",
-      "Anyone wanting the sharpest possible distance vision",
+      "Patients with suitable regular corneal astigmatism after measurement",
+      "Selected eyes where astigmatism correction is clinically appropriate",
       "Can be combined with Multifocal, Trifocal or EDOF platforms",
     ],
     tradeOffs: [
       "Requires precise axis alignment during surgery",
       "Rotation after implantation can reduce effect; enhancement possible",
     ],
-  },
-];
-
-const iolBrands = [
-  {
-    manufacturer: "Alcon",
-    brands: "Clareon, AcrySof IQ, PanOptix, Vivity, IQ Toric",
-    types: "Monofocal, enhanced monofocal, trifocal, EDOF, toric",
-    material: "Hydrophobic acrylic; UV and blue-light filtering options",
-    features: "Aspheric optics, foldable delivery systems, presbyopia-correcting and astigmatism-correcting designs",
-    benefits: "Broad vision-range choices, strong distance clarity and reduced dependence on spectacles with premium models",
-  },
-  {
-    manufacturer: "Johnson & Johnson Vision",
-    brands: "TECNIS 1-Piece, Eyhance, Symfony OptiBlue, Synergy, TECNIS Toric II, TECNIS PureSee, TECNIS Odyssey",
-    types: "Monofocal, enhanced monofocal, EDOF, hybrid multifocal, toric",
-    material: "Hydrophobic acrylic with UV-filtering chromophore",
-    features: "Aspheric design, chromatic-aberration correction, continuous-range and toric platforms",
-    benefits: "High-quality contrast, useful intermediate vision and options for spectacle independence or astigmatism correction",
-  },
-  {
-    manufacturer: "ZEISS",
-    brands: "CT LUCIA, CT ASPHINA, AT LISA tri, AT LARA, AT TORBI",
-    types: "Monofocal, trifocal, EDOF, toric and trifocal-toric",
-    material: "Hydrophobic or hydrophilic acrylic with hydrophobic surface, depending on model",
-    features: "Aspheric optics, multiple focal zones, preloaded systems and toric alignment options",
-    benefits: "Choice across visual ranges, good intermediate performance and correction of corneal astigmatism",
-  },
-  {
-    manufacturer: "Bausch + Lomb",
-    brands: "enVista, Akreos AO, LuxSmart, enVista Toric",
-    types: "Monofocal, enhanced-range, EDOF and toric",
-    material: "Hydrophobic or hydrophilic acrylic, depending on model",
-    features: "Aspheric aberration-neutral optics, glistening-free material claims on selected models and toric designs",
-    benefits: "Stable image quality, useful depth of focus and options for eyes where an aberration-neutral design is preferred",
-  },
-  {
-    manufacturer: "Rayner",
-    brands: "RayOne Aspheric, RayOne EMV, RayOne Trifocal, RayOne Toric",
-    types: "Monofocal, enhanced monofocal, trifocal and toric",
-    material: "Hydrophilic acrylic with UV protection",
-    features: "Single-use preloaded injector, aspheric optics and compact premium optic designs",
-    benefits: "Small-incision delivery, intermediate or full-range options and astigmatism correction",
-  },
-  {
-    manufacturer: "HOYA Surgical Optics",
-    brands: "Vivinex, iSert, Vivinex Gemetric, Vivinex Toric",
-    types: "Monofocal, trifocal and toric",
-    material: "Hydrophobic acrylic with UV filtering",
-    features: "Preloaded injectors, aspheric optics, textured optic edge and premium multifocal platforms",
-    benefits: "Controlled delivery, clear distance vision and premium options for broader visual range",
-  },
-  {
-    manufacturer: "BVI / PhysIOL",
-    brands: "FineVision POD F, FineVision HP, ISOPURE, MicroPure",
-    types: "Monofocal, enhanced monofocal, trifocal and trifocal-toric",
-    material: "Hydrophilic or hydrophobic acrylic, depending on model",
-    features: "Diffractive trifocal optics, enhanced intermediate designs and toric availability",
-    benefits: "Near-to-distance vision options, improved intermediate range and reduced spectacle dependence",
-  },
-  {
-    manufacturer: "SIFI",
-    brands: "Mini WELL, Mini WELL PROXA, Mini WELL Toric",
-    types: "EDOF, progressive EDOF and toric EDOF",
-    material: "Hydrophilic acrylic with hydrophobic surface",
-    features: "Wavefront-engineered, non-diffractive extended-depth optics",
-    benefits: "Extended vision range with an emphasis on contrast and fewer dysphotopsias than some diffractive designs",
-  },
-  {
-    manufacturer: "Aurolab",
-    brands: "Aurovue, Auroflex, Aurovue EV, Aurovue Toric",
-    types: "Monofocal, enhanced-vision and toric",
-    material: "Hydrophobic or hydrophilic acrylic and PMMA, depending on model",
-    features: "Aspheric, foldable and rigid lens options with locally manufactured platforms",
-    benefits: "Accessible choices for standard cataract surgery, small-incision implantation and astigmatism correction",
-  },
-  {
-    manufacturer: "Appasamy Associates",
-    brands: "Appalens and SupraPhob lens families",
-    types: "Monofocal, multifocal and toric models",
-    material: "Hydrophobic or hydrophilic acrylic and PMMA, depending on model",
-    features: "Indian-manufactured foldable, aspheric and specialty optic options",
-    benefits: "Broad power availability and cost-conscious choices across standard and premium categories",
-  },
-];
-
-const eligibilityCriteria = [
-  {
-    title: "Early Booking Incentive",
-    desc: "Book your cataract evaluation and surgery within 14 days of your first consultation call.",
-  },
-  {
-    title: "Bilateral Surgery Package",
-    desc: "Undergo cataract surgery on both eyes under our bundled package — the second eye premium upgrade is complimentary.",
-  },
-  {
-    title: "Cashless Insurance Patients",
-    desc: "If your policy covers cataract but caps the IOL amount, we waive the premium upgrade gap for select multifocal and EDOF lenses.",
-  },
-  {
-    title: "Corporate / PSU Panel",
-    desc: "Employees of empanelled corporate and PSU health panels are eligible for a free trifocal or EDOF upgrade at participating centres.",
-  },
-  {
-    title: "Senior Citizen Priority",
-    desc: "Patients aged 65+ booking on weekdays (Mon–Thu) receive a complimentary monofocal-to-multifocal upgrade.",
-  },
-  {
-    title: "Referral Reward",
-    desc: "Refer a family member who completes surgery — both you and the referred patient get a free premium lens upgrade on your next or current procedure.",
   },
 ];
 
@@ -240,14 +130,14 @@ function LensOptionsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base text-primary-foreground/80 sm:text-lg">
             Choosing the right intraocular lens is as important as the surgery itself.
-            Understand the differences between monofocal, multifocal, trifocal, EDOF and toric lenses — and find out if you qualify for a free premium upgrade.
+            Understand the differences between monofocal, multifocal, trifocal, EDOF and toric lenses, including their limitations.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#upgrade"
               className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
             >
-              Check Free Upgrade Eligibility
+              Lens selection and costs
             </a>
             <Link
               to="/cashless-mediclaim"
@@ -292,7 +182,7 @@ function LensOptionsPage() {
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                        Best for
+                        Considerations for discussion
                       </p>
                       <ul className="mt-2 space-y-1.5">
                         {lens.bestFor.map((item) => (
@@ -356,8 +246,8 @@ function LensOptionsPage() {
                     <th className="px-5 py-4 font-semibold text-foreground">Types</th>
                     <th className="px-5 py-4 font-semibold text-foreground">Material</th>
                     <th className="px-5 py-4 font-semibold text-foreground">Features</th>
-                    <th className="px-5 py-4 font-semibold text-foreground">Benefits</th>
-                     <th className="px-5 py-4 font-semibold text-foreground">Price enquiry</th>
+                    <th className="px-5 py-4 font-semibold text-foreground">Intended optical function</th>
+                     <th className="px-5 py-4 font-semibold text-foreground">Price information</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -420,42 +310,42 @@ function LensOptionsPage() {
                   {[
                     [
                       "Distance vision",
-                      "Excellent",
-                      "Excellent",
-                      "Excellent",
-                      "Excellent",
+                      "Model / eye dependent",
+                      "Model / eye dependent",
+                      "Model / eye dependent",
+                      "Model / eye dependent",
                     ],
                     [
                       "Intermediate (PC)",
                       "Limited",
                       "Moderate",
-                      "Excellent",
-                      "Excellent",
+                      "Model / eye dependent",
+                      "Model / eye dependent",
                     ],
                     [
                       "Near (reading)",
                       "Requires glasses",
                       "Good",
-                      "Excellent",
+                      "Model / eye dependent",
                       "Moderate",
                     ],
                     [
                       "Night driving",
-                      "Excellent",
-                      "Good*",
-                      "Good*",
-                      "Excellent",
+                      "Model / eye dependent",
+                      "Glare may affect driving",
+                      "Glare may affect driving",
+                      "Model / eye dependent",
                     ],
                     [
                       "Halos / glare",
-                      "Minimal",
+                      "Possible; model dependent",
                       "Possible",
                       "Possible",
-                      "Minimal",
+                      "Possible; model dependent",
                     ],
                     [
                       "Insurance cover",
-                      "Full",
+                      "Policy dependent",
                       "Partial / capped",
                       "Partial / capped",
                       "Partial / capped",
@@ -483,58 +373,13 @@ function LensOptionsPage() {
               </table>
             </div>
             <p className="px-4 py-3 text-xs text-muted-foreground sm:px-6">
-              * Most patients adapt within a few weeks; night-driving caution is advised initially.
+              Optical performance varies by exact model and eye health. Glare or halos may persist. Driving should resume only when your treating clinician considers it appropriate.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Free Premium Lens Upgrade */}
-      <section id="upgrade" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 text-gold-deep">
-            <Gem className="h-5 w-5" />
-          </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            Free Premium Lens Upgrade
-          </h2>
-        </div>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          We believe advanced vision should not be limited by budget. Eligible patients can receive a complimentary upgrade from a standard monofocal to a premium multifocal, EDOF or trifocal lens.
-        </p>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {eligibilityCriteria.map((c) => (
-            <div
-              key={c.title}
-              className="rounded-xl border border-border bg-card p-5"
-            >
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
-                <p className="text-sm font-semibold text-foreground">
-                  {c.title}
-                </p>
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 rounded-xl border border-gold/30 bg-gold/10 p-4 text-sm text-foreground">
-          <p className="font-medium">How it works</p>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
-            <li>
-              Schedule your evaluation and mention "Premium Upgrade Inquiry".
-            </li>
-            <li>
-              Our counsellor checks your eligibility against the criteria above.
-            </li>
-            <li>
-              If eligible, the upgrade is applied to your surgery quote — no hidden charges.
-            </li>
-          </ol>
-        </div>
-      </section>
+      <section id="upgrade" className="mx-auto max-w-5xl px-4 py-12 sm:px-6"><h2 className="text-2xl font-semibold text-foreground">Lens selection and written charges</h2><p className="mt-4 leading-7 text-muted-foreground">An IOL should be selected after biometry, corneal and retinal assessment, and discussion of visual needs, risks and alternatives. Ask for the exact model and an itemised estimate; insurance or scheme coverage must be confirmed in writing. No lens is suitable for every eye or guarantees spectacle independence.</p></section>
 
       {/* CTA */}
       <section className="border-t border-border/60 bg-secondary/30">
@@ -544,14 +389,14 @@ function LensOptionsPage() {
               Not sure which lens is right for you?
             </h3>
             <p className="mt-2 max-w-xl text-muted-foreground">
-              Our cataract counsellors will review your prescription, lifestyle and insurance coverage to recommend the ideal IOL — and check if you qualify for a free premium upgrade.
+              Discuss lens suitability, realistic outcomes and written charges with the treating ophthalmologist.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
-                href="tel:+919999999999"
+                href="#upgrade"
                 className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:opacity-90"
               >
-                Call for Free Evaluation
+                Read selection considerations
               </a>
               <Link
                 to="/cataract-technologies"

@@ -22,25 +22,25 @@ const brand = (name: string, slug: string, type: string, feature: string, benefi
 
 export const iolManufacturers: IolManufacturer[] = [
   {
-    name: "Alcon", slug: "alcon", types: "Monofocal, enhanced monofocal, trifocal, EDOF and toric", material: "Hydrophobic acrylic; UV and blue-light filtering options", features: "Aspheric optics, foldable delivery systems, presbyopia-correcting and astigmatism-correcting designs", benefits: "Broad vision-range choices, strong distance clarity and reduced dependence on spectacles with premium models",
+    name: "Alcon", slug: "alcon", types: "Monofocal, enhanced monofocal, trifocal, EDOF and toric", material: "Hydrophobic acrylic; UV and blue-light filtering options", features: "Aspheric optics, foldable delivery systems, presbyopia-correcting and astigmatism-correcting designs", benefits: "Optical options targeting distance or a broader focus range; results and spectacle needs vary",
     brands: [
       brand("Clareon", "clareon", "Monofocal and premium platforms", "Glistening-resistant hydrophobic acrylic platform with a precision edge", "Clear distance vision with a modern delivery platform"),
       brand("AcrySof IQ", "acrysof-iq", "Monofocal", "Aspheric optic designed to reduce spherical aberration", "Reliable distance-focused vision after cataract surgery"),
       brand("PanOptix", "panoptix", "Trifocal", "Diffractive optic designed for near, intermediate and distance focus", "Reduced spectacle dependence across common daily distances"),
       brand("Vivity", "vivity", "Non-diffractive EDOF", "Wavefront-shaping extended-range optic", "Distance and intermediate vision with a low-halo design philosophy"),
-      brand("IQ Toric", "iq-toric", "Toric monofocal", "Cylinder correction with axis alignment marks", "Sharper unaided distance vision for suitable eyes with astigmatism"),
+      brand("IQ Toric", "iq-toric", "Toric monofocal", "Cylinder correction with axis alignment marks", "Intended astigmatism correction for suitable eyes with astigmatism"),
     ],
   },
   {
-    name: "Johnson & Johnson Vision", slug: "johnson-johnson-vision", types: "Monofocal, enhanced monofocal, EDOF, hybrid multifocal, full-range and toric", material: "Hydrophobic acrylic with UV-filtering chromophore", features: "Aspheric design, chromatic-aberration correction, continuous-range and toric platforms", benefits: "High-quality contrast, useful intermediate vision and options for spectacle independence or astigmatism correction",
+    name: "Johnson & Johnson Vision", slug: "johnson-johnson-vision", types: "Monofocal, enhanced monofocal, EDOF, hybrid multifocal, full-range and toric", material: "Hydrophobic acrylic with UV-filtering chromophore", features: "Aspheric design, chromatic-aberration correction, continuous-range and toric platforms", benefits: "Optical designs targeting distance, intermediate tasks or suitable astigmatism; results vary",
     brands: [
       brand("TECNIS 1-Piece", "tecnis-1-piece", "Monofocal", "Aspheric optic with chromatic-aberration correction", "High-quality distance vision with a familiar monofocal profile"),
       brand("TECNIS Eyhance", "tecnis-eyhance", "Enhanced monofocal", "Continuous power profile for improved intermediate function", "Distance clarity plus more useful arm's-length vision than a standard monofocal"),
       brand("TECNIS Symfony OptiBlue", "tecnis-symfony-optiblue", "EDOF", "Diffractive extended-range optic with violet-light filtering", "Continuous distance-to-intermediate vision and reduced spectacle use"),
       brand("TECNIS Synergy", "tecnis-synergy", "Hybrid multifocal/EDOF", "Combined technologies for a broad continuous visual range", "Useful near through distance vision for suitable patients"),
-      brand("TECNIS Toric II", "tecnis-toric-ii", "Toric monofocal", "Enhanced rotational stability with astigmatism correction", "Clearer distance vision in suitable astigmatic eyes"),
-      brand("TECNIS PureSee", "tecnis-puresee", "Non-diffractive EDOF", "Purely refractive optic providing extended depth of focus", "Distance and intermediate vision with a monofocal-like visual-disturbance profile"),
-      brand("TECNIS Odyssey", "tecnis-odyssey", "Full visual range", "Presbyopia-correcting optic designed for continuous vision", "Greater spectacle independence from near through distance for suitable eyes"),
+      brand("TECNIS Toric II", "tecnis-toric-ii", "Toric monofocal", "Enhanced rotational stability with astigmatism correction", "Intended distance focus in suitable astigmatic eyes"),
+      brand("TECNIS PureSee", "tecnis-puresee", "Non-diffractive EDOF", "Purely refractive optic providing extended depth of focus", "Distance and intermediate vision with model-dependent glare and halo risks"),
+      brand("TECNIS Odyssey", "tecnis-odyssey", "Full visual range", "Presbyopia-correcting optic designed for continuous vision", "Designed for a broader visual range; glasses may still be needed"),
     ],
   },
   {
@@ -58,8 +58,8 @@ export const iolManufacturers: IolManufacturer[] = [
     brands: [
       brand("enVista", "envista", "Monofocal", "Aberration-neutral hydrophobic acrylic optic", "Stable distance image quality with a glistening-free material claim"),
       brand("Akreos AO", "akreos-ao", "Monofocal", "Aberration-neutral aspheric optic", "Consistent optical performance across a range of pupil sizes"),
-      brand("LuxSmart", "luxsmart", "EDOF", "Non-diffractive extended-depth design", "Distance and intermediate function with fewer diffractive light effects"),
-      brand("enVista Toric", "envista-toric", "Toric monofocal", "Astigmatism-correcting aberration-neutral optic", "Sharper distance vision for suitable astigmatic eyes"),
+      brand("LuxSmart", "luxsmart", "EDOF", "Non-diffractive extended-depth design", "Distance and intermediate function with possible glare, halos and near-glasses needs"),
+      brand("enVista Toric", "envista-toric", "Toric monofocal", "Astigmatism-correcting aberration-neutral optic", "Intended distance focus for suitable astigmatic eyes"),
     ],
   },
   {
@@ -90,7 +90,7 @@ export const iolManufacturers: IolManufacturer[] = [
     ],
   },
   {
-    name: "SIFI", slug: "sifi", types: "EDOF, progressive EDOF and toric EDOF", material: "Hydrophilic acrylic with hydrophobic surface", features: "Wavefront-engineered, non-diffractive extended-depth optics", benefits: "Extended vision range with an emphasis on contrast and fewer dysphotopsias than some diffractive designs",
+    name: "SIFI", slug: "sifi", types: "EDOF, progressive EDOF and toric EDOF", material: "Hydrophilic acrylic with hydrophobic surface", features: "Wavefront-engineered, non-diffractive extended-depth optics", benefits: "Extended vision range with an emphasis on contrast and model-dependent visual disturbances",
     brands: [
       brand("Mini WELL", "mini-well", "EDOF", "Wavefront-engineered non-diffractive optic", "Extended distance-to-intermediate vision with an emphasis on contrast"),
       brand("Mini WELL PROXA", "mini-well-proxa", "Progressive EDOF", "Progressive extended-range optic", "A wider functional range including more useful near vision"),

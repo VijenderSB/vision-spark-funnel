@@ -15,7 +15,7 @@ export const Route = createFileRoute("/locations/$location")({
       : "Location not found";
     const description = location
       ? `Find cataract evaluation, premium IOL options and cashless surgery support near ${location.name}, ${location.city}.`
-      : "Find trusted cataract care near you.";
+      : "Cataract care information near you.";
     const url = absoluteUrl(`/locations/${params.location}`);
     const faqs = location ? getLocationFaqs(location.name) : [];
     return {
@@ -74,11 +74,11 @@ export const Route = createFileRoute("/locations/$location")({
 
 function getLocationFaqs(locationName: string) {
   return [
-    { question: `Who is eligible for cataract surgery in ${locationName}?`, answer: `Patients in ${locationName} with cataract-related blurred vision, glare, faded colours or difficulty with daily activities can request an evaluation. A surgeon confirms eligibility after an eye examination, measurements and a review of general health and medicines.` },
-    { question: `Is cashless cataract surgery available near ${locationName}?`, answer: `Cashless treatment may be available at a partnered centre, depending on your insurer, policy terms, room eligibility, waiting period and pre-authorisation approval. Our coordinator can check the current network status and help with documents before admission.` },
-    { question: `Are CGHS, ECHS and DGEHS beneficiaries accepted near ${locationName}?`, answer: `Selected partnered centres support CGHS, ECHS, DGEHS and other government or institutional panels. Empanelment and referral requirements can vary, so please share your beneficiary card and referral or permission documents for confirmation before booking surgery.` },
-    { question: `How do I book a cataract appointment from ${locationName}?`, answer: `Call the care team or use the FREE evaluation option on this page. We will confirm your preferred date, payment category and the most convenient partnered centre serving ${locationName}. Bring previous eye reports, a medicines list, photo ID and insurance or panel documents if applicable.` },
-    { question: `Is a premium lens upgrade free for every patient in ${locationName}?`, answer: `No. Any complimentary or subsidised premium IOL upgrade is subject to clinical suitability, the selected lens, package terms and insurance or panel rules. The surgeon and counsellor will explain the available options and any additional cost after evaluation.` },
+    { question: `Who may need cataract assessment in ${locationName}?`, answer: "An ophthalmologist assesses symptoms, vision, eye measurements and overall health before recommending surgery. A website cannot establish eligibility." },
+    { question: `How should I check cashless coverage near ${locationName}?`, answer: "Confirm policy conditions, waiting periods, lens limits and the hospital and surgeon’s current network status directly with the insurer or TPA. Obtain written pre-authorisation before admission." },
+    { question: `How do I check CGHS, ECHS or DGEHS acceptance near ${locationName}?`, answer: "Check the scheme’s current official empanelment list and confirm referral, permission and package requirements directly with the scheme office and hospital. Directory inclusion is not proof of acceptance." },
+    { question: `How can I arrange an appointment from ${locationName}?`, answer: "Use the centre’s verified official contact details to confirm availability, full address, timings and consultation charges. Bring prior eye reports and a medicines list. This page does not book an appointment." },
+    { question: `What should I ask about IOL charges in ${locationName}?`, answer: "Ask for the exact model, lens charge and an itemised package including investigations, surgeon and facility fees, medicines and follow-up. Check exclusions and approved insurance amounts in writing; do not base a clinical decision on an incentive." },
   ];
 }
 
@@ -100,10 +100,10 @@ function MicroLocationPage() {
             <p className="mt-6 text-sm font-medium uppercase text-accent">{location.zone} · Local eye care</p>
             <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">Cataract Surgery in {location.name}</h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80">
-              Access trusted cataract surgeons, advanced diagnostics and premium lens options near {location.name}, {location.city}.
+              Read about cataract assessment, surgical methods and lens options near {location.name}, {location.city}.
             </p>
             <Button asChild className="mt-7 gap-2">
-              <a href="tel:+919999999999"><Phone className="h-4 w-4" /> Book FREE evaluation</a>
+              <Link to="/about-cataract/diagnosis">Read about cataract assessment</Link>
             </Button>
           </div>
         </div>
@@ -114,9 +114,9 @@ function MicroLocationPage() {
           <div className="lg:col-span-2">
             <h2 className="text-2xl font-semibold text-foreground">Cataract care near {location.name}</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Our care coordinators help patients in {location.name} compare suitable cataract surgery technologies, understand monofocal and premium IOL choices, and identify the most convenient partnered centre. Final treatment and lens recommendations follow a complete surgeon-led eye examination.
+              This guide helps readers in {location.name} prepare questions about cataract assessment, lens choices, risks and payment. Confirm services, location and current empanelment directly with each centre. A listing does not establish local availability or clinical suitability.
             </p>
-            <h2 className="mt-10 text-2xl font-semibold text-foreground">Services available</h2>
+            <h2 className="mt-10 text-2xl font-semibold text-foreground">Topics to discuss</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {["Comprehensive cataract evaluation", "Premium IOL counselling", "Robotic and bladeless surgery options", "Cashless insurance assistance", "CGHS, ECHS and panel support", "Post-surgery follow-up guidance"].map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
@@ -126,7 +126,7 @@ function MicroLocationPage() {
             </ul>
           </div>
           <aside>
-            <h2 className="text-xl font-semibold text-foreground">Nearby partnered centres</h2>
+            <h2 className="text-xl font-semibold text-foreground">Nearby listed centres</h2>
             <div className="mt-4 space-y-4">
               {nearbyCentres.map((centre: Centre) => (
                 <Link key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} className="group block border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
@@ -136,7 +136,7 @@ function MicroLocationPage() {
                 </Link>
               ))}
             </div>
-            <div className="mt-5 flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Serving {location.name} and nearby areas across {location.zone}.</div>
+            <div className="mt-5 flex items-start gap-3 rounded-xl bg-secondary p-4 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Guide for {location.name}, {location.zone}; provider coverage is not confirmed.</div>
           </aside>
         </div>
       </section>

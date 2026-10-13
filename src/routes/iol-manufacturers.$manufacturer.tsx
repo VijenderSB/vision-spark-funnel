@@ -11,14 +11,14 @@ export const Route = createFileRoute("/iol-manufacturers/$manufacturer")({
     const manufacturer = iolManufacturerMap[params.manufacturer];
     const title = manufacturer ? `${manufacturer.name} IOL Lenses & Brands` : "IOL Manufacturer";
     const description = manufacturer
-      ? `Explore ${manufacturer.name} intraocular lens brands, types, materials, features and patient benefits available in India.`
+      ? `Explore ${manufacturer.name} intraocular lens brands, types, materials, features and intended optical functions.`
       : "Explore intraocular lens manufacturers and brands.";
     const url = absoluteUrl(`/iol-manufacturers/${params.manufacturer}`);
     return {
       meta: [
         { title }, { name: "description", content: description },
         { property: "og:title", content: title }, { property: "og:description", content: description },
-        { property: "og:type", content: "website" }, { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary" }, { property: "og:type", content: "website" }, { property: "og:url", content: url },
       ],
       links: manufacturer ? [{ rel: "canonical", href: url }] : [],
       scripts: manufacturer ? [{ type: "application/ld+json", children: JSON.stringify({
@@ -48,14 +48,14 @@ function ManufacturerPage() {
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>
           <div className="mt-7 flex items-start gap-4">
              <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Factory className="h-7 w-7" /></div>
-            <div><p className="text-sm font-medium uppercase tracking-wide text-accent">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Compare the {manufacturer.name} lens families commonly available through cataract centres in India.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" banner className="mt-6" /></div>
+            <div><p className="text-sm font-medium uppercase tracking-wide text-accent">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Read about {manufacturer.name} lens families; confirm exact specifications and Indian regulatory availability directly.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" banner className="mt-6" /></div>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[['Lens types', manufacturer.types], ['Material', manufacturer.material], ['Key features', manufacturer.features], ['Potential benefits', manufacturer.benefits]].map(([label, value]) => (
+          {[['Lens types', manufacturer.types], ['Material', manufacturer.material], ['Key features', manufacturer.features], ['Intended optical function', manufacturer.benefits]].map(([label, value]) => (
              <div key={label} className="border-t-4 border-primary bg-card p-5 shadow-[var(--shadow-soft)]"><p className="text-xs font-semibold uppercase text-primary">{label}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{value}</p></div>
           ))}
         </div>
@@ -69,6 +69,7 @@ function ManufacturerPage() {
         </div>
         <div className="mt-12 rounded-2xl bg-secondary p-6 sm:flex sm:items-center sm:justify-between"><div><h2 className="text-xl font-semibold text-foreground">Need help selecting an IOL?</h2><p className="mt-1 text-sm text-muted-foreground">Suitability depends on biometry, corneal and retinal health, lifestyle and the surgeon's assessment.</p></div><Button asChild className="mt-4 sm:mt-0"><Link to="/lens-options">Compare all lens types</Link></Button></div>
         <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />Brand availability varies by centre, power and regulatory supply. Inclusion is informational and does not imply endorsement.</p>
+        <section className="mt-8 border-t border-border pt-6"><h2 className="text-xl font-semibold text-foreground">Limitations and model verification</h2><p className="mt-3 leading-7 text-muted-foreground">Glare, halos, reduced contrast, residual prescription and continued spectacle needs are possible. Suitability depends on the individual eye. Family-level material descriptions may not apply to every model: confirm the exact model’s current manufacturer instructions, indications, contraindications and local regulatory availability. Inclusion does not establish superiority or endorsement.</p></section>
       </section>
     </main>
   );
