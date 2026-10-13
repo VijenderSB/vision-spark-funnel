@@ -60,7 +60,7 @@ export function Header() {
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center" aria-label="CataractRx home">
-          <img src={logoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-10 w-auto" />
+          <img src={logoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-12 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
