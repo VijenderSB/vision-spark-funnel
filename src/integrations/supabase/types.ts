@@ -31,6 +31,7 @@ export type Database = {
           request_fingerprint: string
           source_path: string | null
           status: string
+          submission_consent_at: string | null
           thread_id: string
           updated_at: string
           verification_token: string | null
@@ -52,6 +53,7 @@ export type Database = {
           request_fingerprint: string
           source_path?: string | null
           status?: string
+          submission_consent_at?: string | null
           thread_id: string
           updated_at?: string
           verification_token?: string | null
@@ -73,6 +75,7 @@ export type Database = {
           request_fingerprint?: string
           source_path?: string | null
           status?: string
+          submission_consent_at?: string | null
           thread_id?: string
           updated_at?: string
           verification_token?: string | null

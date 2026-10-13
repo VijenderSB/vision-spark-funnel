@@ -48,6 +48,7 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
       sourcePath: typeof window !== "undefined" ? window.location.pathname : "/",
       website: String(form.get("website") ?? ""),
       startedAt,
+      consent: form.get("consent") === "on",
     };
     if (form.get("consent") !== "on") { setError("Please consent to moderation and the stated public display before submitting."); return; }
     const parsed = forumPostSchema.safeParse(input);
@@ -84,7 +85,6 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
         </p>
 
         <Button type="button" variant="outline" size="sm" className="mt-3" onClick={reset}>Back to discussion</Button>
-        <label className="flex items-start gap-2 text-xs leading-5 text-muted-foreground"><input type="checkbox" name="consent" required className="mt-0.5" />I consent to storage for moderation and verification. If approved, my display name, city and message will be public. I will not include private patient records.</label>
       {error && <p role="alert" className="mt-2 rounded-md bg-destructive/10 px-3 py-2 text-xs text-destructive">{error}</p>}
       </div>
     );

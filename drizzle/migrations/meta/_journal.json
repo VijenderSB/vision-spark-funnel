@@ -8,6 +8,13 @@
       "when": 1791864545907,
       "tag": "0000_require_medical_forum_editorial_review",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791864867032,
+      "tag": "0001_record_forum_submission_consent",
+      "breakpoints": true
     }
   ]
 }

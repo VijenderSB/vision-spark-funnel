@@ -16,6 +16,7 @@ export const forumPostSchema = z.object({
   body: z.string().trim().min(4, "Please write a longer message").max(2000, "Message too long"),
   sourcePath: z.string().trim().min(1).max(200).regex(/^\/[a-z0-9/_-]*$/i),
   website: z.string().max(0),
+  consent: z.literal(true, { errorMap: () => ({ message: "Consent is required before submitting." }) }),
   startedAt: z.number().int().positive(),
 });
 
@@ -84,6 +85,7 @@ export const submitForumPost = createServerFn({ method: "POST" })
       source_path: data.sourcePath,
       status: "pending_verification",
       editorial_approved: false,
+      submission_consent_at: new Date().toISOString(),
       verification_token: null,
       otp_code: null,
       otp_expires_at: null,
