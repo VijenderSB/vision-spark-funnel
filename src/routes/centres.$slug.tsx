@@ -9,9 +9,6 @@ import {
   Phone,
   Clock,
   Sparkles,
-  Star,
-  UserRound,
-  Quote,
 } from "lucide-react";
 import { centres, type Centre } from "@/lib/centres";
 import { LeadEnquiryForm } from "@/components/LeadEnquiryForm";
