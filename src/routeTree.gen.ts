@@ -19,6 +19,7 @@ import { Route as CashlessMediclaimRouteImport } from './routes/cashless-medicla
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FlacsSystemsRouteImport } from './routes/flacs-systems'
 import { Route as ForumRouteImport } from './routes/forum'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -34,6 +35,10 @@ import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-catar
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
 import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
+import { Route as FlacsCompaniesCompanyRouteImport } from './routes/flacs-companies.$company'
+import { Route as FlacsSystemsIndexRouteImport } from './routes/flacs-systems.index'
+import { Route as FlacsSystemsSystemRouteImport } from './routes/flacs-systems.$system'
+import { Route as FlacsTechnologiesTechnologyRouteImport } from './routes/flacs-technologies.$technology'
 import { Route as ForumIndexRouteImport } from './routes/forum.index'
 import { Route as IolBrandsBrandRouteImport } from './routes/iol-brands.$brand'
 import { Route as IolManufacturersManufacturerRouteImport } from './routes/iol-manufacturers.$manufacturer'
@@ -89,6 +94,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlacsSystemsRoute = FlacsSystemsRouteImport.update({
+  id: '/flacs-systems',
+  path: '/flacs-systems',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForumRoute = ForumRouteImport.update({
@@ -169,6 +179,27 @@ const CentresSlugRoute = CentresSlugRouteImport.update({
   path: '/centres/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FlacsCompaniesCompanyRoute = FlacsCompaniesCompanyRouteImport.update({
+  id: '/flacs-companies/$company',
+  path: '/flacs-companies/$company',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlacsSystemsIndexRoute = FlacsSystemsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FlacsSystemsRoute,
+} as any)
+const FlacsSystemsSystemRoute = FlacsSystemsSystemRouteImport.update({
+  id: '/$system',
+  path: '/$system',
+  getParentRoute: () => FlacsSystemsRoute,
+} as any)
+const FlacsTechnologiesTechnologyRoute =
+  FlacsTechnologiesTechnologyRouteImport.update({
+    id: '/flacs-technologies/$technology',
+    path: '/flacs-technologies/$technology',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ForumIndexRoute = ForumIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -216,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
+  '/flacs-systems': typeof FlacsSystemsRouteWithChildren
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -230,10 +262,14 @@ export interface FileRoutesByFullPath {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
+  '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
+  '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
+  '/flacs-systems/': typeof FlacsSystemsIndexRoute
   '/forum/': typeof ForumIndexRoute
   '/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
@@ -261,10 +297,14 @@ export interface FileRoutesByTo {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
+  '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
+  '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract': typeof AboutCataractIndexRoute
+  '/flacs-systems': typeof FlacsSystemsIndexRoute
   '/forum': typeof ForumIndexRoute
   '/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
@@ -282,6 +322,7 @@ export interface FileRoutesById {
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
+  '/flacs-systems': typeof FlacsSystemsRouteWithChildren
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -296,10 +337,14 @@ export interface FileRoutesById {
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
   '/centres/$slug': typeof CentresSlugRoute
+  '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
+  '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
+  '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
+  '/flacs-systems/': typeof FlacsSystemsIndexRoute
   '/forum/': typeof ForumIndexRoute
   '/_authenticated/admin/forum': typeof AuthenticatedAdminForumRoute
   '/forum/$scopeType/$scopeSlug': typeof ForumScopeTypeScopeSlugRoute
@@ -317,6 +362,7 @@ export interface FileRouteTypes {
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
+    | '/flacs-systems'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
@@ -331,10 +377,14 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/flacs-companies/$company'
+    | '/flacs-systems/$system'
+    | '/flacs-technologies/$technology'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
+    | '/flacs-systems/'
     | '/forum/'
     | '/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
@@ -362,10 +412,14 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/flacs-companies/$company'
+    | '/flacs-systems/$system'
+    | '/flacs-technologies/$technology'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract'
+    | '/flacs-systems'
     | '/forum'
     | '/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
@@ -382,6 +436,7 @@ export interface FileRouteTypes {
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
+    | '/flacs-systems'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
@@ -396,10 +451,14 @@ export interface FileRouteTypes {
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
     | '/centres/$slug'
+    | '/flacs-companies/$company'
+    | '/flacs-systems/$system'
+    | '/flacs-technologies/$technology'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
     | '/about-cataract/'
+    | '/flacs-systems/'
     | '/forum/'
     | '/_authenticated/admin/forum'
     | '/forum/$scopeType/$scopeSlug'
@@ -417,6 +476,7 @@ export interface RootRouteChildren {
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FaqRoute: typeof FaqRoute
+  FlacsSystemsRoute: typeof FlacsSystemsRouteWithChildren
   ForumRoute: typeof ForumRouteWithChildren
   LensOptionsRoute: typeof LensOptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -427,6 +487,8 @@ export interface RootRouteChildren {
   WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   WhatIsCataractRoute: typeof WhatIsCataractRoute
   CentresSlugRoute: typeof CentresSlugRoute
+  FlacsCompaniesCompanyRoute: typeof FlacsCompaniesCompanyRoute
+  FlacsTechnologiesTechnologyRoute: typeof FlacsTechnologiesTechnologyRoute
   IolBrandsBrandRoute: typeof IolBrandsBrandRoute
   IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
@@ -502,6 +564,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flacs-systems': {
+      id: '/flacs-systems'
+      path: '/flacs-systems'
+      fullPath: '/flacs-systems'
+      preLoaderRoute: typeof FlacsSystemsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forum': {
@@ -609,6 +678,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CentresSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/flacs-companies/$company': {
+      id: '/flacs-companies/$company'
+      path: '/flacs-companies/$company'
+      fullPath: '/flacs-companies/$company'
+      preLoaderRoute: typeof FlacsCompaniesCompanyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flacs-systems/': {
+      id: '/flacs-systems/'
+      path: '/'
+      fullPath: '/flacs-systems/'
+      preLoaderRoute: typeof FlacsSystemsIndexRouteImport
+      parentRoute: typeof FlacsSystemsRoute
+    }
+    '/flacs-systems/$system': {
+      id: '/flacs-systems/$system'
+      path: '/$system'
+      fullPath: '/flacs-systems/$system'
+      preLoaderRoute: typeof FlacsSystemsSystemRouteImport
+      parentRoute: typeof FlacsSystemsRoute
+    }
+    '/flacs-technologies/$technology': {
+      id: '/flacs-technologies/$technology'
+      path: '/flacs-technologies/$technology'
+      fullPath: '/flacs-technologies/$technology'
+      preLoaderRoute: typeof FlacsTechnologiesTechnologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forum/': {
       id: '/forum/'
       path: '/'
@@ -692,6 +789,20 @@ const AboutCataractRouteWithChildren = AboutCataractRoute._addFileChildren(
   AboutCataractRouteChildren,
 )
 
+interface FlacsSystemsRouteChildren {
+  FlacsSystemsSystemRoute: typeof FlacsSystemsSystemRoute
+  FlacsSystemsIndexRoute: typeof FlacsSystemsIndexRoute
+}
+
+const FlacsSystemsRouteChildren: FlacsSystemsRouteChildren = {
+  FlacsSystemsSystemRoute: FlacsSystemsSystemRoute,
+  FlacsSystemsIndexRoute: FlacsSystemsIndexRoute,
+}
+
+const FlacsSystemsRouteWithChildren = FlacsSystemsRoute._addFileChildren(
+  FlacsSystemsRouteChildren,
+)
+
 interface ForumRouteChildren {
   ForumIndexRoute: typeof ForumIndexRoute
   ForumScopeTypeScopeSlugRoute: typeof ForumScopeTypeScopeSlugRoute
@@ -717,6 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   FaqRoute: FaqRoute,
+  FlacsSystemsRoute: FlacsSystemsRouteWithChildren,
   ForumRoute: ForumRouteWithChildren,
   LensOptionsRoute: LensOptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
@@ -728,6 +840,8 @@ const rootRouteChildren: RootRouteChildren = {
     WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute,
   WhatIsCataractRoute: WhatIsCataractRoute,
   CentresSlugRoute: CentresSlugRoute,
+  FlacsCompaniesCompanyRoute: FlacsCompaniesCompanyRoute,
+  FlacsTechnologiesTechnologyRoute: FlacsTechnologiesTechnologyRoute,
   IolBrandsBrandRoute: IolBrandsBrandRoute,
   IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,
   LocationsLocationRoute: LocationsLocationRoute,

@@ -16,7 +16,7 @@ export function FlacsFrame({ title, eyebrow, introduction, children }: { title: 
     <PageBanner image={banner.url} alt="Illustration of cataract laser surgical equipment">
       <Link to="/cataract-technologies" className="inline-flex items-center gap-2 text-sm text-primary-foreground/85"><ArrowLeft className="size-4" /> Surgery technologies</Link>
       <p className="mt-6 text-xs font-semibold uppercase text-accent-on-dark">{eyebrow}</p>
-      <h1 className="mt-3 max-w-4xl text-3xl font-semibold sm:text-5xl">{title}</h1>
+      <h1 className="mt-3 max-w-4xl text-3xl font-semibold text-primary-foreground sm:text-5xl">{title}</h1>
       <p className="mt-4 max-w-3xl leading-7 text-primary-foreground/85">{introduction}</p>
     </PageBanner>
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">{children}</div>

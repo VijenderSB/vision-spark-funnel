@@ -22,14 +22,16 @@ export function FlacsComparison() {
       <Button variant="outline" size="icon" aria-label="Reset comparison filters" title="Reset comparison filters" onClick={() => { setQuery(""); setCompany("all"); setTechnology("all"); }}><RotateCcw className="size-4" /></Button>
     </div>
     <div className="mt-6 rounded-lg border border-border bg-card">
-      <Table className="min-w-[1580px] text-sm">
+      <Table className="min-w-[2020px] text-sm">
         <TableCaption className="px-4 pb-4 text-left">All entries assist selected steps only. Lens removal and IOL implantation remain surgeon-controlled. Functions depend on local indications, configuration and training.</TableCaption>
-        <TableHeader className="bg-secondary"><TableRow>{["System / company", "Imaging", "Patient interface", "Laser delivery", "Cataract steps", "Astigmatism features", "Workflow / generation"].map(title => <TableHead key={title} scope="col" className="w-56 px-4 py-4 text-foreground">{title}</TableHead>)}</TableRow></TableHeader>
+        <TableHeader className="bg-secondary"><TableRow>{["System / company", "Imaging", "Patient interface", "Laser delivery", "Cataract steps", "Astigmatism features", "Workflow / generation", "Potential benefits", "Key limitations"].map(title => <TableHead key={title} scope="col" className="w-56 px-4 py-4 text-foreground">{title}</TableHead>)}</TableRow></TableHeader>
         <TableBody>{systems.map(system => <TableRow key={system.slug}>
           <TableCell className="sticky left-0 z-10 w-56 bg-card p-4 align-top"><Link to="/flacs-systems/$system" params={{ system: system.slug }} className="font-semibold text-primary underline underline-offset-4">{system.name}</Link><Link to="/flacs-companies/$company" params={{ company: system.company }} className="mt-2 block text-xs text-muted-foreground underline underline-offset-4">{findFlacsCompany(system.company)?.name}</Link></TableCell>
           {[system.imaging, system.docking, system.energy, system.steps, system.astigmatism].map((value, index) => <TableCell key={index} className="p-4 align-top leading-6 text-muted-foreground">{value}</TableCell>)}
           <TableCell className="p-4 align-top leading-6 text-muted-foreground">{system.workflow}<p className="mt-2 text-xs">{system.generation}</p></TableCell>
-        </TableRow>)}{systems.length === 0 && <TableRow><TableCell colSpan={7} className="p-8">No systems match these filters.</TableCell></TableRow>}</TableBody>
+          <TableCell className="p-4 align-top leading-6 text-muted-foreground">{system.benefits[0]}</TableCell>
+          <TableCell className="p-4 align-top leading-6 text-muted-foreground">{system.limitations[0]}</TableCell>
+        </TableRow>)}{systems.length === 0 && <TableRow><TableCell colSpan={9} className="p-8">No systems match these filters.</TableCell></TableRow>}</TableBody>
       </Table>
     </div>
   </section>;

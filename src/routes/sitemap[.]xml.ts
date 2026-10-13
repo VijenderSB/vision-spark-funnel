@@ -5,6 +5,7 @@ import { cityList } from "@/lib/cities";
 import { microLocationList } from "@/lib/micro-locations";
 import { iolBrandList, iolManufacturers } from "@/lib/iol-catalogue";
 import { SITE_URL } from "@/lib/seo";
+import { flacsSystems, flacsCompanies, flacsTechnologies } from "@/lib/flacs-catalogue";
 
 type SitemapEntry = {
   path: string;
@@ -21,6 +22,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/about-cataract/treatment", changefreq: "monthly", priority: "0.8" },
   { path: "/lens-options", changefreq: "monthly", priority: "0.9" },
   { path: "/cataract-technologies", changefreq: "monthly", priority: "0.9" },
+  { path: "/flacs-systems", changefreq: "monthly", priority: "0.8" },
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
   { path: "/forum", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
@@ -49,6 +51,9 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries = [
           ...staticEntries,
+          ...flacsSystems.map((system) => ({ path: `/flacs-systems/${system.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+          ...flacsCompanies.map((company) => ({ path: `/flacs-companies/${company.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+          ...flacsTechnologies.map((technology) => ({ path: `/flacs-technologies/${technology.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
           ...cityList.map((city) => ({ path: `/${city.slug}`, changefreq: "weekly" as const, priority: "0.8" })),
           ...centreList.map((centre) => ({ path: `/centres/${centre.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
           ...microLocationList.map((location) => ({ path: `/locations/${location.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
