@@ -29,7 +29,7 @@ const guides = [
     group: "Lens (IOL) choices",
     links: [
       { to: "/lens-options", label: "Lens options explained", note: "Monofocal, toric, EDOF, multifocal and trifocal compared" },
-      { to: "/iol-manufacturers", label: "IOL manufacturers", note: "The companies behind the major lens platforms" },
+      { to: "/lens-options", label: "IOL manufacturers & brands", note: "The companies and lens platforms, in the lens options guide" },
     ],
   },
   {
