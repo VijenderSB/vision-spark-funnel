@@ -14,15 +14,20 @@ import { Route as CityRouteImport } from './routes/$city'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ForumRouteImport } from './routes/forum'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as VisionProblemsWithCataractsRouteImport } from './routes/vision-problems-with-cataracts'
+import { Route as WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport } from './routes/what-causes-cataracts-and-the-different-types-you-should-know'
+import { Route as WhatIsCataractRouteImport } from './routes/what-is-cataract'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
@@ -61,6 +66,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   id: '/cashless-mediclaim',
   path: '/cashless-mediclaim',
@@ -74,6 +84,11 @@ const CataractTechnologiesRoute = CataractTechnologiesRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForumRoute = ForumRouteImport.update({
@@ -104,6 +119,23 @@ const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionProblemsWithCataractsRoute =
+  VisionProblemsWithCataractsRouteImport.update({
+    id: '/vision-problems-with-cataracts',
+    path: '/vision-problems-with-cataracts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute =
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport.update({
+    id: '/what-causes-cataracts-and-the-different-types-you-should-know',
+    path: '/what-causes-cataracts-and-the-different-types-you-should-know',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WhatIsCataractRoute = WhatIsCataractRouteImport.update({
+  id: '/what-is-cataract',
+  path: '/what-is-cataract',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
@@ -179,15 +211,20 @@ export interface FileRoutesByFullPath {
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -206,14 +243,19 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$city': typeof CityRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -235,15 +277,20 @@ export interface FileRoutesById {
   '/$city': typeof CityRoute
   '/about-cataract': typeof AboutCataractRouteWithChildren
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
   '/testimonials': typeof TestimonialsRoute
+  '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
+  '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  '/what-is-cataract': typeof WhatIsCataractRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -265,15 +312,20 @@ export interface FileRouteTypes {
     | '/$city'
     | '/about-cataract'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -292,14 +344,19 @@ export interface FileRouteTypes {
     | '/'
     | '/$city'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -320,15 +377,20 @@ export interface FileRouteTypes {
     | '/$city'
     | '/about-cataract'
     | '/auth'
+    | '/blog'
     | '/cashless-mediclaim'
     | '/cataract-technologies'
     | '/disclaimer'
+    | '/faq'
     | '/forum'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
     | '/testimonials'
+    | '/vision-problems-with-cataracts'
+    | '/what-causes-cataracts-and-the-different-types-you-should-know'
+    | '/what-is-cataract'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -350,15 +412,20 @@ export interface RootRouteChildren {
   CityRoute: typeof CityRoute
   AboutCataractRoute: typeof AboutCataractRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  FaqRoute: typeof FaqRoute
   ForumRoute: typeof ForumRouteWithChildren
   LensOptionsRoute: typeof LensOptionsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  VisionProblemsWithCataractsRoute: typeof VisionProblemsWithCataractsRoute
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
+  WhatIsCataractRoute: typeof WhatIsCataractRoute
   CentresSlugRoute: typeof CentresSlugRoute
   IolBrandsBrandRoute: typeof IolBrandsBrandRoute
   IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
@@ -402,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cashless-mediclaim': {
       id: '/cashless-mediclaim'
       path: '/cashless-mediclaim'
@@ -421,6 +495,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forum': {
@@ -463,6 +544,27 @@ declare module '@tanstack/react-router' {
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision-problems-with-cataracts': {
+      id: '/vision-problems-with-cataracts'
+      path: '/vision-problems-with-cataracts'
+      fullPath: '/vision-problems-with-cataracts'
+      preLoaderRoute: typeof VisionProblemsWithCataractsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-causes-cataracts-and-the-different-types-you-should-know': {
+      id: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      path: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      fullPath: '/what-causes-cataracts-and-the-different-types-you-should-know'
+      preLoaderRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-is-cataract': {
+      id: '/what-is-cataract'
+      path: '/what-is-cataract'
+      fullPath: '/what-is-cataract'
+      preLoaderRoute: typeof WhatIsCataractRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about-cataract/': {
@@ -610,15 +712,21 @@ const rootRouteChildren: RootRouteChildren = {
   CityRoute: CityRoute,
   AboutCataractRoute: AboutCataractRouteWithChildren,
   AuthRoute: AuthRoute,
+  BlogRoute: BlogRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  FaqRoute: FaqRoute,
   ForumRoute: ForumRouteWithChildren,
   LensOptionsRoute: LensOptionsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
   TestimonialsRoute: TestimonialsRoute,
+  VisionProblemsWithCataractsRoute: VisionProblemsWithCataractsRoute,
+  WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute:
+    WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute,
+  WhatIsCataractRoute: WhatIsCataractRoute,
   CentresSlugRoute: CentresSlugRoute,
   IolBrandsBrandRoute: IolBrandsBrandRoute,
   IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,

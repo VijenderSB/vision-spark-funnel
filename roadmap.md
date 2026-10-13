@@ -25,3 +25,4 @@
 
 - [x] Rebuild 97 established city pages before changing the domain, preserving every flat legacy URL.
 - [x] Rebuild the legacy testimonials page and consolidate its individual thin story URLs into it.
+- [x] Cover all 94 Google-indexed CataractRx URLs: 5 new pages (/blog, /faq, /what-is-cataract, /what-causes-cataracts-and-the-different-types-you-should-know, /vision-problems-with-cataracts), Panipat & Tiruchirappalli city pages (99 national cities), 53 permanent redirects for article URLs. Verified 94/94 resolve with 200.
