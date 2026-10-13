@@ -95,11 +95,11 @@ function CentrePage() {
           <div className="mt-6 max-w-3xl">
             <div>
               <div className="flex items-start gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-accent">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-accent-on-dark">
                   <Building2 className="h-7 w-7" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium uppercase text-accent">
+                  <p className="text-sm font-medium uppercase text-accent-on-dark">
                     Eye-centre directory
                   </p>
                   <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">

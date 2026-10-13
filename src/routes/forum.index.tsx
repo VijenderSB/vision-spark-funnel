@@ -28,9 +28,9 @@ function ForumIndex() {
     <main>
       <section className="bg-primary py-14 text-primary-foreground sm:py-20">
       <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 sm:px-6">
-        <div className="flex h-12 w-12 items-center justify-center bg-primary-foreground/10 text-accent"><MessageSquareText className="h-6 w-6" /></div>
+        <div className="flex h-12 w-12 items-center justify-center bg-primary-foreground/10 text-accent-on-dark"><MessageSquareText className="h-6 w-6" /></div>
         <div>
-          <p className="text-xs font-bold uppercase text-accent">Patient community</p>
+          <p className="text-xs font-bold uppercase text-accent-on-dark">Patient community</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Patient Forum</h1>
           <p className="mt-2 text-sm text-primary-foreground/80">Educational questions about cataract, IOLs and charges. Published posts show a display name; email and mobile are private. Verification and editorial review are required.</p>
         </div>

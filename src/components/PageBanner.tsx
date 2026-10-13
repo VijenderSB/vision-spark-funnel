@@ -26,7 +26,7 @@ export function PageBanner({ image, alt, children, maxWidth = "max-w-6xl" }: Pag
 export function LegalPageBanner({ title, introduction }: { title: string; introduction: string }) {
   return (
     <PageBanner image={legalBanner} alt="Protected eye-care information and policies" maxWidth="max-w-3xl">
-      <p className="text-xs font-semibold uppercase text-accent">Patient information</p>
+      <p className="text-xs font-semibold uppercase text-accent-on-dark">Patient information</p>
       <h1 className="mt-3 text-3xl font-bold text-primary-foreground sm:text-5xl">{title}</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-primary-foreground/85 sm:text-lg">{introduction}</p>
     </PageBanner>

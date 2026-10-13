@@ -41,8 +41,8 @@ export function CataractGuidePage({
   return (
     <main className="min-h-screen bg-background">
       <PageBanner image={bannerImage} alt={bannerAlt}>
-          <div className="inline-flex items-center gap-2 border-l-2 border-accent bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
-            <Eye className="h-3.5 w-3.5 text-accent" />
+          <div className="inline-flex items-center gap-2 border-l-2 border-accent-on-dark bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <Eye className="h-3.5 w-3.5 text-accent-on-dark" />
             {eyebrow}
           </div>
           <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-primary-foreground sm:text-5xl">
