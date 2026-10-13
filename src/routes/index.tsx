@@ -3,7 +3,7 @@ import { Eye, ShieldCheck, Stethoscope, Cpu, ArrowRight, Building2 } from "lucid
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { pageMeta } from "@/lib/seo";
-import heroImg from "@/assets/hero-cataract-tech.jpg";
+import heroAsset from "@/assets/hero-precision-eye-surgery.png.asset.json";
 import micsAsset from "@/assets/mics-surgery.png.asset.json";
 import roboticAsset from "@/assets/robotic-assisted-mics.png.asset.json";
 import asphericAsset from "@/assets/aspheric-iol.png.asset.json";
@@ -33,15 +33,16 @@ const faqs = [
 function HomePage() {
   return <main className="bg-background text-foreground">
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <img src={heroImg} alt="Cataract surgical equipment, shown for illustration" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/40" />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-        <p className="text-sm font-semibold uppercase text-accent">Patient education · India</p>
+      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-x-0 top-0 h-56 w-full object-cover object-[88%_55%] sm:inset-0 sm:h-full sm:object-right" />
+      <div className="absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,transparent_60%,var(--primary))] sm:hidden" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-primary via-primary/90 to-primary/40 sm:block" />
+      <div className="relative mx-auto max-w-7xl px-4 pt-64 pb-14 sm:px-6 sm:py-24">
+        <p className="text-sm font-semibold uppercase text-accent-on-dark">Patient education · India</p>
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold sm:text-5xl">CataractRx</h1>
         <p className="mt-5 max-w-2xl text-xl leading-8">Cataract surgery, lens choices and insurance information</p>
         <p className="mt-4 max-w-2xl leading-7 text-primary-foreground/85">Understand the options, limitations and questions to discuss with an ophthalmologist before making a treatment decision.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="secondary" size="lg"><Link to="/about-cataract">About cataract <ArrowRight /></Link></Button><Button asChild variant="secondary" size="lg"><Link to="/lens-options">Compare IOL types</Link></Button></div>
-        <p className="mt-8 max-w-2xl text-sm text-primary-foreground/80">General information, not a diagnosis or treatment recommendation. Images illustrate topics and do not establish a hospital’s equipment or a patient’s outcome.</p>
+        <p className="mt-8 max-w-2xl pr-16 text-sm text-primary-foreground/80 sm:pr-0">General information, not a diagnosis or treatment recommendation. Images illustrate topics and do not establish a hospital’s equipment or a patient’s outcome.</p>
       </div>
     </section>
     <section className="border-b border-border py-14 sm:py-16"><div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="text-xs font-semibold uppercase text-primary">Symptoms</p><h2 className="mt-2 text-3xl font-semibold">Changes in vision worth checking</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">Blur, glare, faded colours and difficulty reading or driving can occur with cataract or other eye conditions. Seek an examination rather than relying on a symptom checklist.</p><div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{["Blurred vision", "Glare around lights", "Difficulty reading", "Night-driving difficulties", "Faded colours", "Frequent prescription changes"].map(x => <div key={x} className="flex items-center gap-3 border border-border bg-card p-4"><Eye className="h-5 w-5 shrink-0 text-primary" /><p>{x}</p></div>)}</div></div></section>

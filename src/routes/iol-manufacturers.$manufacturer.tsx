@@ -48,7 +48,7 @@ function ManufacturerPage() {
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>
           <div className="mt-7 flex items-start gap-4">
              <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Factory className="h-7 w-7" /></div>
-            <div><p className="text-sm font-medium uppercase tracking-wide text-accent">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Read about {manufacturer.name} lens families; confirm exact specifications and Indian regulatory availability directly.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" banner className="mt-6" /></div>
+            <div><p className="text-sm font-medium uppercase tracking-wide text-accent-on-dark">IOL manufacturer</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{manufacturer.name} IOL Lenses</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Read about {manufacturer.name} lens families; confirm exact specifications and Indian regulatory availability directly.</p><IolPriceEnquiry iolContext={`${manufacturer.name} IOL lenses`} size="lg" banner className="mt-6" /></div>
           </div>
         </div>
       </section>

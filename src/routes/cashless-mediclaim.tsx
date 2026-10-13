@@ -94,8 +94,8 @@ function CashlessMediclaimPage() {
     <div className="min-h-screen bg-background">
       {/* Hero */}
       <PageBanner image={bannerImage} alt="Cashless health insurance support for cataract care" maxWidth="max-w-5xl">
-           <div className="inline-flex items-center gap-2 border-l-2 border-accent bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
-            <ShieldCheck className="h-3.5 w-3.5 text-accent" />
+           <div className="inline-flex items-center gap-2 border-l-2 border-accent-on-dark bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
+            <ShieldCheck className="h-3.5 w-3.5 text-accent-on-dark" />
             Insurance information
           </div>
            <h1 className="mt-4 text-3xl font-semibold text-primary-foreground sm:text-5xl">

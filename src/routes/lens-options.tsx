@@ -122,7 +122,7 @@ function LensOptionsPage() {
       {/* Hero */}
       <PageBanner image={bannerImage} alt="Premium multifocal intraocular lens options" maxWidth="max-w-5xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary/40 px-3 py-1 text-xs font-medium text-primary-foreground/80">
-            <Glasses className="h-3.5 w-3.5 text-accent" />
+            <Glasses className="h-3.5 w-3.5 text-accent-on-dark" />
             Intraocular Lens Information
           </div>
           <h1 className="mt-4 text-3xl font-semibold tracking-tight text-primary-foreground sm:text-5xl">

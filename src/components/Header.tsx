@@ -54,8 +54,8 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
       <div className="border-b border-border/70 bg-primary text-primary-foreground">
         <div className="mx-auto flex min-h-8 max-w-7xl items-center justify-between gap-4 px-4 py-1 text-xs sm:px-6">
-          <p className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-accent" />Cataract information for patients and families</p>
-          <Link to="/forum" className="hidden font-semibold text-primary-foreground hover:text-accent sm:inline">Ask the patient forum</Link>
+          <p className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-accent-on-dark" />Cataract information for patients and families</p>
+          <Link to="/forum" className="hidden font-semibold text-primary-foreground hover:text-accent-on-dark sm:inline">Ask the patient forum</Link>
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">

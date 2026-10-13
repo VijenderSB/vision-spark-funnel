@@ -99,7 +99,7 @@ function MicroLocationPage() {
             <Link to="/$city" params={{ city: "delhi" }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
               <ArrowLeft className="h-4 w-4" /> Delhi cataract care
             </Link>
-            <p className="mt-6 text-sm font-medium uppercase text-accent">{location.zone} · Local eye care</p>
+            <p className="mt-6 text-sm font-medium uppercase text-accent-on-dark">{location.zone} · Local eye care</p>
             <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">Cataract Surgery in {location.name}</h1>
             <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80">
               Read about cataract assessment, surgical methods and lens options near {location.name}, {location.city}.
