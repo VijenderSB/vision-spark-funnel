@@ -42,7 +42,7 @@ export function Footer() {
       <div className="border-t border-background/15">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">Important disclaimer</p>
-          <div className="mt-1.5 grid gap-x-8 gap-y-1 text-[11px] leading-[1.5] text-background/60 md:grid-cols-2">
+          <div className="mt-1.5 space-y-1 text-[11px] leading-[1.5] text-background/60">
             <p>All prices shown on this site, including in the menus above, are indicative and provided for informational purposes only. Actual treatment charges may vary depending on the healthcare provider, location, technology, individual clinical requirements and services included. Final pricing and treatment suitability shall be determined by the treating healthcare provider following clinical evaluation. The information does not constitute a treatment offer, price guarantee or recommendation to undergo any particular procedure.</p>
             <p>Parts of this site are drafted with AI assistance from published source material and reviewed before publication. This site provides patient information and is not a substitute for examination by an ophthalmologist.</p>
           </div>
