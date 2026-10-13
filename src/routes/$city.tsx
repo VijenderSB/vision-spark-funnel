@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import bannerAsset from "@/assets/centre-banner.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { LeadEnquiryForm } from "@/components/LeadEnquiryForm";
 import { cities, getCityCentres, type City } from "@/lib/cities";
 import type { Centre } from "@/lib/centres";
 import { absoluteUrl } from "@/lib/seo";
@@ -234,7 +235,12 @@ function CityPage() {
 
           {/* Lead form */}
           <aside className="h-fit lg:sticky lg:top-6">
-            <div className="border-l-4 border-primary bg-secondary p-6"><h2 className="text-xl font-semibold text-foreground">Planning care in {city.name}</h2><p className="mt-3 leading-7 text-muted-foreground">Confirm provider registration, services and written charges directly. No appointment request is submitted through this guide.</p><Button asChild variant="outline" className="mt-5"><Link to="/cashless-mediclaim">Insurance checklist</Link></Button></div>
+            <LeadEnquiryForm
+              title={`Enquire about cataract care in ${city.name}`}
+              description="Share your details and we will call you back with information about cataract care options in your city. Confirm provider registration, services and written charges directly before arranging treatment."
+              defaultCity={city.name}
+            />
+            <Button asChild variant="outline" className="mt-4 w-full"><Link to="/cashless-mediclaim">Insurance checklist</Link></Button>
           </aside>
         </div>
       </section>

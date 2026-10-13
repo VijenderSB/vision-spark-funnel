@@ -9,11 +9,9 @@ import {
   Phone,
   Clock,
   Sparkles,
-  Star,
-  UserRound,
-  Quote,
 } from "lucide-react";
 import { centres, type Centre } from "@/lib/centres";
+import { LeadEnquiryForm } from "@/components/LeadEnquiryForm";
 import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/centres/$slug")({
@@ -198,7 +196,11 @@ function CentrePage() {
 
           {/* Appointment lead form */}
           <aside className="h-fit lg:sticky lg:top-6">
-            <div className="border-l-4 border-primary bg-secondary p-6"><h2 className="text-xl font-semibold text-foreground">Before arranging care</h2><p className="mt-3 leading-7 text-muted-foreground">Contact the centre through its verified official contact details. Confirm its full address, timings, treating clinician, services, charges and current empanelment. Online booking is not offered on this directory page.</p></div>
+            <LeadEnquiryForm
+              title={`Enquire about ${centre.name}`}
+              description="Share your details and we will call you back with information about this centre. Confirm its full address, timings, treating clinician, services, charges and current empanelment directly before arranging treatment."
+              defaultTopic="Appointment callback"
+            />
           </aside>
         </div>
       </section>
