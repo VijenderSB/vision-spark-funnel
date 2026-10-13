@@ -6,6 +6,7 @@ import { EyeOff, Eye, Trash2, ShieldAlert, LogOut, MailCheck } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { listAdminPosts, setPostStatus, deleteAdminPost, checkIsAdmin, adminVerifyPost } from "@/lib/forum-admin.functions";
 import { supabase } from "@/integrations/supabase/client";
+import { AdminLeadEnquiries } from "@/components/AdminLeadEnquiries";
 
 export const Route = createFileRoute("/_authenticated/admin/forum")({
   head: () => ({ ...pageMeta("Forum Editorial Review | CataractRx", "Authorised moderation of educational cataract discussions.", "/admin/forum"), meta: [...pageMeta("Forum Editorial Review | CataractRx", "Authorised moderation of educational cataract discussions.", "/admin/forum").meta, { name: "robots", content: "noindex" }] }),
@@ -122,6 +123,7 @@ function AdminForum() {
           ))}
         </ul>
       )}
+      <AdminLeadEnquiries />
     </main>
   );
 }
