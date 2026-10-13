@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoAsset from "@/assets/cataractrx-logo.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Eye, Menu, MessageSquareText, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";

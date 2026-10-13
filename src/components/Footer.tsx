@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logoAsset from "@/assets/cataractrx-logo.png.asset.json";
 import { Eye, Mail, MapPin, MessageSquareText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
