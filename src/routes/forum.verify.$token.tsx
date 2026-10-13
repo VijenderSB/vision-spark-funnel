@@ -22,7 +22,7 @@ function VerifyPage() {
         if (cancelled) return;
         if (res.success) {
           setState("ok");
-          setMessage(res.alreadyVerified ? "This post was already verified." : "Your post is now live in the forum.");
+          setMessage(res.alreadyVerified ? "This email was already verified. Editorial approval is still required." : "Email verified. Your post still requires editorial review before publication.");
         } else {
           setState("fail");
           setMessage(res.message ?? "This link is no longer valid.");

@@ -68,7 +68,7 @@ function AdminForum() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Forum moderation</h1>
-          <p className="text-sm text-muted-foreground">Hide, restore or delete patient posts. Reported posts are flagged.</p>
+          <p className="text-sm text-muted-foreground">Review for advertising, endorsements, medical misinformation and personal data before approving verified posts. Synthetic sample questions cannot be published as patients.</p>
         </div>
         <Button variant="outline" size="sm" onClick={signOut}><LogOut className="h-4 w-4" />Sign out</Button>
       </div>
@@ -101,12 +101,12 @@ function AdminForum() {
                     {p.forum_threads?.title} · {new Date(p.created_at).toLocaleString("en-IN")}
                     {p.reports_count > 0 && <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-destructive">⚑ {p.reports_count} reports</span>}
                     {p.status === "hidden" && <span className="ml-2 inline-flex items-center rounded-full bg-muted px-2 py-0.5">Hidden</span>}
-                    {p.status === "pending_verification" && <span className="ml-2 inline-flex items-center rounded-full bg-warning/15 px-2 py-0.5 text-warning-foreground">Awaiting email verification</span>}
+                    {!p.editorial_approved && <span className="ml-2 inline-flex items-center rounded-full bg-secondary px-2 py-0.5">Awaiting editorial review{!p.verified_at ? " and email verification" : ""}</span>}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {p.status === "pending_verification" && (
-                    <Button size="sm" variant="default" onClick={() => handleVerify(p.id)}><MailCheck className="h-3.5 w-3.5" />Approve</Button>
+                  {!p.editorial_approved && p.verified_at && !p.request_fingerprint?.startsWith("seed-fingerprint-") && (
+                    <Button size="sm" variant="default" onClick={() => handleVerify(p.id)}><MailCheck className="h-3.5 w-3.5" />Approve educational post</Button>
                   )}
                   {p.status !== "pending_verification" && (
                     <Button size="sm" variant="outline" onClick={() => handleHide(p.id, p.status)}>

@@ -100,8 +100,8 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
   if (done) {
     return (
       <div className="rounded-lg border border-success/30 bg-success/5 p-4 text-sm">
-        <p className="font-medium text-foreground">Posted ✓</p>
-        <p className="mt-1 text-muted-foreground">Your message is live. Email & mobile stay private. We'll skip verification on this browser for the next 30 days.</p>
+        <p className="font-medium text-foreground">Submitted for review</p>
+        <p className="mt-1 text-muted-foreground">Your message is not public. Editorial approval is required even when your email has been verified.</p>
         <Button type="button" variant="ghost" size="sm" className="mt-2" onClick={reset}>Post another</Button>
       </div>
     );
@@ -113,8 +113,7 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
       <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
         <p className="flex items-center gap-2 font-medium text-foreground"><MailCheck className="h-4 w-4" /> One last step — verify your email</p>
         <p className="mt-1 text-muted-foreground">
-          We've sent a 6-digit code and a verification link to your email. Enter the code here, or click the link in your inbox.
-          Your post will go live once verified.
+          Your submission is private. Email delivery is not yet configured, so no code or link has been sent. Publication remains paused until email verification and editorial review are available.
         </p>
 
         {(pending.devOtp || verifyUrl) && (
@@ -161,7 +160,8 @@ export function ForumPostForm({ scope, parentId, onPosted, compact }: Props) {
         <Input name="mobile" type="tel" required inputMode="numeric" pattern="[6-9][0-9]{9}" minLength={10} maxLength={10} placeholder="10-digit mobile (private)" autoComplete="tel" />
         <Input name="city" maxLength={60} placeholder="City (optional)" autoComplete="address-level2" />
       </div>
-      <Textarea name="body" required minLength={4} maxLength={2000} placeholder={parentId ? "Write your reply..." : "Share your question or experience about cataract surgery, IOLs or pricing..."} rows={compact ? 3 : 4} />
+      <Textarea name="body" required minLength={4} maxLength={2000} placeholder={parentId ? "Write an educational reply..." : "Ask an educational question about cataract, IOLs, insurance or charges..."} rows={compact ? 3 : 4} />
+      <p className="text-xs leading-5 text-muted-foreground">No testimonials, provider ratings, product endorsements, referral offers or promotional outcomes. Do not include identifiable patient records. Submitted posts require email verification and editorial approval.</p>
       {error && <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="h-3.5 w-3.5" />Email & mobile stay private — only your name & city show.</p>

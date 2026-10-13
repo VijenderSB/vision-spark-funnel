@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { ForumThreadView } from "@/components/ForumThreadView";
 import { scopeFromParams } from "@/lib/forum-scope";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/forum/$scopeType/$scopeSlug")({
   loader: ({ params }) => {
@@ -9,12 +10,7 @@ export const Route = createFileRoute("/forum/$scopeType/$scopeSlug")({
     if (!scope) throw notFound();
     return { scope };
   },
-  head: ({ loaderData }) => loaderData ? ({
-    meta: [
-      { title: `${loaderData.scope.title} — Patient Forum` },
-      { name: "description", content: `Read and join the patient discussion about ${loaderData.scope.contextLabel} on Cataract Upgrade.` },
-    ],
-  }) : { meta: [] },
+  head: ({ loaderData, params }) => pageMeta(`${loaderData?.scope.title ?? "Discussion"} | CataractRx Forum`, `Moderated educational questions about ${loaderData?.scope.contextLabel ?? "cataract care"}. No endorsements or promotional outcomes.`, `/forum/${params.scopeType}/${params.scopeSlug}`),
   component: ThreadPage,
   notFoundComponent: () => <p className="mx-auto max-w-3xl px-4 py-10">Discussion not found.</p>,
   errorComponent: ({ error }) => <p className="mx-auto max-w-3xl px-4 py-10 text-sm text-destructive">{error instanceof Error ? error.message : "This discussion could not load."}</p>,

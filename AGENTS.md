@@ -4,3 +4,6 @@
 - Keep route-specific content and assigned imagery data-driven so shared template redesigns cannot overwrite page identity.
 - CataractRx is owned by the user, so its relevant product imagery may be reused while page wording and interactions remain original.
 - Treat https://www.cataractrx.com as the production origin for canonical URLs, sitemap entries, and launch redirects.
+- Keep medical pages educational and route-specific; retired promotional URLs render neutral guides rather than disappearing, preserving established links without retaining prohibited claims.
+- Public forum access must require both verified email and explicit editorial approval through server checks and database policies; email verification must never publish content automatically.
+- Pricing windows provide factual cost guidance without patient lead collection; unavailable booking, verification and contact services must not claim success or send data to placeholder destinations.

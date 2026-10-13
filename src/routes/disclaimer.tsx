@@ -28,9 +28,9 @@ function DisclaimerPage() {
       </section>
 
       <section className="mt-8 space-y-4">
-        <h2 className="text-xl font-semibold text-foreground">Eligibility & Offers</h2>
+        <h2 className="text-xl font-semibold text-foreground">Clinical decisions and limitations</h2>
         <p className="text-muted-foreground">
-          Eligibility for robotic laser cataract surgery and any free premium lens upgrade offers are determined solely through in-person clinical evaluation. Online assessments are preliminary and non-binding.
+          A website cannot establish surgical or insurance eligibility. Treatment choices require an ophthalmologist’s examination and informed consent. No surgical method or IOL guarantees an outcome, spectacle independence or absence of complications. Confirm written charges and insurance approval directly.
         </p>
       </section>
 
@@ -39,6 +39,15 @@ function DisclaimerPage() {
         <p className="text-muted-foreground">
           While we strive to keep the information up to date and correct, we make no representations or warranties of any kind about the completeness, accuracy, or reliability of the information on this website.
         </p>
+      </section>
+      <section className="mt-8 space-y-4">
+        <h2 className="text-xl font-semibold text-foreground">Images, assisted content and endorsements</h2>
+        <p className="text-muted-foreground">Some educational copy and topic illustrations were created with AI assistance and require clinical review. Illustrations and equipment banners do not depict a documented patient outcome or prove a listed centre’s facilities. Patient endorsements, promotional stories, ratings and before-and-after outcome advertising are not displayed. Product listings are informational, not recommendations.</p>
+      </section>
+      <section className="mt-8 space-y-4">
+        <h2 className="text-xl font-semibold text-foreground">Medical communication standards</h2>
+        <p className="text-muted-foreground">The site’s communication is being aligned with the NMC ethical advertising and public communication guidelines dated 6 October 2026. Final compliance also depends on verified clinical facts, image rights, privacy practices and the operator’s referral and advertising arrangements; this statement is not a certification.</p>
+        <a className="text-primary underline" href="https://nmc.org.in/whats-new/download/1874" target="_blank" rel="noopener noreferrer">NMC ethical advertising and public communication notice</a>
       </section>
       </div>
     </main>

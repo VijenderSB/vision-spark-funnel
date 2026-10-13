@@ -16,7 +16,7 @@ function TermsOfServicePage() {
       <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">Medical Disclaimer</h2>
         <p className="text-muted-foreground">
-          The information provided on this website is for informational purposes only and does not constitute medical advice. Eligibility assessments and lens upgrade offers are subject to clinical evaluation by qualified ophthalmologists.
+          The information provided on this website is educational and does not constitute medical advice. Clinical suitability requires an ophthalmologist’s examination. No free-treatment incentives, referral rewards or outcome guarantees are offered through this website.
         </p>
       </section>
 

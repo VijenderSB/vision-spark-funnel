@@ -4,8 +4,10 @@ import { MessageSquareText, MessageCircle, ArrowRight } from "lucide-react";
 import { listRecentThreads } from "@/lib/forum.functions";
 import { scopeLabels, type ScopeType } from "@/lib/forum-scope";
 import { ForumPostForm } from "@/components/ForumPostForm";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/forum/")({
+  head: () => pageMeta("Cataract Educational Discussion Forum | CataractRx", "Moderated educational questions about cataract, intraocular lenses, insurance and charges. No provider or product endorsements.", "/forum"),
   component: ForumIndex,
 });
 
@@ -30,7 +32,7 @@ function ForumIndex() {
         <div>
           <p className="text-xs font-bold uppercase text-accent">Patient community</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Patient Forum</h1>
-          <p className="mt-2 text-sm text-primary-foreground/80">Ask anything about cataract surgery, IOLs and pricing. Posts are anonymous — your mobile stays private.</p>
+          <p className="mt-2 text-sm text-primary-foreground/80">Educational questions about cataract, IOLs and charges. Published posts show a display name; email and mobile are private. Verification and editorial review are required.</p>
         </div>
       </div>
       </section>
@@ -38,7 +40,7 @@ function ForumIndex() {
 
       <section className="border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
         <h2 className="text-lg font-semibold text-foreground">Start a general discussion</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Looking for IOL or centre specific advice? Open the page and use the chat widget bottom-right to post in context.</p>
+        <p className="mt-1 text-sm text-muted-foreground">No testimonials, rankings, product endorsements, promotional outcomes or identifiable medical records. Forum content is not clinical advice.</p>
         <div className="mt-4">
           <ForumPostForm scope={{ scopeType: "general", scopeSlug: "all", title: "General cataract & IOL discussion", contextLabel: "General" }} />
         </div>
