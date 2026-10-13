@@ -75,6 +75,7 @@ const nationalCitySeeds: NationalCitySeed[] = [
   { slug: "muzaffarnagar", name: "Muzaffarnagar", state: "Uttar Pradesh" },
   { slug: "mysore", name: "Mysore", state: "Karnataka" },
   { slug: "nagpur", name: "Nagpur", state: "Maharashtra" },
+  { slug: "panipat", name: "Panipat", state: "Haryana" },
   { slug: "nanded", name: "Nanded", state: "Maharashtra" },
   { slug: "nashik", name: "Nashik", state: "Maharashtra" },
   { slug: "nellore", name: "Nellore", state: "Andhra Pradesh" },
