@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import bannerAsset from "@/assets/centre-banner.png.asset.json";
-import { useState } from "react";
+
 import {
   ArrowLeft,
   Building2,
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/centres/$slug")({
   head: ({ params }) => {
     const c = centres[params.slug];
     const title = c ? `${c.name} — Cataract & Eye Care` : "Eye Centre";
-    const desc = c?.tagline ?? "Partnered eye hospital offering advanced cataract and eye care.";
+    const desc = c?.tagline ?? "Eye-centre directory information.";
     const url = absoluteUrl(`/centres/${params.slug}`);
     return {
       meta: [
@@ -44,10 +44,10 @@ export const Route = createFileRoute("/centres/$slug")({
           description: c.about,
           url,
           medicalSpecialty: "Ophthalmology",
-          telephone: c.locations[0]?.phone,
+          
           address: c.locations.map((location) => ({
             "@type": "PostalAddress",
-            streetAddress: location.address,
+            addressLocality: location.label,
             addressCountry: "IN",
           })),
         }),
@@ -100,7 +100,7 @@ function CentrePage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium uppercase text-accent">
-                    Partnered Eye Hospital
+                    Eye-centre directory
                   </p>
                   <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-5xl">
                     {centre.name}
@@ -134,7 +134,7 @@ function CentrePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-semibold text-foreground">Services offered</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Services to confirm</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {centre.services.map((s) => (
                   <li
@@ -149,7 +149,7 @@ function CentrePage() {
             </div>
 
             <div>
-              <h2 className="text-2xl font-semibold text-foreground">Why choose us</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Checks before choosing care</h2>
               <ul className="mt-4 space-y-3">
                 {centre.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-3">
@@ -162,7 +162,7 @@ function CentrePage() {
 
             {/* Doctor profile */}
             <div>
-              <h2 className="text-2xl font-semibold text-foreground">Meet the surgeon</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Clinician details to confirm</h2>
               <div className="mt-4 rounded-2xl border border-border bg-card p-6">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                   {centre.doctor.image ? (
@@ -180,38 +180,11 @@ function CentrePage() {
                     <h3 className="text-xl font-semibold text-foreground">{centre.doctor.name}</h3>
                     <p className="text-sm font-medium text-primary">{centre.doctor.title}</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {centre.doctor.qualifications} · {centre.doctor.experience} experience
+                      Registration and current credentials require direct confirmation
                     </p>
                     <p className="mt-3 text-muted-foreground">{centre.doctor.bio}</p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Testimonials */}
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground">What patients say</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {centre.testimonials.map((t) => (
-                  <div
-                    key={t.name}
-                    className="rounded-2xl border border-border bg-card p-5"
-                  >
-                    <Quote className="h-5 w-5 text-primary" />
-                    <p className="mt-3 text-sm text-foreground">"{t.quote}"</p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">{t.name}</p>
-                        <p className="text-xs text-muted-foreground">{t.location}</p>
-                      </div>
-                      <div className="flex gap-0.5">
-                        {Array.from({ length: t.rating }).map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
 
@@ -227,7 +200,7 @@ function CentrePage() {
                         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <span className="text-muted-foreground">{l.address}</span>
                       </div>
-                      <div className="flex items-start gap-2">
+                      {l.phone && <div className="flex items-start gap-2">
                         <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <a
                           href={`tel:${l.phone.replace(/\s+/g, "")}`}
@@ -235,7 +208,7 @@ function CentrePage() {
                         >
                           {l.phone}
                         </a>
-                      </div>
+                      </div>}
                       <div className="flex items-start gap-2">
                         <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                         <span className="text-muted-foreground">{l.hours}</span>
@@ -249,7 +222,7 @@ function CentrePage() {
 
           {/* Appointment lead form */}
           <aside className="h-fit lg:sticky lg:top-6">
-            <AppointmentForm centre={centre} />
+            <div className="border-l-4 border-primary bg-secondary p-6"><h2 className="text-xl font-semibold text-foreground">Before arranging care</h2><p className="mt-3 leading-7 text-muted-foreground">Contact the centre through its verified official contact details. Confirm its full address, timings, treating clinician, services, charges and current empanelment. Online booking is not offered on this directory page.</p></div>
           </aside>
         </div>
       </section>
@@ -257,131 +230,3 @@ function CentrePage() {
   );
 }
 
-function AppointmentForm({ centre }: { centre: Centre }) {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    location: centre.locations[0]?.label ?? "",
-    message: "",
-  });
-
-  const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !/^[0-9+\s-]{7,15}$/.test(form.phone.trim())) return;
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <CheckCircle2 className="h-6 w-6" />
-        </div>
-        <h3 className="mt-4 text-lg font-semibold text-foreground">Request received</h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Thank you, {form.name.split(" ")[0]}. Our team at {centre.name} ({form.location}) will
-          call you on {form.phone} within the next few hours to schedule your free evaluation.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      onSubmit={onSubmit}
-      className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
-    >
-      <h3 className="text-lg font-semibold text-foreground">Book a free evaluation</h3>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Share your details and our care team will get in touch.
-      </p>
-      <div className="mt-5 space-y-4">
-        <Field label="Full name">
-          <input
-            required
-            value={form.name}
-            onChange={update("name")}
-            maxLength={80}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-            placeholder="Your name"
-          />
-        </Field>
-        <Field label="Phone">
-          <input
-            required
-            type="tel"
-            value={form.phone}
-            onChange={update("phone")}
-            maxLength={15}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-            placeholder="+91 98xxxxxxxx"
-          />
-        </Field>
-        <Field label="Email (optional)">
-          <input
-            type="email"
-            value={form.email}
-            onChange={update("email")}
-            maxLength={120}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-            placeholder="you@example.com"
-          />
-        </Field>
-        {centre.locations.length > 1 && (
-          <Field label="Preferred location">
-            <select
-              value={form.location}
-              onChange={update("location")}
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-            >
-              {centre.locations.map((l) => (
-                <option key={l.label} value={l.label}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-        )}
-        <Field label="Message (optional)">
-          <textarea
-            value={form.message}
-            onChange={update("message")}
-            maxLength={500}
-            rows={3}
-            className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
-            placeholder="Tell us about your symptoms or preferred timing"
-          />
-        </Field>
-      </div>
-      <button
-        type="submit"
-        className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
-      >
-        Request callback
-      </button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        Or call us directly at{" "}
-        <a
-          href={`tel:${centre.locations[0].phone.replace(/\s+/g, "")}`}
-          className="font-medium text-primary"
-        >
-          {centre.locations[0].phone}
-        </a>
-      </p>
-    </form>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-foreground">{label}</span>
-      {children}
-    </label>
-  );
-}

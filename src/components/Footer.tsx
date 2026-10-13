@@ -16,7 +16,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase text-accent">Have a cataract question?</p>
-            <h2 className="mt-2 text-2xl font-semibold">Compare experiences with other patients.</h2>
+            <h2 className="mt-2 text-2xl font-semibold">Discuss cataract information and questions.</h2>
           </div>
           <Button asChild variant="secondary" size="lg"><Link to="/forum"><MessageSquareText className="h-5 w-5" />Visit patient forum</Link></Button>
         </div>
@@ -36,14 +36,14 @@ export function Footer() {
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
         <FooterColumn title="Find care" links={[...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...regionalCityList.slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
         <FooterColumn title="Support & policies" links={[
-          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient stories", to: "/testimonials" }, { label: "Patient forum", to: "/forum" },
+          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, { label: "Patient forum", to: "/forum" },
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
         ]} />
       </div>
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Cataract Upgrade. All rights reserved.</p>
-          <p>Medical information is educational and does not replace an ophthalmologist’s advice.</p>
+          <p>Educational information only. No treatment guarantees or provider endorsements.</p>
         </div>
       </div>
     </footer>
