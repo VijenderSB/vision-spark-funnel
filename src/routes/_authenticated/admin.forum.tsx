@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { listAdminPosts, setPostStatus, deleteAdminPost, checkIsAdmin, adminVeri
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/forum")({
-  head: () => ({ meta: [{ title: "Admin — Forum Moderation" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ ...pageMeta("Forum Editorial Review | CataractRx", "Authorised moderation of educational cataract discussions.", "/admin/forum"), meta: [...pageMeta("Forum Editorial Review | CataractRx", "Authorised moderation of educational cataract discussions.", "/admin/forum").meta, { name: "robots", content: "noindex" }] }),
   component: AdminForum,
 });
 

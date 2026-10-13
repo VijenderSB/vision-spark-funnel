@@ -4,9 +4,6 @@ import { canPublishForumPost } from "./forum-publication";
 import { createClient } from "@supabase/supabase-js";
 
 const scopeTypes = ["iol_brand", "iol_manufacturer", "centre", "location", "general"] as const;
-const TRUST_COOKIE = "fv_trust";
-const TRUST_DAYS = 30;
-
 export const forumPostSchema = z.object({
   scopeType: z.enum(scopeTypes),
   scopeSlug: z.string().trim().min(1).max(80).regex(/^[a-z0-9-]+$/i),
@@ -35,50 +32,6 @@ async function getFingerprint() {
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function getOrSetTrustCookie() {
-  const { getCookie, setCookie } = await import("@tanstack/react-start/server");
-  let token = getCookie(TRUST_COOKIE);
-  if (!token) {
-    token = crypto.randomUUID().replace(/-/g, "");
-    setCookie(TRUST_COOKIE, token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365, // identifier cookie; verification is per-email
-    });
-  }
-  return token;
-}
-
-function generateOtp() {
-  return String(Math.floor(100000 + Math.random() * 900000));
-}
-
-async function publishPost(supabaseAdmin: any, postId: string, threadId: string) {
-  await supabaseAdmin
-    .from("forum_posts")
-    .update({
-      status: "pending_verification",
-      verified_at: new Date().toISOString(),
-      verification_token: null,
-      otp_code: null,
-      otp_expires_at: null,
-    })
-    .eq("id", postId);
-
-  const countResult = await supabaseAdmin
-    .from("forum_posts")
-    .select("id", { count: "exact", head: true })
-    .eq("thread_id", threadId)
-    .eq("status", "published")
-    .not("verified_at", "is", null);
-  await supabaseAdmin
-    .from("forum_threads")
-    .update({ post_count: countResult.count ?? 0, last_post_at: new Date().toISOString() })
-    .eq("id", threadId);
-}
-
 export const submitForumPost = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => forumPostSchema.parse(input))
   .handler(async ({ data }) => {
@@ -86,7 +39,6 @@ export const submitForumPost = createServerFn({ method: "POST" })
     if (elapsed < 1500 || elapsed > 86_400_000) throw new Error("Please reopen the form and try again.");
 
     const fp = await getFingerprint();
-    const browserToken = await getOrSetTrustCookie();
     const email = data.email.toLowerCase();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -120,20 +72,6 @@ export const submitForumPost = createServerFn({ method: "POST" })
       if (parent.error || !parent.data || parent.data.thread_id !== threadId) throw new Error("Reply target not found.");
     }
 
-    // Trusted-browser shortcut: if this email + browser is verified and not expired, skip verification
-    const trust = await supabaseAdmin
-      .from("verified_identities")
-      .select("id, expires_at")
-      .eq("email", email)
-      .eq("browser_token", browserToken)
-      .gt("expires_at", new Date().toISOString())
-      .maybeSingle();
-    const trusted = Boolean(trust.data);
-
-    const token = crypto.randomUUID().replace(/-/g, "");
-    const otp = generateOtp();
-    const otpExpires = new Date(Date.now() + 30 * 60 * 1000).toISOString();
-
     const inserted = await supabaseAdmin.from("forum_posts").insert({
       thread_id: threadId,
       parent_id: data.parentId ?? null,
@@ -146,17 +84,12 @@ export const submitForumPost = createServerFn({ method: "POST" })
       source_path: data.sourcePath,
       status: "pending_verification",
       editorial_approved: false,
-      verification_token: trusted ? null : token,
-      otp_code: trusted ? null : otp,
-      otp_expires_at: trusted ? null : otpExpires,
-      verified_at: trusted ? new Date().toISOString() : null,
+      verification_token: null,
+      otp_code: null,
+      otp_expires_at: null,
+      verified_at: null,
     }).select("id").single();
     if (inserted.error || !inserted.data) throw new Error("Could not submit your post.");
-
-    if (trusted) {
-      await publishPost(supabaseAdmin, inserted.data.id, threadId);
-      return { success: true as const, verified: true as const };
-    }
 
     // Verification delivery is not configured: never reveal the secret code or
     // claim it was emailed. Keep the submission private for moderation.
@@ -165,7 +98,6 @@ export const submitForumPost = createServerFn({ method: "POST" })
       verified: false as const,
       requiresVerification: true as const,
       postId: inserted.data.id,
-      otpExpiresAt: otpExpires,
     };
   });
 
@@ -174,64 +106,18 @@ const otpVerifySchema = z.object({
   otp: z.string().regex(/^[0-9]{6}$/, "Enter the 6-digit code"),
 });
 
-async function markIdentityTrusted(supabaseAdmin: any, email: string, browserToken: string) {
-  const expires = new Date(Date.now() + TRUST_DAYS * 24 * 60 * 60 * 1000).toISOString();
-  await supabaseAdmin
-    .from("verified_identities")
-    .upsert({ email, browser_token: browserToken, expires_at: expires }, { onConflict: "email,browser_token" });
-}
-
 export const verifyForumPostByOtp = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => otpVerifySchema.parse(input))
-  .handler(async ({ data }) => {
+  .handler(async () => {
     throw new Error("Email verification is unavailable until delivery is configured. Your post remains private.");
-    /*
-    const browserToken = await getOrSetTrustCookie();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const post = await supabaseAdmin
-      .from("forum_posts")
-      .select("id, thread_id, author_email, status, otp_code, otp_expires_at, verified_at")
-      .eq("id", data.postId)
-      .maybeSingle();
-    if (post.error || !post.data) throw new Error("Post not found.");
-    if (post.data.verified_at) return { success: true as const, alreadyVerified: true as const };
-    if (post.data.status !== "pending_verification") throw new Error("This post is no longer awaiting verification.");
-    if (!post.data.otp_code || !post.data.otp_expires_at) throw new Error("Verification expired. Please post again.");
-    if (new Date(post.data.otp_expires_at).getTime() < Date.now()) throw new Error("Code expired. Please post again.");
-    if (post.data.otp_code !== data.otp) throw new Error("Incorrect code. Please try again.");
-
-    await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
-    if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
-    return { success: true as const };
-    */
   });
 
 const tokenVerifySchema = z.object({ token: z.string().min(8).max(80) });
 
 export const verifyForumPostByToken = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => tokenVerifySchema.parse(input))
-  .handler(async ({ data }) => {
+  .handler(async () => {
     return { success: false as const, alreadyVerified: false, message: "Email verification is unavailable until delivery is configured. Your post remains private." };
-    /*
-    const browserToken = await getOrSetTrustCookie();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const post = await supabaseAdmin
-      .from("forum_posts")
-      .select("id, thread_id, author_email, status, otp_expires_at, verified_at")
-      .eq("verification_token", data.token)
-      .maybeSingle();
-    if (post.error || !post.data) {
-      // Token may have been cleared after successful verification — treat as success-ish.
-      return { success: false as const, message: "This verification link is no longer valid." };
-    }
-    if (post.data.verified_at) return { success: true as const, alreadyVerified: true as const };
-    if (post.data.otp_expires_at && new Date(post.data.otp_expires_at).getTime() < Date.now()) {
-      return { success: false as const, message: "Link expired. Please post again." };
-    }
-    await publishPost(supabaseAdmin, post.data.id, post.data.thread_id);
-    if (post.data.author_email) await markIdentityTrusted(supabaseAdmin, post.data.author_email, browserToken);
-    return { success: true as const };
-    */
   });
 
 const listSchema = z.object({ limit: z.number().int().min(1).max(50).optional() });

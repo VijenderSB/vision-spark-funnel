@@ -160,37 +160,11 @@ function CentrePage() {
               </ul>
             </div>
 
-            {/* Doctor profile */}
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground">Clinician details to confirm</h2>
-              <div className="mt-4 rounded-2xl border border-border bg-card p-6">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                  {centre.doctor.image ? (
-                    <img
-                      src={centre.doctor.image}
-                      alt={centre.doctor.name}
-                      className="h-32 w-32 shrink-0 rounded-2xl object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <UserRound className="h-10 w-10" />
-                    </div>
-                  )}
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground">{centre.doctor.name}</h3>
-                    <p className="text-sm font-medium text-primary">{centre.doctor.title}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Registration and current credentials require direct confirmation
-                    </p>
-                    <p className="mt-3 text-muted-foreground">{centre.doctor.bio}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <section className="border-l-4 border-primary bg-secondary p-5"><h2 className="text-xl font-semibold text-foreground">Professional registration</h2><p className="mt-3 text-muted-foreground">Named clinician profiles are withheld until the centre provides recognised qualifications, registration status, SMR/NMR registration number and current association for verification. Obtain these details directly before arranging treatment.</p></section>
 
             {/* Locations */}
             <div>
-              <h2 className="text-2xl font-semibold text-foreground">Our locations</h2>
+              <h2 className="text-2xl font-semibold text-foreground">Location details to confirm</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {centre.locations.map((l) => (
                   <div key={l.label} className="rounded-2xl border border-border bg-card p-5">

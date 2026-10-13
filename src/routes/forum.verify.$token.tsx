@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { verifyForumPostByToken } from "@/lib/forum.functions";
 
 export const Route = createFileRoute("/forum/verify/$token")({
-  head: () => ({ meta: [{ title: "Verify your forum post" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ ...pageMeta("Forum Email Verification | CataractRx", "Check the email verification status of a private forum submission.", "/forum"), meta: [...pageMeta("Forum Email Verification | CataractRx", "Check the email verification status of a private forum submission.", "/forum").meta, { name: "robots", content: "noindex" }] }),
   component: VerifyPage,
 });
 

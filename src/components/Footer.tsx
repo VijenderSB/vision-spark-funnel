@@ -40,6 +40,7 @@ export function Footer() {
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
         ]} />
       </div>
+      <div className="mx-auto max-w-7xl px-4 pb-6 text-xs leading-6 text-background/70 sm:px-6"><p>AI-assisted educational copy and AI-generated topic illustrations are used on this website. Images are illustrative, not documented patient outcomes or proof of a centre’s equipment. Information requires clinical and source verification.</p><p>Directory listings are not rankings or endorsements. Named practitioner profiles are withheld pending verified registration and credentials.</p></div>
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/55 sm:px-6 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Cataract Upgrade. All rights reserved.</p>
