@@ -1,8 +1,10 @@
 export type FlacsSource = { label: string; url: string };
+export type FlacsSystemImage = { url: string; alt: string; source: FlacsSource };
 export type FlacsCompany = { slug: string; name: string; description: string; sources: FlacsSource[] };
 export type FlacsTechnology = { slug: string; name: string; summary: string; features: string[]; benefits: string[]; limitations: string[] };
 export type FlacsSystem = {
   slug: string; name: string; company: string; generation: string; summary: string;
+  image?: FlacsSystemImage;
   technologies: string[]; imaging: string; docking: string; energy: string;
   steps: string; workflow: string; astigmatism: string;
   features: string[]; benefits: string[]; limitations: string[]; sources: FlacsSource[];
