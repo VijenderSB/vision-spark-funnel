@@ -7,6 +7,7 @@
 - [ ] Owner email notifications — blocked on a paid plan, verified owned email domain and owner email address; stored enquiries work without email.
 
 ## FLACS technology directory
+- [x] Add verified manufacturer equipment images with source credits to all seven system pages; all images load, desktop/mobile layouts fit, catalogue tests pass and build is clean.
 - [x] Research manufacturer-documented FLACS systems, companies and technology categories with source links and limitations; distinguish LENSAR from Alcon following the March 2026 merger termination.
 - [x] Create seven system pages, five company pages, five technology pages and a comparison matrix linked from the existing technology page.
 - [x] Add all 18 new pages to the sitemap; verify every page, search/company/technology/reset filters, phone/desktop layouts and five catalogue tests; build clean.
