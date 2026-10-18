@@ -20,13 +20,13 @@ type MenuLink = { to: string; label: string };
 function DesktopMenu({ label, links, wide = false }: { label: string; links: MenuLink[]; wide?: boolean }) {
   return (
     <div className="group relative">
-      <Button variant="ghost" size="sm" className="gap-1 px-2 text-sm font-medium">
+      <Button variant="ghost" size="sm" className="gap-1 px-2 text-sm font-medium uppercase tracking-wide">
         {label}<ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
       </Button>
       <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 ${wide ? "right-0 w-[520px]" : "left-0 w-64"}`}>
         <div className={`grid gap-1 border border-border bg-card p-3 shadow-[var(--shadow-elevated)] ${wide ? "grid-cols-2" : "grid-cols-1"}`}>
           {links.map((item) => (
-            <Link key={`${item.to}-${item.label}`} to={item.to} className="border-l-2 border-transparent px-3 py-2.5 text-sm text-muted-foreground transition hover:border-primary hover:bg-secondary hover:text-foreground">
+            <Link key={`${item.to}-${item.label}`} to={item.to} className="border-l-2 border-transparent px-3 py-2.5 text-sm normal-case tracking-normal text-muted-foreground transition hover:border-primary hover:bg-secondary hover:text-foreground">
               {item.label}
             </Link>
           ))}
@@ -63,7 +63,7 @@ export function Header() {
           <img src={logoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-[42px] w-auto sm:h-[60px]" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 uppercase tracking-wide lg:flex" aria-label="Main navigation">
           <Button variant="ghost" size="sm" asChild className={pathname === "/" ? "bg-secondary text-primary" : ""}>
             <Link to="/">Home</Link>
           </Button>
@@ -93,7 +93,7 @@ export function Header() {
               </div>
             </div>
             <div className="grid gap-1">
-              {[{ to: "/", label: "Home" }, ...topLinks, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">{item.label}</Link>)}
+              {[{ to: "/", label: "Home" }, ...topLinks, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-secondary">{item.label}</Link>)}
             </div>
             <div>
               <p className="mb-2 text-xs font-bold uppercase text-primary">Centres and cities</p>
