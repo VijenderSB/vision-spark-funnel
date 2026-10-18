@@ -24,6 +24,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/cataract-technologies", changefreq: "monthly", priority: "0.9" },
   { path: "/flacs-systems", changefreq: "monthly", priority: "0.8" },
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
+  { path: "/find-care", changefreq: "monthly", priority: "0.9" },
   { path: "/forum", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
