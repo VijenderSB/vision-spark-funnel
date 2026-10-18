@@ -14,3 +14,4 @@
 - List lead enquiries in the existing authenticated editorial area with server-side role verification and admin-only SELECT policies; private contact details must never be returned by public endpoints.
 - Keep FIND CARE records and filter logic in a browser-safe, source-linked catalogue; distinguish branch evidence from network claims and independent credential verification so directory filters cannot imply unverified availability.
 - Keep curated forum patient experiences and FAQs in a browser-safe source catalogue and separate educational routes; never insert external narratives as visitor posts or bypass forum publication checks.
+- Store database copies of curated FAQ questions, answers, sources and caveats in forum_editorial_faqs, separate from forum_posts; editorial content must not fabricate visitor identities or verification.
