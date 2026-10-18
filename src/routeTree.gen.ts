@@ -19,6 +19,7 @@ import { Route as CashlessMediclaimRouteImport } from './routes/cashless-medicla
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FindCareRouteImport } from './routes/find-care'
 import { Route as FlacsSystemsRouteImport } from './routes/flacs-systems'
 import { Route as ForumRouteImport } from './routes/forum'
 import { Route as LensOptionsRouteImport } from './routes/lens-options'
@@ -94,6 +95,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindCareRoute = FindCareRouteImport.update({
+  id: '/find-care',
+  path: '/find-care',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FlacsSystemsRoute = FlacsSystemsRouteImport.update({
@@ -247,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
+  '/find-care': typeof FindCareRoute
   '/flacs-systems': typeof FlacsSystemsRouteWithChildren
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
@@ -284,6 +291,7 @@ export interface FileRoutesByTo {
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
+  '/find-care': typeof FindCareRoute
   '/lens-options': typeof LensOptionsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
+  '/find-care': typeof FindCareRoute
   '/flacs-systems': typeof FlacsSystemsRouteWithChildren
   '/forum': typeof ForumRouteWithChildren
   '/lens-options': typeof LensOptionsRoute
@@ -362,6 +371,7 @@ export interface FileRouteTypes {
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
+    | '/find-care'
     | '/flacs-systems'
     | '/forum'
     | '/lens-options'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
+    | '/find-care'
     | '/lens-options'
     | '/privacy-policy'
     | '/sitemap.xml'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
+    | '/find-care'
     | '/flacs-systems'
     | '/forum'
     | '/lens-options'
@@ -476,6 +488,7 @@ export interface RootRouteChildren {
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FaqRoute: typeof FaqRoute
+  FindCareRoute: typeof FindCareRoute
   FlacsSystemsRoute: typeof FlacsSystemsRouteWithChildren
   ForumRoute: typeof ForumRouteWithChildren
   LensOptionsRoute: typeof LensOptionsRoute
@@ -564,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-care': {
+      id: '/find-care'
+      path: '/find-care'
+      fullPath: '/find-care'
+      preLoaderRoute: typeof FindCareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/flacs-systems': {
@@ -828,6 +848,7 @@ const rootRouteChildren: RootRouteChildren = {
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   FaqRoute: FaqRoute,
+  FindCareRoute: FindCareRoute,
   FlacsSystemsRoute: FlacsSystemsRouteWithChildren,
   ForumRoute: ForumRouteWithChildren,
   LensOptionsRoute: LensOptionsRoute,
