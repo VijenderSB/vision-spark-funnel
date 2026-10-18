@@ -20,7 +20,7 @@ type MenuLink = { to: string; label: string };
 function DesktopMenu({ label, links, wide = false }: { label: string; links: MenuLink[]; wide?: boolean }) {
   return (
     <div className="group relative">
-      <Button variant="ghost" size="sm" className="gap-1 px-2 text-sm font-medium">
+      <Button variant="ghost" size="sm" className="gap-1 px-2 text-sm font-medium uppercase tracking-wide">
         {label}<ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
       </Button>
       <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 ${wide ? "right-0 w-[520px]" : "left-0 w-64"}`}>
