@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      forum_editorial_faqs: {
+        Row: {
+          answer: string
+          category: string
+          content_origin: string
+          created_at: string
+          id: string
+          note: string | null
+          question: string
+          reviewed_at: string
+          sources: Json
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          category: string
+          content_origin?: string
+          created_at?: string
+          id: string
+          note?: string | null
+          question: string
+          reviewed_at: string
+          sources?: Json
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          category?: string
+          content_origin?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          question?: string
+          reviewed_at?: string
+          sources?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       forum_posts: {
         Row: {
           author_city: string | null
