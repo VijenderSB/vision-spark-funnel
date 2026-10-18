@@ -15,6 +15,7 @@ import {
 import { pageMeta } from "@/lib/seo";
 import { iolManufacturers } from "@/lib/iol-catalogue";
 import { IolPriceEnquiry } from "@/components/IolPriceEnquiry";
+import { LensDiscussionGuide } from "@/components/LensDiscussionGuide";
 import { PageBanner } from "@/components/PageBanner";
 import bannerImage from "@/assets/iol-multifocal-banner-2.jpg";
 
@@ -380,6 +381,13 @@ function LensOptionsPage() {
       </section>
 
       <section id="upgrade" className="mx-auto max-w-5xl px-4 py-12 sm:px-6"><h2 className="text-2xl font-semibold text-foreground">Lens selection and written charges</h2><p className="mt-4 leading-7 text-muted-foreground">An IOL should be selected after biometry, corneal and retinal assessment, and discussion of visual needs, risks and alternatives. Ask for the exact model and an itemised estimate; insurance or scheme coverage must be confirmed in writing. No lens is suitable for every eye or guarantees spectacle independence.</p></section>
+
+      {/* AI discussion guide */}
+      <section className="border-t border-border/60 bg-secondary/30">
+        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+          <LensDiscussionGuide />
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="border-t border-border/60 bg-secondary/30">
