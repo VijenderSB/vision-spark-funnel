@@ -12,7 +12,9 @@ export const lensGuideInputSchema = z.object({
 
 export const generateLensDiscussionGuide = createServerFn({ method: "POST" })
   .inputValidator(lensGuideInputSchema)
-  .handler(async ({ data, request }) => {
+  .handler(async ({ data }) => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const request = getRequest();
     const { checkLensGuideCooldown, generateLensGuide } = await import("@/lib/ai/lens-guide.server");
     const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
     const key = forwarded || "unknown";
