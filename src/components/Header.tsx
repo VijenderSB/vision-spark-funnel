@@ -1,7 +1,7 @@
 import { useState } from "react";
 import logoAsset from "@/assets/cataractrx-logo-header.png.asset.json";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, MessageSquareText, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, Menu, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
@@ -20,13 +20,13 @@ const cataractLinks = [
 
 type MenuLink = { to: string; label: string };
 
-function DesktopMenu({ label, links, wide = false }: { label: string; links: MenuLink[]; wide?: boolean }) {
+function DesktopMenu({ label, links, wide = false, alignEnd = false }: { label: string; links: MenuLink[]; wide?: boolean; alignEnd?: boolean }) {
   return (
     <div className="group relative">
       <Button variant="ghost" size="sm" className="gap-1 px-2 text-sm font-medium uppercase tracking-wide">
         {label}<ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
       </Button>
-      <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 ${wide ? "right-0 w-[520px]" : "left-0 w-64"}`}>
+      <div className={`invisible absolute top-full z-50 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 ${wide ? "right-0 w-[520px]" : alignEnd ? "right-0 w-64" : "left-0 w-64"}`}>
         <div className={`grid gap-1 border border-border bg-card p-3 shadow-[var(--shadow-elevated)] ${wide ? "grid-cols-2" : "grid-cols-1"}`}>
           {links.map((item) => (
             <Link key={`${item.to}-${item.label}`} to={item.to} className="border-l-2 border-transparent px-3 py-2.5 text-sm normal-case tracking-normal text-muted-foreground transition hover:border-primary hover:bg-secondary hover:text-foreground">
@@ -83,7 +83,7 @@ export function Header() {
           )}
 
           <DesktopMenu label="Local areas" links={locationLinks} wide />
-          <DesktopMenu label="Forum" links={[...forumLinks]} />
+          <DesktopMenu label="Forum" links={[...forumLinks]} alignEnd />
         </nav>
 
         <Button variant="outline" size="icon" className="lg:hidden" onClick={() => setMobileOpen((value) => !value)} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
