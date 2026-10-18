@@ -1,6 +1,7 @@
 # Redesign roadmap
 
 ## Forum education
+- [x] Store all ten existing FAQs with answers, source links and caveats as separate editorial database records; preserve visitor verification and moderation safeguards.
 - [x] Add three source-linked patient experience summaries (including one explicitly unverified community account) and ten medically cautious cataract FAQs, separate from visitor posts.
 - [x] Fill the FORUM menu with overview, patient experiences and FAQ pages; preserve existing discussions, moderation and enquiry forms.
 - [x] Verify public pages, source links and menu/FAQ interactions; existing publication safeguard tests pass.
