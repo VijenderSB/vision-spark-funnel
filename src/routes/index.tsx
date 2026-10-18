@@ -37,7 +37,7 @@ const faqs = [
 function HomePage() {
   return <main className="bg-background text-foreground">
     <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-x-0 top-[-45px] h-[269px] w-full object-cover object-[88%_55%] sm:top-[-20%] sm:h-[120%] sm:object-right" />
+      <img src={heroAsset.url} alt="Surgeon performing precision eye surgery through a surgical microscope in a modern operating room, shown for illustration" width={1983} height={793} fetchPriority="high" className="absolute inset-x-0 top-[-45px] h-[269px] w-full object-cover object-[88%_55%] sm:top-[-20%] sm:h-[120%] sm:object-right lg:right-auto lg:w-[calc(50%_+_30rem)] lg:[-webkit-mask-image:linear-gradient(to_right,#000_58%,transparent)] lg:[mask-image:linear-gradient(to_right,#000_58%,transparent)]" />
       <div className="absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,transparent_60%,var(--primary))] sm:hidden" />
       <div className="absolute inset-0 hidden bg-gradient-to-r from-primary via-primary/90 to-primary/40 sm:block" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pt-64 pb-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-12 lg:py-14">
