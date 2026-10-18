@@ -1,5 +1,10 @@
 # Redesign roadmap
 
+## Forum education
+- [ ] Add verified, source-linked patient experience summaries and medically cautious cataract FAQs, separate from visitor posts.
+- [ ] Fill the FORUM menu with overview, patient experiences and FAQ pages; preserve existing discussions, moderation and enquiry forms.
+- [ ] Verify public pages, source links and menu/FAQ interactions.
+
 ## FIND CARE directory
 - [x] Research real Indian eye hospitals, clinics and surgeons from official provider sources; label branch vs provider-level technology evidence and unverified credentials.
 - [x] Build /find-care with intersecting city, technology and name filters and separate surgeon view; connect header, footer and sitemap without removing existing pages.
