@@ -28,6 +28,8 @@ const staticEntries: SitemapEntry[] = [
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
   ...(FIND_CARE_ENABLED ? [{ path: "/find-care", changefreq: "monthly", priority: "0.9" } as SitemapEntry] : []),
   { path: "/forum", changefreq: "weekly", priority: "0.7" },
+  { path: "/forum/patient-stories", changefreq: "monthly", priority: "0.7" },
+  { path: "/forum/faqs", changefreq: "monthly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
   { path: "/what-is-cataract", changefreq: "monthly", priority: "0.8" },

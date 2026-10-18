@@ -7,6 +7,7 @@ import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 import { microLocationGroups } from "@/lib/micro-locations";
 import { FIND_CARE_ENABLED } from "@/lib/site-features";
+import { forumLinks } from "@/components/ForumNavigation";
 
 
 const cataractLinks = [
@@ -82,7 +83,7 @@ export function Header() {
           )}
 
           <DesktopMenu label="Local areas" links={locationLinks} wide />
-          <Button size="sm" asChild><Link to="/forum"><MessageSquareText className="h-4 w-4" />Forum</Link></Button>
+          <DesktopMenu label="Forum" links={[...forumLinks]} />
         </nav>
 
         <Button variant="outline" size="icon" className="lg:hidden" onClick={() => setMobileOpen((value) => !value)} aria-label={mobileOpen ? "Close menu" : "Open menu"}>
@@ -101,6 +102,12 @@ export function Header() {
             </div>
             <div className="grid gap-1">
               {[{ to: "/", label: "Home" }, ...topLinks, { to: "/find-care", label: "Find care" }, { to: "/forum", label: "Patient forum" }].filter((item) => FIND_CARE_ENABLED || item.to !== "/find-care").map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-secondary">{item.label}</Link>)}
+            </div>
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase text-primary">Forum</p>
+              <div className="grid gap-1">
+                {forumLinks.map((item) => <Link key={item.to} to={item.to} onClick={close} className="px-3 py-2 text-sm text-foreground hover:bg-secondary">{item.label}</Link>)}
+              </div>
             </div>
             <div>
               <p className="mb-2 text-xs font-bold uppercase text-primary">Centres and cities</p>

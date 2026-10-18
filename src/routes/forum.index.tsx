@@ -5,6 +5,8 @@ import { listRecentThreads } from "@/lib/forum.functions";
 import { scopeLabels, type ScopeType } from "@/lib/forum-scope";
 import { ForumPostForm } from "@/components/ForumPostForm";
 import { pageMeta } from "@/lib/seo";
+import { ForumNavigation } from "@/components/ForumNavigation";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/forum/")({
   head: () => pageMeta("Cataract Educational Discussion Forum | CataractRx", "Moderated educational questions about cataract, intraocular lenses, insurance and charges. No provider or product endorsements.", "/forum"),
@@ -12,7 +14,7 @@ export const Route = createFileRoute("/forum/")({
 });
 
 function ForumIndex() {
-  const { data: threads = [], isLoading } = useQuery({
+  const { data: threads = [], isLoading, isError } = useQuery({
     queryKey: ["forum-threads-recent"],
     queryFn: () => listRecentThreads({ data: {} }),
   });
@@ -37,6 +39,19 @@ function ForumIndex() {
       </div>
       </section>
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <ForumNavigation />
+      <section className="grid gap-6 py-8 sm:grid-cols-2">
+        <div className="border-l-4 border-primary pl-5">
+          <h2 className="text-xl font-semibold text-foreground">Published patient experiences</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Real accounts from independent sources: uncertainty before surgery, vision changes and recovery questions. Individual experiences are not predictions of your outcome.</p>
+          <Button asChild variant="link" className="mt-2 px-0"><Link to="/forum/patient-stories">Read patient experiences <ArrowRight className="h-4 w-4" /></Link></Button>
+        </div>
+        <div className="border-l-4 border-accent pl-5">
+          <h2 className="text-xl font-semibold text-foreground">Questions patients ask</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Surgery timing, lens choices, insurance paperwork and recovery — with source-linked answers and questions for your ophthalmologist.</p>
+          <Button asChild variant="link" className="mt-2 px-0"><Link to="/forum/faqs">Read cataract FAQs <ArrowRight className="h-4 w-4" /></Link></Button>
+        </div>
+      </section>
 
       <section className="border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
         <h2 className="text-lg font-semibold text-foreground">Start a general discussion</h2>
@@ -50,8 +65,10 @@ function ForumIndex() {
         <h2 className="text-xl font-semibold text-foreground">Recent discussions</h2>
         {isLoading ? (
           <p className="mt-4 text-sm text-muted-foreground">Loading…</p>
+        ) : isError ? (
+          <p role="status" className="mt-4 border border-border p-6 text-sm text-muted-foreground">Visitor discussions could not be loaded. Patient experiences and FAQs remain available above.</p>
         ) : threads.length === 0 ? (
-          <p className="mt-4 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">No discussions yet. Be the first to post above.</p>
+          <p className="mt-4 rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">No approved visitor discussions are available yet. Explore the published experiences and FAQs above, or submit an educational question for review.</p>
         ) : (
           <div className="mt-4 grid gap-6">
             {Array.from(grouped.entries()).map(([type, list]) => (
