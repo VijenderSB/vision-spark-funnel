@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 import { microLocationGroups } from "@/lib/micro-locations";
+import { FIND_CARE_ENABLED } from "@/lib/site-features";
+
 
 const cataractLinks = [
   { to: "/about-cataract", label: "Cataract overview" },

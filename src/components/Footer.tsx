@@ -4,6 +4,8 @@ import { Mail, MapPin, MessageSquareText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
+import { FIND_CARE_ENABLED } from "@/lib/site-features";
+
 
 const learning = [
   ["Cataract overview", "/about-cataract"], ["Symptoms", "/about-cataract/symptoms"], ["Diagnosis", "/about-cataract/diagnosis"],
