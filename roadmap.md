@@ -1,5 +1,10 @@
 # Redesign roadmap
 
+## FIND CARE directory
+- [ ] Research real Indian eye hospitals, clinics and surgeons from official provider sources.
+- [ ] Build /find-care with intersecting city, technology and name filters; connect header, footer and sitemap without removing existing pages.
+- [ ] Verify source attribution, filter tests and real directory interactions on desktop and mobile.
+
 ## Screening enquiry forms
 - [x] Add a screening request box to every page and to the right side of the home banner; preserve existing forms.
 - [x] Validate and store age and screening requests; verify a real submission and phone/desktop layouts (6 validation tests pass).

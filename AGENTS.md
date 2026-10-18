@@ -12,3 +12,4 @@
 - Pricing windows provide factual cost guidance without patient lead collection; unavailable booking, verification and contact services must not claim success or send data to placeholder destinations.
 - Share screening enquiry validation between browser and server; mount the reusable form in the home banner and shared layout elsewhere to cover every page without duplicating the home form, and store requests alongside existing enquiries without claiming appointment confirmation.
 - List lead enquiries in the existing authenticated editorial area with server-side role verification and admin-only SELECT policies; private contact details must never be returned by public endpoints.
+- Keep FIND CARE records and filter logic in a browser-safe, source-linked catalogue; distinguish branch evidence from network claims and independent credential verification so directory filters cannot imply unverified availability.
