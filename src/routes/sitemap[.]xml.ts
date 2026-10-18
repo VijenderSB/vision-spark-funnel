@@ -6,6 +6,8 @@ import { microLocationList } from "@/lib/micro-locations";
 import { iolBrandList, iolManufacturers } from "@/lib/iol-catalogue";
 import { SITE_URL } from "@/lib/seo";
 import { flacsSystems, flacsCompanies, flacsTechnologies } from "@/lib/flacs-catalogue";
+import { FIND_CARE_ENABLED } from "@/lib/site-features";
+
 
 type SitemapEntry = {
   path: string;
@@ -24,7 +26,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/cataract-technologies", changefreq: "monthly", priority: "0.9" },
   { path: "/flacs-systems", changefreq: "monthly", priority: "0.8" },
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
-  { path: "/find-care", changefreq: "monthly", priority: "0.9" },
+  ...(FIND_CARE_ENABLED ? [{ path: "/find-care", changefreq: "monthly", priority: "0.9" } as SitemapEntry] : []),
   { path: "/forum", changefreq: "weekly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
