@@ -36,6 +36,20 @@
       "when": 1791879518397,
       "tag": "0004_allow_admin_enquiry_review",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792345814644,
+      "tag": "0005_store_editorial_forum_faqs",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792345891349,
+      "tag": "0006_restrict_editorial_faq_write_grants",
+      "breakpoints": true
     }
   ]
 }
