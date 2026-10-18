@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 import { FIND_CARE_ENABLED } from "@/lib/site-features";
+import { forumLinks } from "@/components/ForumNavigation";
 
 
 const learning = [
@@ -37,7 +38,7 @@ export function Footer() {
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
         <FooterColumn title={FIND_CARE_ENABLED ? "Find care" : "Centres & areas"} links={[...(FIND_CARE_ENABLED ? [{ label: "Eye hospitals & surgeons", to: "/find-care" }] : []), ...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...regionalCityList.slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
         <FooterColumn title="Support & policies" links={[
-          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, { label: "Patient forum", to: "/forum" },
+          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, ...forumLinks.map((item) => ({ ...item, label: item.to === "/forum" ? "Patient forum" : item.label })),
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
         ]} />
       </div>

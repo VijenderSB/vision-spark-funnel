@@ -41,6 +41,8 @@ import { Route as FlacsSystemsIndexRouteImport } from './routes/flacs-systems.in
 import { Route as FlacsSystemsSystemRouteImport } from './routes/flacs-systems.$system'
 import { Route as FlacsTechnologiesTechnologyRouteImport } from './routes/flacs-technologies.$technology'
 import { Route as ForumIndexRouteImport } from './routes/forum.index'
+import { Route as ForumFaqsRouteImport } from './routes/forum.faqs'
+import { Route as ForumPatientStoriesRouteImport } from './routes/forum.patient-stories'
 import { Route as IolBrandsBrandRouteImport } from './routes/iol-brands.$brand'
 import { Route as IolManufacturersManufacturerRouteImport } from './routes/iol-manufacturers.$manufacturer'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
@@ -211,6 +213,16 @@ const ForumIndexRoute = ForumIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ForumRoute,
 } as any)
+const ForumFaqsRoute = ForumFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => ForumRoute,
+} as any)
+const ForumPatientStoriesRoute = ForumPatientStoriesRouteImport.update({
+  id: '/patient-stories',
+  path: '/patient-stories',
+  getParentRoute: () => ForumRoute,
+} as any)
 const IolBrandsBrandRoute = IolBrandsBrandRouteImport.update({
   id: '/iol-brands/$brand',
   path: '/iol-brands/$brand',
@@ -272,6 +284,8 @@ export interface FileRoutesByFullPath {
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
   '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
+  '/forum/faqs': typeof ForumFaqsRoute
+  '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -308,6 +322,8 @@ export interface FileRoutesByTo {
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
   '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
+  '/forum/faqs': typeof ForumFaqsRoute
+  '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -349,6 +365,8 @@ export interface FileRoutesById {
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
   '/flacs-technologies/$technology': typeof FlacsTechnologiesTechnologyRoute
+  '/forum/faqs': typeof ForumFaqsRoute
+  '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
   '/locations/$location': typeof LocationsLocationRoute
@@ -390,6 +408,8 @@ export interface FileRouteTypes {
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
     | '/flacs-technologies/$technology'
+    | '/forum/faqs'
+    | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
@@ -426,6 +446,8 @@ export interface FileRouteTypes {
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
     | '/flacs-technologies/$technology'
+    | '/forum/faqs'
+    | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
@@ -466,6 +488,8 @@ export interface FileRouteTypes {
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
     | '/flacs-technologies/$technology'
+    | '/forum/faqs'
+    | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
     | '/locations/$location'
@@ -733,6 +757,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForumIndexRouteImport
       parentRoute: typeof ForumRoute
     }
+    '/forum/faqs': {
+      id: '/forum/faqs'
+      path: '/faqs'
+      fullPath: '/forum/faqs'
+      preLoaderRoute: typeof ForumFaqsRouteImport
+      parentRoute: typeof ForumRoute
+    }
+    '/forum/patient-stories': {
+      id: '/forum/patient-stories'
+      path: '/patient-stories'
+      fullPath: '/forum/patient-stories'
+      preLoaderRoute: typeof ForumPatientStoriesRouteImport
+      parentRoute: typeof ForumRoute
+    }
     '/iol-brands/$brand': {
       id: '/iol-brands/$brand'
       path: '/iol-brands/$brand'
@@ -824,12 +862,16 @@ const FlacsSystemsRouteWithChildren = FlacsSystemsRoute._addFileChildren(
 )
 
 interface ForumRouteChildren {
+  ForumFaqsRoute: typeof ForumFaqsRoute
+  ForumPatientStoriesRoute: typeof ForumPatientStoriesRoute
   ForumIndexRoute: typeof ForumIndexRoute
   ForumScopeTypeScopeSlugRoute: typeof ForumScopeTypeScopeSlugRoute
   ForumVerifyTokenRoute: typeof ForumVerifyTokenRoute
 }
 
 const ForumRouteChildren: ForumRouteChildren = {
+  ForumFaqsRoute: ForumFaqsRoute,
+  ForumPatientStoriesRoute: ForumPatientStoriesRoute,
   ForumIndexRoute: ForumIndexRoute,
   ForumScopeTypeScopeSlugRoute: ForumScopeTypeScopeSlugRoute,
   ForumVerifyTokenRoute: ForumVerifyTokenRoute,
