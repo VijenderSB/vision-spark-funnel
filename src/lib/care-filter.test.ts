@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { filterCareProviders, filterCareSurgeons, type CareProvider } from "./care-filter";
+import { careProviders } from "./care-catalogue";
 
 const source = { label: "Official source", url: "https://example.org/provider" };
 const records: CareProvider[] = [
@@ -9,6 +10,17 @@ const records: CareProvider[] = [
 ];
 
 describe("FIND CARE search rules", () => {
+  it("keeps all live listings uniquely identified with official location, technique and surgeon sources", () => {
+    expect(new Set(careProviders.map(provider => provider.id)).size).toBe(careProviders.length);
+    for (const provider of careProviders) {
+      expect(provider.city.length).toBeGreaterThan(0);
+      expect(provider.source.url).toMatch(/^https:\/\//);
+      for (const item of [...provider.technologies, ...provider.surgeons]) {
+        expect(item.source.url).toMatch(/^https:\/\//);
+        expect(["branch", "provider"]).toContain(item.scope);
+      }
+    }
+  });
   it("filters by city without including other cities", () => {
     expect(filterCareProviders(records, "", "Delhi").map(record => record.id)).toEqual(["delhi", "unverified"]);
   });

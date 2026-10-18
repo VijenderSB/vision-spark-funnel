@@ -11,8 +11,14 @@ const sankara: CareSource = { label: "Official cataract department", url: "https
 const narayana: CareSource = { label: "Official cataract services", url: "https://www.narayananethralaya.org/cataract-refractive-surgery/" };
 const desai: CareSource = { label: "Official cataract services", url: "https://www.hvdeh.org/patient-care/cataract" };
 const disha: CareSource = { label: "Official cataract services", url: "https://dishaeye.org/our-services/cataract/" };
+const shroffDelhi: CareSource = { label: "Official cataract services", url: "https://www.shroffeyecentre.com/treatment/cataract-iol-surgery/" };
 
 export const careProviders: CareProvider[] = [
+  {
+    id: "shroff-delhi", name: "Shroff Eye Centre", branch: "Kailash Colony & Connaught Place · confirm branch", city: "Delhi", kind: "Eye clinic",
+    location: "Kailash Colony and Connaught Place, New Delhi — select the desired centre on the official contact page", source: { label: "Official centres and contact page", url: "https://www.shroffeyecentre.com/contact/" },
+    technologies: [{ id: "phaco", scope: "provider", source: shroffDelhi }, { id: "mics", scope: "provider", source: shroffDelhi }, { id: "flacs", scope: "provider", source: shroffDelhi }], surgeons: [],
+  },
   {
     id: "agarwal-ttk", name: "Dr Agarwal’s Eye Hospital", branch: "TTK Road · Alwarpet", city: "Chennai", kind: "Eye hospital",
     location: "No. 222, TTK Road, Alwarpet, near Raj Park Hotel, Chennai 600018", source: agarwalBranches,
