@@ -16,6 +16,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ForumWidget } from "@/components/ForumWidget";
 import { SitewideScreeningEnquiry } from "@/components/SitewideScreeningEnquiry";
+import { AppointmentPopup } from "@/components/AppointmentPopup";
 
 function NotFoundComponent() {
   return (
@@ -146,6 +147,7 @@ function RootComponent() {
       <SitewideScreeningEnquiry />
       <Footer />
       <ForumWidget />
+      <AppointmentPopup />
     </QueryClientProvider>
   );
 }
