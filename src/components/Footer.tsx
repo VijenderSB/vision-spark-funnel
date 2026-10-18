@@ -33,7 +33,7 @@ export function Footer() {
           </div>
         </div>
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
-        <FooterColumn title="Find care" links={[...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...regionalCityList.slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
+        <FooterColumn title="Find care" links={[{ label: "Eye hospitals & surgeons", to: "/find-care" }, ...Object.values(centres).slice(0, 3).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...regionalCityList.slice(0, 4).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
         <FooterColumn title="Support & policies" links={[
           { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, { label: "Patient forum", to: "/forum" },
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
@@ -46,7 +46,7 @@ export function Footer() {
             <p>All prices shown on this site, including in the menus above, are indicative and provided for informational purposes only. Actual treatment charges may vary depending on the healthcare provider, location, technology, individual clinical requirements and services included. Final pricing and treatment suitability shall be determined by the treating healthcare provider following clinical evaluation. The information does not constitute a treatment offer, price guarantee or recommendation to undergo any particular procedure.</p>
             <p>Parts of this site are drafted with AI assistance from published source material and reviewed before publication. This site provides patient information and is not a substitute for examination by an ophthalmologist.</p>
           </div>
-          <p className="mt-1 text-[11px] leading-[1.5] text-background/45">Educational copy is AI-assisted and illustrations are AI-generated; images are illustrative, not documented patient outcomes. Directory listings are not rankings or endorsements. Named practitioner profiles are withheld pending verified registration and credentials.</p>
+          <p className="mt-1 text-[11px] leading-[1.5] text-background/45">Educational copy is AI-assisted and illustrations are AI-generated; images are illustrative, not documented patient outcomes. Directory listings are not rankings or endorsements. Official provider profiles are not independent verification of practitioner registration or credentials.</p>
         </div>
       </div>
       <div className="border-t border-background/15">

@@ -73,7 +73,9 @@ export function Header() {
               <Link to={item.to}>{item.label}</Link>
             </Button>
           ))}
-          <DesktopMenu label="Find care" links={[...centreLinks, ...cityLinks]} wide />
+          <Button variant="ghost" size="sm" asChild className={pathname === "/find-care" ? "bg-secondary text-primary" : ""}>
+            <Link to="/find-care">Find care</Link>
+          </Button>
           <DesktopMenu label="Local areas" links={locationLinks} wide />
           <Button size="sm" asChild><Link to="/forum"><MessageSquareText className="h-4 w-4" />Forum</Link></Button>
         </nav>
@@ -93,7 +95,7 @@ export function Header() {
               </div>
             </div>
             <div className="grid gap-1">
-              {[{ to: "/", label: "Home" }, ...topLinks, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-secondary">{item.label}</Link>)}
+              {[{ to: "/", label: "Home" }, ...topLinks, { to: "/find-care", label: "Find care" }, { to: "/forum", label: "Patient forum" }].map((item) => <Link key={item.to} to={item.to} onClick={close} className="border-l-2 border-primary px-3 py-2.5 text-sm font-semibold uppercase tracking-wide text-foreground hover:bg-secondary">{item.label}</Link>)}
             </div>
             <div>
               <p className="mb-2 text-xs font-bold uppercase text-primary">Centres and cities</p>
