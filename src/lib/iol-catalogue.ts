@@ -78,6 +78,8 @@ export const iolManufacturers: IolManufacturer[] = [
       brand("iSert", "isert", "Monofocal", "Preloaded hydrophobic acrylic lens system", "Efficient small-incision implantation"),
       brand("Vivinex Gemetric", "vivinex-gemetric", "Trifocal", "Diffractive trifocal optic", "A broad range of near, intermediate and distance vision"),
       brand("Vivinex Toric", "vivinex-toric", "Toric", "Toric hydrophobic acrylic platform", "Distance clarity with corneal astigmatism correction"),
+      brand("Vivinex Impress", "vivinex-impress", "Enhanced monofocal", "Model XY1-EM: aspheric hydrophobic acrylic optic with UV and blue-light filter, 6.0 mm optic, multiSert preloaded injector (2.2 mm recommended incision)", "Designed by HOYA as an enhanced monofocal; it is not marketed as a full EDOF lens, so near-vision expectations should be discussed"),
+      brand("Nanex", "nanex", "Monofocal", "Models NY1-SP / NC1-SP: aspheric hydrophobic acrylic optic (NY1-SP adds a blue-light filter), multiSert+ preloaded injector for incisions as small as 1.8 mm", "Distance-focused vision through a very small incision; reading glasses are usually still needed"),
     ],
   },
   {
@@ -111,6 +113,22 @@ export const iolManufacturers: IolManufacturer[] = [
     brands: [
       brand("Appalens", "appalens", "Monofocal, multifocal and specialty models", "Indian-manufactured range with foldable and rigid options", "Broad, cost-conscious choices across common cataract requirements"),
       brand("SupraPhob", "supraphob", "Hydrophobic acrylic lens family", "Foldable hydrophobic acrylic platform with aspheric options", "Small-incision implantation and distance-focused visual correction"),
+    ],
+  },
+  {
+    name: "Care Group", slug: "care-group", types: "Trifocal, extended-depth and enhanced-range monofocal designs", material: "Hydrophilic or hydrophobic acrylic, depending on model", features: "Indian manufacturer (Vadodara, Gujarat) of TriDiff, Naturo and Magnificent lens families", benefits: "Domestic manufacturer offering several presbyopia-addressing designs; published clinical data is more limited than for larger global brands",
+    brands: [
+      brand("TriDiff", "tridiff", "Trifocal", "Diffractive trifocal aspheric optic, +3.5 D near and +1.8 D intermediate add, hydrophilic acrylic, 6.0 mm optic, plate haptic; toric version available", "Near, intermediate and distance focus; as with other diffractive trifocals, glare or halos at night can occur"),
+      brand("Naturo", "naturo", "Extended depth (marketed as panfocal / continuous range)", "Hydrophilic acrylic, 6.0 mm optic, 12.5 mm length, non-diffractive design without rings (model BYTF)", "Aims at a wider range of vision without diffractive rings; independent published outcome data is limited"),
+      brand("Magnificent", "magnificent", "Extended depth (hyper-aspheric)", "Model AS-6A: cast-moulded hydrophobic acrylic with UV and blue-light filter, 6.0 mm optic, C-loop haptic (UHD version also sold)", "Extended distance-to-intermediate range; reading glasses are usually still needed for fine print"),
+    ],
+  },
+  {
+    name: "U.K. Implant Manufacturing", slug: "uk-implant", types: "Monofocal, toric and trifocal", material: "Cast-moulded hydrophobic acrylic, natural-yellow blue-filter option", features: "UK-based maker (Dunstable, Bedfordshire) of the Acrivision lens family", benefits: "Aspheric monofocal, toric and trifocal options within one family; confirm Indian availability and model details with the surgeon",
+    brands: [
+      brand("Acrivision Aspheric", "acrivision-aspheric", "Monofocal", "Cast-moulded hydrophobic aspheric optic with square edge", "Distance-focused vision; reading glasses are usually needed"),
+      brand("Acrivision Toric", "acrivision-toric", "Toric", "Hydrophobic natural-yellow (blue-blocking) toric optic with aberration-controlled design", "Distance vision with correction of regular corneal astigmatism"),
+      brand("Acrivision TriFocal", "acrivision-trifocal", "Trifocal", "Hydrophobic trifocal optic", "Near, intermediate and distance focus; night glare or halos can occur"),
     ],
   },
 ];
