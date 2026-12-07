@@ -50,6 +50,13 @@
       "when": 1792345891349,
       "tag": "0006_restrict_editorial_faq_write_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796635892730,
+      "tag": "0007_restrict_forum_threads_read",
+      "breakpoints": true
     }
   ]
 }
