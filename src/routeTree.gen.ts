@@ -16,6 +16,7 @@ import { Route as AboutCataractRouteImport } from './routes/about-cataract'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CashlessMediclaimRouteImport } from './routes/cashless-mediclaim'
+import { Route as CataractSurgeryCitiesRouteImport } from './routes/cataract-surgery-cities'
 import { Route as CataractTechnologiesRouteImport } from './routes/cataract-technologies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -82,6 +83,11 @@ const BlogRoute = BlogRouteImport.update({
 const CashlessMediclaimRoute = CashlessMediclaimRouteImport.update({
   id: '/cashless-mediclaim',
   path: '/cashless-mediclaim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CataractSurgeryCitiesRoute = CataractSurgeryCitiesRouteImport.update({
+  id: '/cataract-surgery-cities',
+  path: '/cataract-surgery-cities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CataractTechnologiesRoute = CataractTechnologiesRouteImport.update({
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-surgery-cities': typeof CataractSurgeryCitiesRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-surgery-cities': typeof CataractSurgeryCitiesRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/cashless-mediclaim': typeof CashlessMediclaimRoute
+  '/cataract-surgery-cities': typeof CataractSurgeryCitiesRoute
   '/cataract-technologies': typeof CataractTechnologiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/faq': typeof FaqRoute
@@ -386,6 +395,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/cashless-mediclaim'
+    | '/cataract-surgery-cities'
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
@@ -426,6 +436,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/cashless-mediclaim'
+    | '/cataract-surgery-cities'
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
@@ -466,6 +477,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/cashless-mediclaim'
+    | '/cataract-surgery-cities'
     | '/cataract-technologies'
     | '/disclaimer'
     | '/faq'
@@ -509,6 +521,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   CashlessMediclaimRoute: typeof CashlessMediclaimRoute
+  CataractSurgeryCitiesRoute: typeof CataractSurgeryCitiesRoute
   CataractTechnologiesRoute: typeof CataractTechnologiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FaqRoute: typeof FaqRoute
@@ -580,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/cashless-mediclaim'
       fullPath: '/cashless-mediclaim'
       preLoaderRoute: typeof CashlessMediclaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cataract-surgery-cities': {
+      id: '/cataract-surgery-cities'
+      path: '/cataract-surgery-cities'
+      fullPath: '/cataract-surgery-cities'
+      preLoaderRoute: typeof CataractSurgeryCitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cataract-technologies': {
@@ -887,6 +907,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   CashlessMediclaimRoute: CashlessMediclaimRoute,
+  CataractSurgeryCitiesRoute: CataractSurgeryCitiesRoute,
   CataractTechnologiesRoute: CataractTechnologiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   FaqRoute: FaqRoute,

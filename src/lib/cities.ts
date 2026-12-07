@@ -1,5 +1,7 @@
 import { centreList, type Centre } from "@/lib/centres";
 import { nationalCities } from "@/lib/national-cities";
+import { importantCities } from "@/lib/important-cities";
+import { EYE_CENTRES_ENABLED } from "@/lib/site-features";
 
 export type City = {
   slug: string;
@@ -26,10 +28,12 @@ export const regionalCities: Record<string, City> = Object.fromEntries([
 
 export const cities: Record<string, City> = {
   ...nationalCities,
+  ...importantCities,
   ...regionalCities,
 };
 
 export function getCityCentres(city: City): Centre[] {
+  if (!EYE_CENTRES_ENABLED) return [];
   return city.centreSlugs
     .map((s) => centreList.find((c) => c.slug === s))
     .filter((c): c is Centre => Boolean(c));

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 import { microLocationGroups } from "@/lib/micro-locations";
-import { FIND_CARE_ENABLED } from "@/lib/site-features";
+import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED } from "@/lib/site-features";
 import { forumLinks } from "@/components/ForumNavigation";
 
 
@@ -43,7 +43,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const cityLinks = regionalCityList.map((city) => ({ to: `/${city.slug}`, label: city.name }));
-  const centreLinks = Object.values(centres).map((centre) => ({ to: `/centres/${centre.slug}`, label: centre.name }));
+  const centreLinks = (EYE_CENTRES_ENABLED ? Object.values(centres) : []).map((centre) => ({ to: `/centres/${centre.slug}`, label: centre.name }));
   const locationLinks = microLocationGroups.flatMap((zone) => zone.locations.map((location) => ({ to: `/locations/${location.slug}`, label: location.name })));
 
   const close = () => setMobileOpen(false);
@@ -110,7 +110,7 @@ export function Header() {
               </div>
             </div>
             <div>
-              <p className="mb-2 text-xs font-bold uppercase text-primary">Centres and cities</p>
+              <p className="mb-2 text-xs font-bold uppercase text-primary">{EYE_CENTRES_ENABLED ? "Centres and cities" : "Cities"}</p>
               <div className="grid grid-cols-2 gap-1">
                 {[...centreLinks, ...cityLinks].map((item) => <Link key={`${item.to}-${item.label}`} to={item.to} onClick={close} className="px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground">{item.label}</Link>)}
               </div>

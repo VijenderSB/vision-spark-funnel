@@ -119,16 +119,16 @@ function CityPage() {
           <div className="space-y-10 lg:col-span-2">
             <div>
               <h2 className="text-2xl font-semibold text-foreground">
-                {city.established && centres.length === 0 ? `Planning cataract surgery in ${city.name}` : `Eye-centre directory for ${city.name}`}
+                {(city.established || centres.length === 0) ? `Planning cataract surgery in ${city.name}` : `Eye-centre directory for ${city.name}`}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                {city.established && centres.length === 0
+                {(city.established || centres.length === 0)
                   ? `Use this guide to compare treatment choices, lens categories, likely cost factors and payment routes in ${city.name}.`
                   : "Directory entries are not endorsements. Confirm current services and charges directly."}
               </p>
 
               {centres.length === 0 ? (
-                city.established ? <NationalCityGuide city={city} /> : (
+                true ? <NationalCityGuide city={city} /> : (
                   <div className="mt-6 rounded-2xl border border-dashed border-border bg-card p-8 text-center">
                     <Building2 className="mx-auto h-10 w-10 text-primary" />
                     <h3 className="mt-4 text-lg font-semibold text-foreground">Provider details not confirmed in {city.name}</h3>

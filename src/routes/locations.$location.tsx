@@ -1,3 +1,4 @@
+import { EYE_CENTRES_ENABLED } from "@/lib/site-features";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CheckCircle2, MapPin, Phone } from "lucide-react";
 import bannerAsset from "@/assets/centre-banner.png.asset.json";
@@ -128,9 +129,9 @@ function MicroLocationPage() {
             </ul>
           </div>
           <aside>
-            <h2 className="text-xl font-semibold text-foreground">Nearby listed centres</h2>
+            {EYE_CENTRES_ENABLED && <h2 className="text-xl font-semibold text-foreground">Nearby listed centres</h2>}
             <div className="mt-4 space-y-4">
-              {nearbyCentres.map((centre: Centre) => (
+              {(EYE_CENTRES_ENABLED ? nearbyCentres : []).map((centre: Centre) => (
                 <Link key={centre.slug} to="/centres/$slug" params={{ slug: centre.slug }} className="group block border border-border bg-card p-5 transition hover:border-primary/50 hover:shadow-[var(--shadow-soft)]">
                   <div className="flex items-center gap-3"><Building2 className="h-5 w-5 text-primary" /><h3 className="font-semibold text-foreground">{centre.name}</h3></div>
                   <p className="mt-2 text-sm text-muted-foreground">{centre.tagline}</p>

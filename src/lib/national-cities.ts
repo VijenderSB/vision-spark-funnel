@@ -1,6 +1,6 @@
 import type { City } from "@/lib/cities";
 
-type NationalCitySeed = {
+export type NationalCitySeed = {
   slug: string;
   name: string;
   state: string;
@@ -108,7 +108,7 @@ const nationalCitySeeds: NationalCitySeed[] = [
   { slug: "warangal", name: "Warangal", state: "Telangana" },
 ];
 
-function createNationalCity(seed: NationalCitySeed): City {
+export function createNationalCity(seed: NationalCitySeed): City {
   return {
     ...seed,
     seoTitle: `Cataract Surgery in ${seed.name} | Cost, Lenses & Surgeons`,
