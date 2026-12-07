@@ -380,6 +380,49 @@ function LensOptionsPage() {
         </div>
       </section>
 
+      {/* Feature and patient benefit matrix */}
+      <section id="feature-benefit-matrix" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Feature and patient benefit matrix</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">Each cell shows the lens feature and what it can mean for a patient. These are general design traits; actual results depend on the exact model, eye measurements and eye health.</p>
+        <div className="mt-6 overflow-x-auto border border-border bg-card shadow-[var(--shadow-soft)]">
+          <table className="min-w-[900px] w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-border bg-secondary/50">
+                <th className="w-44 px-4 py-3 font-semibold text-foreground">Aspect</th>
+                <th className="px-4 py-3 font-semibold text-foreground">Monofocal / Aspheric IOL</th>
+                <th className="px-4 py-3 font-semibold text-foreground">Multifocal / Trifocal IOL</th>
+                <th className="px-4 py-3 font-semibold text-foreground">EDOF IOL</th>
+              </tr>
+            </thead>
+            <tbody>
+              {([
+                ["Optical design", ["Single focal point; aspheric optics aim to reduce spherical aberration.", "Clear, high-contrast image at one chosen distance."], ["Splits light into two or three focal points (near, intermediate, distance).", "Can provide vision at several distances without changing glasses."], ["Elongates one focal point into a continuous range.", "Smoother vision from distance to arm's length."]],
+                ["Distance vision", ["Usually the target distance.", "Sharp distance vision for driving, TV and walking."], ["Included as one focal point.", "Distance vision often without glasses."], ["Included in the extended range.", "Distance vision often without glasses."]],
+                ["Intermediate (computer, dashboard)", ["Limited when set for distance.", "Glasses may be needed for screen work."], ["Trifocals add a dedicated intermediate focus.", "Computer and cooking distances may be clearer."], ["Main strength of the design.", "Screen and dashboard tasks may be comfortable without glasses."]],
+                ["Near (reading, phone)", ["Not provided when set for distance.", "Reading glasses usually needed."], ["Dedicated near focus.", "Reading may be possible without glasses in good light."], ["Partial; varies by model.", "Reading glasses may still be needed for fine print."]],
+                ["Contrast and low-light vision", ["Highest contrast of the three types.", "Better suited to night driving and dim settings."], ["Light is divided, so contrast can be lower.", "Some patients notice reduced sharpness in dim light."], ["Usually closer to monofocal than multifocal.", "Moderate contrast trade-off for added range."]],
+                ["Halos and glare", ["Least likely, though possible.", "Fewer night-time visual effects."], ["More commonly reported, especially at night.", "Most patients adapt, but some find them persistent."], ["Possible; generally fewer than multifocal.", "Lower risk of night-time rings around lights."]],
+                ["Adaptation period", ["Usually short.", "Vision tends to feel natural quickly."], ["Brain may need weeks to months to adapt.", "Patience is needed for best results."], ["Usually shorter than multifocal.", "Easier transition for many patients."]],
+                ["Astigmatism (toric option)", ["Toric versions widely available.", "Can reduce dependence on distance glasses."], ["Toric versions available for many models.", "Range of vision with astigmatism correction."], ["Toric versions available for many models.", "Extended range with astigmatism correction."]],
+                ["Eye health requirements", ["Suitable for most eyes, including some with other eye conditions.", "Broadest option when the retina or cornea is not ideal."], ["Needs a healthy retina, cornea and tear film.", "May not be advised with glaucoma, macular disease or dry eye."], ["More tolerant than multifocal in some eyes.", "May be an option where multifocal is not advised."]],
+                ["Typical cost level", ["Generally lowest.", "More often within standard insurance limits."], ["Generally highest.", "Extra cost may not be covered by insurance."], ["Generally mid to high.", "Check written estimate and policy cover."]],
+              ] as [string, [string, string], [string, string], [string, string]][]).map(([aspect, ...cells]) => (
+                <tr key={aspect} className="border-b border-border align-top last:border-b-0">
+                  <th scope="row" className="px-4 py-3 font-medium text-foreground">{aspect}</th>
+                  {cells.map(([feature, benefit], i) => (
+                    <td key={i} className="px-4 py-3">
+                      <p className="text-foreground">{feature}</p>
+                      <p className="mt-1.5 text-xs leading-5 text-muted-foreground"><span className="font-semibold text-primary">For the patient: </span>{benefit}</p>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">Educational overview only. No lens guarantees spectacle independence or freedom from glare. Your surgeon will advise which lens, if any, suits your eyes.</p>
+      </section>
+
       <section id="upgrade" className="mx-auto max-w-5xl px-4 py-12 sm:px-6"><h2 className="text-2xl font-semibold text-foreground">Lens selection and written charges</h2><p className="mt-4 leading-7 text-muted-foreground">An IOL should be selected after biometry, corneal and retinal assessment, and discussion of visual needs, risks and alternatives. Ask for the exact model and an itemised estimate; insurance or scheme coverage must be confirmed in writing. No lens is suitable for every eye or guarantees spectacle independence.</p></section>
 
       {/* AI discussion guide */}
