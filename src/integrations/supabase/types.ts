@@ -24,9 +24,10 @@ export type Database = {
           note: string | null
           question: string
           reviewed_at: string
-          sources: Json
+          sources: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category: string
@@ -36,7 +37,7 @@ export type Database = {
           note?: string | null
           question: string
           reviewed_at: string
-          sources?: Json
+          sources?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -48,7 +49,7 @@ export type Database = {
           note?: string | null
           question?: string
           reviewed_at?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -76,6 +77,7 @@ export type Database = {
           verification_token: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author_city?: string | null
           author_email?: string | null
@@ -145,6 +147,7 @@ export type Database = {
           reason: string | null
           request_fingerprint: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -180,6 +183,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -216,6 +220,7 @@ export type Database = {
           source_path: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age: number
           city: string
@@ -257,6 +262,7 @@ export type Database = {
           source_path: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           city: string
@@ -290,6 +296,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -312,6 +319,7 @@ export type Database = {
           expires_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           browser_token: string
           created_at?: string
