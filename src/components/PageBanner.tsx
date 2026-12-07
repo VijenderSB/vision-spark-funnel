@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import legalBanner from "@/assets/banner-legal.jpg";
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 
 type PageBannerProps = {
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
   children: ReactNode;
   maxWidth?: string;
 };
@@ -11,8 +12,7 @@ type PageBannerProps = {
 export function PageBanner({ image, alt, children, maxWidth = "max-w-6xl" }: PageBannerProps) {
   return (
     <section className="relative isolate min-h-[360px] overflow-hidden border-b border-border bg-primary sm:min-h-[430px]">
-      <img src={image} alt={alt} width={1600} height={686} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+      <BannerBackdrop {...(image ? { image } : {})} {...(alt ? { alt } : {})} width={1600} height={686} />
       <div className={`relative mx-auto flex min-h-[360px] ${maxWidth} items-end px-4 py-12 sm:min-h-[430px] sm:px-6 sm:py-16`}>
         <div className="w-full">
         {children}

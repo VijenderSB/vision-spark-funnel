@@ -1,3 +1,4 @@
+import { PageBanner } from "@/components/PageBanner";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { ForumNavigation } from "@/components/ForumNavigation";
@@ -12,14 +13,16 @@ export const Route = createFileRoute("/forum/patient-stories")({
 
 function PatientStoriesPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main>
+      <PageBanner maxWidth="max-w-5xl">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase text-accent-on-dark"><BookOpen className="h-4 w-4" />Published accounts</p>
+        <h1 className="mt-3 text-3xl font-bold text-primary-foreground sm:text-4xl">Cataract patient experiences</h1>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-primary-foreground/85">Real, publicly published accounts summarised for education. These people have not posted to CataractRx. The summaries are not testimonials, endorsements or evidence of a typical result; one community account is self-reported and unverified.</p>
+        <p className="mt-3 text-xs text-primary-foreground/85">Sources checked {forumEducationReviewedAt}. Original wording and images remain with their publishers.</p>
+      </PageBanner>
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <ForumNavigation />
-      <header className="py-8">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase text-primary"><BookOpen className="h-4 w-4" />Published accounts</p>
-        <h1 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">Cataract patient experiences</h1>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Real, publicly published accounts summarised for education. These people have not posted to CataractRx. The summaries are not testimonials, endorsements or evidence of a typical result; one community account is self-reported and unverified.</p>
-        <p className="mt-3 text-xs text-muted-foreground">Sources checked {forumEducationReviewedAt}. Original wording and images remain with their publishers.</p>
-      </header>
+
       <div className="grid gap-6">
         {patientExperiences.map((story) => (
           <article key={story.id} className="rounded-lg border border-border bg-card p-5 sm:p-7">
@@ -39,6 +42,7 @@ function PatientStoriesPage() {
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Age, other eye conditions and visual needs can change the treatment discussion. Use these accounts to prepare questions, not to select a procedure or lens.</p>
         <Button asChild variant="outline" className="mt-4"><Link to="/forum/faqs">Explore cataract FAQs</Link></Button>
       </section>
+      </div>
     </main>
   );
 }

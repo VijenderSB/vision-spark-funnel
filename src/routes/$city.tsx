@@ -1,3 +1,4 @@
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import {
@@ -89,8 +90,7 @@ function CityPage() {
     <main className="min-h-screen bg-background">
       {/* Hero */}
       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <img src={bannerAsset.url} alt={`Cataract surgery in ${city.name}`} className="absolute inset-0 h-full w-full object-cover" width={1344} height={512} />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+        <BannerBackdrop image={bannerAsset.url} alt="Cataract care topic illustration" width={1344} height={512} />
         <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-14 sm:px-6 sm:py-16">
           <Link
             to="/"

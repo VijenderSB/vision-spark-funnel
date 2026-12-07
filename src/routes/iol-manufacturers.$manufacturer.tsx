@@ -1,3 +1,4 @@
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Factory, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -42,8 +43,7 @@ function ManufacturerPage() {
   return (
     <main className="min-h-screen bg-background">
        <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary">
-        <img src={bannerImage} alt="Intraocular lens research and manufacturing" width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
+        <BannerBackdrop image={bannerImage} alt="Intraocular lens research and manufacturing" width={1600} height={704} />
          <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/lens-options" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> All lens options</Link>
           <div className="mt-7 flex items-start gap-4">

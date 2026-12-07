@@ -1,3 +1,4 @@
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MessageSquareText, MessageCircle, ArrowRight } from "lucide-react";
@@ -28,8 +29,9 @@ function ForumIndex() {
 
   return (
     <main>
-      <section className="bg-primary py-14 text-primary-foreground sm:py-20">
-      <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 sm:px-6">
+      <section className="relative isolate overflow-hidden bg-primary py-14 text-primary-foreground sm:py-20">
+      <BannerBackdrop />
+      <div className="relative mx-auto flex max-w-5xl items-center gap-4 px-4 sm:px-6">
         <div className="flex h-12 w-12 items-center justify-center bg-primary-foreground/10 text-accent-on-dark"><MessageSquareText className="h-6 w-6" /></div>
         <div>
           <p className="text-xs font-bold uppercase text-accent-on-dark">Patient community</p>

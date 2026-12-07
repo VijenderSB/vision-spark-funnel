@@ -1,3 +1,4 @@
+import { PageBanner } from "@/components/PageBanner";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { ForumNavigation } from "@/components/ForumNavigation";
@@ -14,14 +15,16 @@ export const Route = createFileRoute("/forum/faqs")({
 function ForumFaqPage() {
   const categories = [...new Set(forumFaqs.map((faq) => faq.category))];
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <main>
+      <PageBanner maxWidth="max-w-5xl">
+        <p className="text-xs font-bold uppercase text-accent-on-dark">Patient questions</p>
+        <h1 className="mt-3 text-3xl font-bold text-primary-foreground sm:text-4xl">Cataract FAQs</h1>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-primary-foreground/85">Questions about surgery, lenses, bills and recovery. These answers support a discussion with your treating team; they cannot determine diagnosis, eligibility, insurance approval or treatment suitability.</p>
+        <p className="mt-3 text-xs text-primary-foreground/85">Sources checked {forumEducationReviewedAt}. Clinical references from outside India are not evidence of Indian charges or insurance terms.</p>
+      </PageBanner>
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <ForumNavigation />
-      <header className="py-8">
-        <p className="text-xs font-bold uppercase text-primary">Patient questions</p>
-        <h1 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">Cataract FAQs</h1>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Questions about surgery, lenses, bills and recovery. These answers support a discussion with your treating team; they cannot determine diagnosis, eligibility, insurance approval or treatment suitability.</p>
-        <p className="mt-3 text-xs text-muted-foreground">Sources checked {forumEducationReviewedAt}. Clinical references from outside India are not evidence of Indian charges or insurance terms.</p>
-      </header>
+
       <aside className="border-l-4 border-destructive bg-muted p-5">
         <p className="text-sm font-semibold text-foreground">Sudden vision loss or severe eye pain?</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Seek urgent eye care. Do not wait for a forum answer or callback, especially after surgery.</p>
@@ -48,6 +51,7 @@ function ForumFaqPage() {
         <p className="mt-2 text-sm text-muted-foreground">Visitor questions remain private until email verification and editorial approval. Please omit identifying records and contact details from the message.</p>
         <Button asChild variant="outline" className="mt-4"><Link to="/forum">Visit discussions</Link></Button>
       </section>
+      </div>
     </main>
   );
 }

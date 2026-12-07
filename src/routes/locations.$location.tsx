@@ -1,3 +1,4 @@
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { EYE_CENTRES_ENABLED } from "@/lib/site-features";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Building2, CheckCircle2, MapPin, Phone } from "lucide-react";
@@ -93,8 +94,7 @@ function MicroLocationPage() {
   return (
     <main className="min-h-screen bg-background">
       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <img src={bannerAsset.url} alt={`Cataract care near ${location.name}`} className="absolute inset-0 h-full w-full object-cover" width={1344} height={512} />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/25" />
+        <BannerBackdrop image={bannerAsset.url} alt="Cataract care topic illustration" width={1344} height={512} />
         <div className="relative mx-auto flex min-h-[430px] max-w-6xl items-end px-4 py-14 sm:px-6 sm:py-16">
           <div>
             <Link to="/$city" params={{ city: "delhi" }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">

@@ -1,3 +1,4 @@
+import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, Focus, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,8 +41,7 @@ function BrandPage() {
   return (
     <main className="min-h-screen bg-background">
        <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary">
-        <img src={bannerImage} alt={`${brand.type} intraocular lens illustration`} width={1600} height={704} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/10" />
+        <BannerBackdrop image={bannerImage} alt={`${brand.type} intraocular lens illustration`} width={1600} height={704} />
          <div className="relative mx-auto flex min-h-[430px] max-w-5xl flex-col justify-end px-4 py-12 sm:px-6 sm:py-16">
           <Link to="/iol-manufacturers/$manufacturer" params={{ manufacturer: manufacturer.slug }} className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4" /> {manufacturer.name} lenses</Link>
            <div className="mt-7 flex items-start gap-4"><div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-foreground/10 text-primary-foreground"><Eye className="h-7 w-7" /></div><div><p className="text-sm font-medium uppercase text-accent-on-dark">{manufacturer.name} · {brand.type}</p><h1 className="mt-1 text-3xl font-bold text-primary-foreground sm:text-5xl">{brand.name} IOL</h1><p className="mt-4 max-w-3xl text-lg text-primary-foreground/80">Material, optical features and intended optical functions of the {brand.name} intraocular lens.</p><IolPriceEnquiry iolContext={`${brand.name} by ${manufacturer.name}`} size="lg" banner className="mt-6" /></div></div>

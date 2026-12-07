@@ -1,5 +1,8 @@
 # Redesign roadmap
 
+## Inner-page banners
+- [x] Add the supplied illustration to missing inner-page banners, preserve assigned photos, lighten overlays and verify desktop/mobile rendering.
+
 ## Forum education
 - [x] Store all ten existing FAQs with answers, source links and caveats as separate editorial database records; preserve visitor verification and moderation safeguards.
 - [x] Add three source-linked patient experience summaries (including one explicitly unverified community account) and ten medically cautious cataract FAQs, separate from visitor posts.
