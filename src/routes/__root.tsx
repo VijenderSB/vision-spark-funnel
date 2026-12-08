@@ -127,12 +127,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 const GOOGLE_TAG_ID = "G-SYC7NFLPR6";
 
 function RootShell({ children }: { children: ReactNode }) {
+  const nonce = useRouter().options.ssr?.nonce;
   return (
     <html lang="en">
       <head>
         {/* Google tag (G-SYC7NFLPR6) — first in <head> as Google instructs. */}
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
+        <script async nonce={nonce} src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
           }}

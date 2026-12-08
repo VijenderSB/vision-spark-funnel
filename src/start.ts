@@ -2,36 +2,32 @@ import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { buildCsp } from "@/lib/security/csp";
 
 const securityHeaders: Record<string, string> = {
-  "Content-Security-Policy": [
-    "default-src 'self'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
-    "object-src 'none'",
-    // Google tag (Analytics): script + measurement endpoints, per Google's CSP guidance.
-    "script-src 'self' 'unsafe-inline' https://*.googletagmanager.com",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
-    "font-src 'self' data:",
-    "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net",
-    "upgrade-insecure-requests",
-  ].join("; "),
   "Cross-Origin-Opener-Policy": "same-origin",
   "Cross-Origin-Resource-Policy": "same-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Origin-Agent-Cluster": "?1",
+  "Permissions-Policy":
+    "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
+  "X-Permitted-Cross-Domain-Policies": "none",
+  "X-DNS-Prefetch-Control": "off",
 };
 
 const securityMiddleware = createMiddleware().server(async ({ next }) => {
   const result = await next();
+  const headers = result.response.headers;
   for (const [name, value] of Object.entries(securityHeaders)) {
-    result.response.headers.set(name, value);
+    headers.set(name, value);
   }
+  // Pages already carry a nonce-based policy (set in router.tsx); everything else gets the
+  // strict policy without inline scripts.
+  if (!headers.has("Content-Security-Policy")) headers.set("Content-Security-Policy", buildCsp());
+  headers.delete("X-Powered-By");
   return result;
 });
 

@@ -1,4 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
+import { FORUM_ENABLED } from "@/lib/site-features";
+
+// While the forum is switched off, its write actions refuse to run (they stay callable by URL otherwise).
+function assertForumOpen() {
+  if (!FORUM_ENABLED) throw new Error("The patient forum is not available.");
+}
 import { z } from "zod";
 import { canPublishForumPost, forumConsentSchema } from "./forum-publication";
 import { createClient } from "@supabase/supabase-js";
@@ -25,8 +31,8 @@ export type ForumPostInput = z.input<typeof forumPostSchema>;
 async function getFingerprint() {
   const { getRequest } = await import("@tanstack/react-start/server");
   const request = getRequest();
-  const fwd = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = fwd || request.headers.get("cf-connecting-ip") || "unknown";
+  const { clientIp } = await import("@/lib/security/client-ip");
+  const ip = clientIp(request.headers);
   const ua = request.headers.get("user-agent")?.slice(0, 200) || "unknown";
   const bytes = new TextEncoder().encode(`${ip}|${ua}`);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
@@ -36,6 +42,7 @@ async function getFingerprint() {
 export const submitForumPost = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => forumPostSchema.parse(input))
   .handler(async ({ data }) => {
+    assertForumOpen();
     const elapsed = Date.now() - data.startedAt;
     if (elapsed < 1500 || elapsed > 86_400_000) throw new Error("Please reopen the form and try again.");
 
@@ -111,6 +118,7 @@ const otpVerifySchema = z.object({
 export const verifyForumPostByOtp = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => otpVerifySchema.parse(input))
   .handler(async () => {
+    assertForumOpen();
     throw new Error("Email verification is unavailable until delivery is configured. Your post remains private.");
   });
 
@@ -119,6 +127,7 @@ const tokenVerifySchema = z.object({ token: z.string().min(8).max(80) });
 export const verifyForumPostByToken = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => tokenVerifySchema.parse(input))
   .handler(async () => {
+    assertForumOpen();
     return { success: false as const, alreadyVerified: false, message: "Email verification is unavailable until delivery is configured. Your post remains private." };
   });
 
@@ -177,6 +186,7 @@ const reportSchema = z.object({ postId: z.string().uuid(), reason: z.string().tr
 export const reportForumPost = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => reportSchema.parse(input))
   .handler(async ({ data }) => {
+    assertForumOpen();
     const fp = await getFingerprint();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const insert = await supabaseAdmin.from("forum_reports").insert({ post_id: data.postId, request_fingerprint: fp, reason: data.reason ?? null });

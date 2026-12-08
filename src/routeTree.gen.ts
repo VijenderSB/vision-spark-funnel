@@ -37,6 +37,7 @@ import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/abo
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
 import { Route as AboutCataractSymptomsRouteImport } from './routes/about-cataract.symptoms'
 import { Route as AboutCataractTreatmentRouteImport } from './routes/about-cataract.treatment'
+import { Route as ApiIpCheckRouteImport } from './routes/api.ip-check'
 import { Route as CentresSlugRouteImport } from './routes/centres.$slug'
 import { Route as FlacsCompaniesCompanyRouteImport } from './routes/flacs-companies.$company'
 import { Route as FlacsSystemsIndexRouteImport } from './routes/flacs-systems.index'
@@ -193,6 +194,11 @@ const AboutCataractTreatmentRoute = AboutCataractTreatmentRouteImport.update({
   path: '/treatment',
   getParentRoute: () => AboutCataractRoute,
 } as any)
+const ApiIpCheckRoute = ApiIpCheckRouteImport.update({
+  id: '/api/ip-check',
+  path: '/api/ip-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CentresSlugRoute = CentresSlugRouteImport.update({
   id: '/centres/$slug',
   path: '/centres/$slug',
@@ -288,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
+  '/api/ip-check': typeof ApiIpCheckRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
+  '/api/ip-check': typeof ApiIpCheckRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
   '/about-cataract/treatment': typeof AboutCataractTreatmentRoute
+  '/api/ip-check': typeof ApiIpCheckRoute
   '/centres/$slug': typeof CentresSlugRoute
   '/flacs-companies/$company': typeof FlacsCompaniesCompanyRoute
   '/flacs-systems/$system': typeof FlacsSystemsSystemRoute
@@ -415,6 +424,7 @@ export interface FileRouteTypes {
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
+    | '/api/ip-check'
     | '/centres/$slug'
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
+    | '/api/ip-check'
     | '/centres/$slug'
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
@@ -497,6 +508,7 @@ export interface FileRouteTypes {
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
     | '/about-cataract/treatment'
+    | '/api/ip-check'
     | '/centres/$slug'
     | '/flacs-companies/$company'
     | '/flacs-systems/$system'
@@ -537,6 +549,7 @@ export interface RootRouteChildren {
   WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   WhatIsCataractRoute: typeof WhatIsCataractRoute
   CityLocationRoute: typeof CityLocationRoute
+  ApiIpCheckRoute: typeof ApiIpCheckRoute
   CentresSlugRoute: typeof CentresSlugRoute
   FlacsCompaniesCompanyRoute: typeof FlacsCompaniesCompanyRoute
   FlacsTechnologiesTechnologyRoute: typeof FlacsTechnologiesTechnologyRoute
@@ -742,6 +755,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutCataractTreatmentRouteImport
       parentRoute: typeof AboutCataractRoute
     }
+    '/api/ip-check': {
+      id: '/api/ip-check'
+      path: '/api/ip-check'
+      fullPath: '/api/ip-check'
+      preLoaderRoute: typeof ApiIpCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/centres/$slug': {
       id: '/centres/$slug'
       path: '/centres/$slug'
@@ -924,6 +944,7 @@ const rootRouteChildren: RootRouteChildren = {
     WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute,
   WhatIsCataractRoute: WhatIsCataractRoute,
   CityLocationRoute: CityLocationRoute,
+  ApiIpCheckRoute: ApiIpCheckRoute,
   CentresSlugRoute: CentresSlugRoute,
   FlacsCompaniesCompanyRoute: FlacsCompaniesCompanyRoute,
   FlacsTechnologiesTechnologyRoute: FlacsTechnologiesTechnologyRoute,
