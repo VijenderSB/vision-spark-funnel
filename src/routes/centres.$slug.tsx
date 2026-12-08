@@ -1,6 +1,6 @@
 import { BannerBackdrop } from "@/components/BannerBackdrop";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import bannerAsset from "@/assets/centre-banner.png.asset.json";
+import bannerAsset from "@/assets/centre-banner.png";
 
 import {
   ArrowLeft,
@@ -32,8 +32,8 @@ export const Route = createFileRoute("/centres/$slug")({
         { name: "twitter:card", content: "summary" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
-        { property: "og:image", content: bannerAsset.url },
-        { name: "twitter:image", content: bannerAsset.url },
+        { property: "og:image", content: bannerAsset },
+        { name: "twitter:image", content: bannerAsset },
       ],
       links: c ? [{ rel: "canonical", href: url }] : [],
       scripts: c ? [{
@@ -84,7 +84,7 @@ function CentrePage() {
     <main className="min-h-screen bg-background">
       {/* Hero */}
       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <BannerBackdrop image={bannerAsset.url} alt="Eye-care topic illustration, not a verified photograph of this centre" width={1344} height={512} />
+        <BannerBackdrop image={bannerAsset} alt="Eye-care topic illustration, not a verified photograph of this centre" width={1344} height={512} />
         <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-14 sm:px-6 sm:py-16">
           <Link
             to="/"

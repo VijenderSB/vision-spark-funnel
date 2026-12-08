@@ -1,10 +1,10 @@
-import lensxImage from "@/assets/flacs/lensx.webp.asset.json";
-import catalysImage from "@/assets/flacs/catalys.webp.asset.json";
-import z8Image from "@/assets/flacs/femto-ldv-z8.webp.asset.json";
-import z8NeoImage from "@/assets/flacs/femto-z8-neo.webp.asset.json";
-import victusImage from "@/assets/flacs/victus.webp.asset.json";
-import lensarImage from "@/assets/flacs/lensar-laser-system.webp.asset.json";
-import allyImage from "@/assets/flacs/ally.webp.asset.json";
+import lensxImage from "@/assets/flacs/lensx.webp";
+import catalysImage from "@/assets/flacs/catalys.webp";
+import z8Image from "@/assets/flacs/femto-ldv-z8.webp";
+import z8NeoImage from "@/assets/flacs/femto-z8-neo.webp";
+import victusImage from "@/assets/flacs/victus.webp";
+import lensarImage from "@/assets/flacs/lensar-laser-system.webp";
+import allyImage from "@/assets/flacs/ally.webp";
 
 export type FlacsSource = { label: string; url: string };
 export type FlacsSystemImage = { url: string; alt: string; source: FlacsSource };
@@ -44,7 +44,7 @@ export const flacsTechnologies: FlacsTechnology[] = [
 export const flacsSystems: FlacsSystem[] = [
   {
     slug: "lensx", name: "LenSx", company: "alcon", generation: "Documented platform; OnAxis features vary by configuration",
-    image: { url: lensxImage.url, alt: "Alcon LenSx femtosecond laser console with surgical planning screens and patient interface", source: { label: "Alcon clinical science compendium", url: "https://us.alconscience.com/sites/g/files/rbvwei1736/files/pdf/LenSx-Laser_p-US-LSX-2000012.pdf" } },
+    image: { url: lensxImage, alt: "Alcon LenSx femtosecond laser console with surgical planning screens and patient interface", source: { label: "Alcon clinical science compendium", url: "https://us.alconscience.com/sites/g/files/rbvwei1736/files/pdf/LenSx-Laser_p-US-LSX-2000012.pdf" } },
     summary: "Alcon's LenSx uses OCT-guided planning for selected cataract steps and a SoftFit patient interface. OnAxis-equipped configurations add capsular toric reference marking.",
     technologies: ["oct-guided", "multipurpose"], imaging: "OCT-guided anatomical planning", docking: "SoftFit interface with hydrogel insert", energy: "Femtosecond pulses; treatment settings are model-specific",
     steps: "Capsulotomy, lens fragmentation, corneal / arcuate incisions", workflow: "Console-based workflow; planning connectivity depends on configuration", astigmatism: "OnAxis capsular toric marks and LaserArcs planning where enabled",
@@ -55,7 +55,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "catalys", name: "CATALYS Precision Laser System", company: "johnson-johnson-vision", generation: "Documented CATALYS platform; software version must be confirmed",
-    image: { url: catalysImage.url, alt: "Johnson & Johnson Vision CATALYS Precision Laser System console, without patient bed", source: flacsCompanies[1].sources[0] },
+    image: { url: catalysImage, alt: "Johnson & Johnson Vision CATALYS Precision Laser System console, without patient bed", source: flacsCompanies[1].sources[0] },
     summary: "CATALYS combines three-dimensional OCT imaging with Liquid Optics docking for surgeon-reviewed laser treatment of the cornea and natural lens.",
     technologies: ["oct-guided", "liquid-interface"], imaging: "3D OCT with anatomical surface mapping", docking: "Liquid Optics interface", energy: "Femtosecond pulses; settings depend on treatment",
     steps: "Capsulotomy, lens fragmentation, corneal / arcuate incisions", workflow: "Console and patient-bed workflow; centre layout varies", astigmatism: "Planned corneal arc incisions; confirm installed software functions",
@@ -66,7 +66,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "femto-ldv-z8", name: "FEMTO LDV Z8", company: "ziemer", generation: "Earlier Z8 generation; manufacturer page remains available",
-    image: { url: z8Image.url, alt: "Ziemer FEMTO LDV Z8 mobile laser platform with monitor and articulated handpiece", source: flacsCompanies[2].sources[1] },
+    image: { url: z8Image, alt: "Ziemer FEMTO LDV Z8 mobile laser platform with monitor and articulated handpiece", source: flacsCompanies[2].sources[1] },
     summary: "FEMTO LDV Z8 is Ziemer's mobile, low-energy femtosecond platform with intra-operative OCT and configurable cataract, refractive and therapeutic applications.",
     technologies: ["oct-guided", "low-energy", "liquid-interface", "multipurpose"], imaging: "Intra-operative OCT with surface mapping", docking: "Liquid cataract interface and mobile handpiece", energy: "Low-energy concept; high repetition and overlapping spots",
     steps: "Capsulotomy, lens fragmentation, corneal incisions with cataract module", workflow: "Mobile platform; laser can be brought to the operating table", astigmatism: "Corneal incision planning depends on cataract configuration",
@@ -77,7 +77,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "femto-z8-neo", name: "FEMTO Z8 NEO", company: "ziemer", generation: "Newer Z8 NEO generation",
-    image: { url: z8NeoImage.url, alt: "Ziemer FEMTO Z8 NEO mobile femtosecond laser platform", source: flacsCompanies[2].sources[0] },
+    image: { url: z8NeoImage, alt: "Ziemer FEMTO Z8 NEO mobile femtosecond laser platform", source: flacsCompanies[2].sources[0] },
     summary: "FEMTO Z8 NEO develops Ziemer's mobile low-energy platform with updated OCT, TopView imaging and a slim handpiece. Its cataract configuration is distinct from separate refractive modules.",
     technologies: ["oct-guided", "low-energy", "liquid-interface", "multipurpose"], imaging: "Updated intra-operative OCT and TopView imaging", docking: "SLIM handpiece / interface; cataract liquid configuration", energy: "Nanojoule-range pulses with high repetition",
     steps: "Capsulotomy, lens fragmentation, corneal incisions with cataract module", workflow: "Mobile operating-room platform with slim handpiece", astigmatism: "Model and application-specific corneal planning",
@@ -88,7 +88,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "victus", name: "VICTUS", company: "bausch-lomb-technolas", generation: "Third-generation / 3.3 documentation; verify installed version",
-    image: { url: victusImage.url, alt: "Bausch + Lomb Technolas VICTUS femtosecond laser workstation with patient bed and monitors", source: { label: "Bausch + Lomb Surgical Europe", url: "https://bauschsurgical.eu/products/cataract/victus-femtosecond-laser-platform/" } },
+    image: { url: victusImage, alt: "Bausch + Lomb Technolas VICTUS femtosecond laser workstation with patient bed and monitors", source: { label: "Bausch + Lomb Surgical Europe", url: "https://bauschsurgical.eu/products/cataract/victus-femtosecond-laser-platform/" } },
     summary: "VICTUS is a Technolas / Bausch + Lomb multipurpose femtosecond workstation with swept-source OCT and a curved patient interface.",
     technologies: ["oct-guided", "multipurpose"], imaging: "Swept-source OCT", docking: "Curved patient interface with pressure monitoring", energy: "Femtosecond pulses with procedure-specific settings",
     steps: "Capsulotomy, lens fragmentation and corneal / arcuate cuts per indications", workflow: "Multipurpose workstation for cataract and corneal applications", astigmatism: "Arcuate incision planning where indicated and enabled",
@@ -99,7 +99,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "lensar-laser-system", name: "LENSAR Laser System", company: "lensar", generation: "Earlier-generation LENSAR / Streamline platform",
-    image: { url: lensarImage.url, alt: "Original LENSAR Laser System console with imaging screens and patient interface arm", source: { label: "LENSAR original system", url: "https://lls.lensar.com/" } },
+    image: { url: lensarImage, alt: "Original LENSAR Laser System console with imaging screens and patient interface arm", source: { label: "LENSAR original system", url: "https://lls.lensar.com/" } },
     summary: "The original LENSAR platform uses Augmented Reality three-dimensional eye reconstruction and Streamline planning features. It is distinguished here from the newer ALLY platform.",
     technologies: ["three-dimensional-reconstruction"], imaging: "Scheimpflug-based Augmented Reality 3D reconstruction", docking: "Non-applanating patient-interface design", energy: "Femtosecond laser; density-informed fragmentation planning",
     steps: "Capsulotomy, lens fragmentation and corneal / arcuate incisions", workflow: "Earlier-generation laser station; Streamline functions vary", astigmatism: "IntelliAxis / Streamline functions depend on software version",
@@ -110,7 +110,7 @@ export const flacsSystems: FlacsSystem[] = [
   },
   {
     slug: "ally", name: "ALLY Adaptive Cataract Treatment System", company: "lensar", generation: "Newer ALLY generation; FDA clearance documented in 2022",
-    image: { url: allyImage.url, alt: "LENSAR ALLY Adaptive Cataract Treatment System with monitors, interface arm and foot control", source: { label: "LENSAR ALLY manufacturer archive", url: "https://lls.lensar.com/technology/ally-adaptive-cataract-treatment-system" } },
+    image: { url: allyImage, alt: "LENSAR ALLY Adaptive Cataract Treatment System with monitors, interface arm and foot control", source: { label: "LENSAR ALLY manufacturer archive", url: "https://lls.lensar.com/technology/ally-adaptive-cataract-treatment-system" } },
     summary: "LENSAR's ALLY combines three-dimensional reconstruction with adaptive cataract planning in an operating-room-oriented design. The surgeon remains responsible for every treatment decision.",
     technologies: ["three-dimensional-reconstruction"], imaging: "3D reconstruction with adaptive cataract-density planning", docking: "Device-specific non-applanating patient interface", energy: "Femtosecond laser with tissue-specific fragmentation planning",
     steps: "Capsulotomy, lens fragmentation and corneal / arcuate incisions", workflow: "Compact platform designed for a sterile single-room workflow", astigmatism: "IntelliAxis reference marking and diagnostic-data planning where enabled",

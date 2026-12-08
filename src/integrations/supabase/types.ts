@@ -252,40 +252,67 @@ export type Database = {
       lead_enquiries: {
         Row: {
           age: number | null
-          city: string
+          age_group: string | null
+          cataract_status: string | null
+          city: string | null
+          contact_consent: boolean | null
+          contact_consent_at: string | null
           created_at: string
           id: string
+          insurer_panel: string | null
+          mediclaim_status: string | null
           message: string | null
           mobile: string
-          name: string
+          name: string | null
           request_fingerprint: string
+          source: string
           source_path: string
           topic: string
+          update_token_hash: string | null
+          updated_at: string | null
         }
         ComputedFields: never
         Insert: {
           age?: number | null
-          city: string
+          age_group?: string | null
+          cataract_status?: string | null
+          city?: string | null
+          contact_consent?: boolean | null
+          contact_consent_at?: string | null
           created_at?: string
           id?: string
+          insurer_panel?: string | null
+          mediclaim_status?: string | null
           message?: string | null
           mobile: string
-          name: string
+          name?: string | null
           request_fingerprint: string
+          source?: string
           source_path: string
           topic: string
+          update_token_hash?: string | null
+          updated_at?: string | null
         }
         Update: {
           age?: number | null
-          city?: string
+          age_group?: string | null
+          cataract_status?: string | null
+          city?: string | null
+          contact_consent?: boolean | null
+          contact_consent_at?: string | null
           created_at?: string
           id?: string
+          insurer_panel?: string | null
+          mediclaim_status?: string | null
           message?: string | null
           mobile?: string
-          name?: string
+          name?: string | null
           request_fingerprint?: string
+          source?: string
           source_path?: string
           topic?: string
+          update_token_hash?: string | null
+          updated_at?: string | null
         }
         Relationships: []
       }

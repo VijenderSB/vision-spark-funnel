@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { ADMIN_ENABLED } from "@/lib/site-features";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,9 @@ import { Loader2, Shield } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
+  beforeLoad: () => {
+    if (!ADMIN_ENABLED) throw redirect({ to: "/", statusCode: 302 });
+  },
   head: () => ({ ...pageMeta("Moderator Sign In | CataractRx", "Sign in to review cataract educational discussion submissions.", "/auth"), meta: [...pageMeta("Moderator Sign In | CataractRx", "Sign in to review cataract educational discussion submissions.", "/auth").meta, { name: "robots", content: "noindex" }] }),
   component: AuthPage,
 });

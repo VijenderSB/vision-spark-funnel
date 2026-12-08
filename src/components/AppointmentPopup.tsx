@@ -28,6 +28,8 @@ export function AppointmentPopup() {
 
     let shown = false;
     const show = () => {
+      // Don't interrupt a visitor who is chatting with Aditi.
+      if (document.querySelector('[data-aditi-open="true"]')) return;
       if (!shown) {
         shown = true;
         setOpen(true);

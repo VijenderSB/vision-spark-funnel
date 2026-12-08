@@ -1,4 +1,5 @@
 import { BannerBackdrop } from "@/components/BannerBackdrop";
+import { getCityLocalities, localityPath } from "@/lib/micro-locations";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import {
@@ -12,7 +13,7 @@ import {
   CircleHelp,
   IndianRupee,
 } from "lucide-react";
-import bannerAsset from "@/assets/centre-banner.png.asset.json";
+import bannerAsset from "@/assets/centre-banner.png";
 import { Button } from "@/components/ui/button";
 import { LeadEnquiryForm } from "@/components/LeadEnquiryForm";
 import { cities, getCityCentres, type City } from "@/lib/cities";
@@ -40,8 +41,8 @@ export const Route = createFileRoute("/$city")({
         { name: "twitter:card", content: "summary" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc.slice(0, 160) },
-        { property: "og:image", content: bannerAsset.url },
-        { name: "twitter:image", content: bannerAsset.url },
+        { property: "og:image", content: bannerAsset },
+        { name: "twitter:image", content: bannerAsset },
       ],
       links: c ? [{ rel: "canonical", href: url }] : [],
       scripts: c ? [{
@@ -90,7 +91,7 @@ function CityPage() {
     <main className="min-h-screen bg-background">
       {/* Hero */}
       <section className="relative isolate min-h-[430px] overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <BannerBackdrop image={bannerAsset.url} alt="Cataract care topic illustration" width={1344} height={512} />
+        <BannerBackdrop image={bannerAsset} alt="Cataract care topic illustration" width={1344} height={512} />
         <div className="relative mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-14 sm:px-6 sm:py-16">
           <Link
             to="/"
@@ -112,6 +113,9 @@ function CityPage() {
           </div>
         </div>
       </section>
+
+      {/* Localities in this city (Delhi today) */}
+      <CityLocalities citySlug={city.slug} cityName={city.name} />
 
       {/* Body */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -285,3 +289,32 @@ function NationalCityGuide({ city }: { city: City }) {
   );
 }
 
+
+function CityLocalities({ citySlug, cityName }: { citySlug: string; cityName: string }) {
+  const groups = getCityLocalities(citySlug);
+  if (groups.length === 0) return null;
+  const total = groups.reduce((count, group) => count + group.locations.length, 0);
+  return (
+    <section className="border-b border-border bg-muted/30" aria-labelledby="city-localities">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <p className="text-sm font-medium uppercase tracking-wide text-primary">Local areas</p>
+        <h2 id="city-localities" className="mt-2 text-2xl font-semibold text-foreground">Cataract care guides for {total} areas of {cityName}</h2>
+        <p className="mt-2 max-w-3xl text-muted-foreground">Choose your area for local questions on cataract assessment, lens choices, insurance and government-scheme checks.</p>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group) => (
+            <div key={group.zone}>
+              <h3 className="border-b border-border pb-2 text-sm font-bold uppercase tracking-wide text-foreground">{group.zone}</h3>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+                {group.locations.map((location) => (
+                  <li key={location.slug}>
+                    <Link to={localityPath(location)} className="text-sm text-muted-foreground hover:text-primary hover:underline">{location.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

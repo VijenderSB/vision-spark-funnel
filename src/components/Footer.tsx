@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import footerLogoAsset from "@/assets/cataractrx-logo-dark.png.asset.json";
+import footerLogoAsset from "@/assets/cataractrx-logo-dark.png";
 import { Mail, MapPin, MessageSquareText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
-import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED } from "@/lib/site-features";
+import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED, FORUM_ENABLED } from "@/lib/site-features";
 import { forumLinks } from "@/components/ForumNavigation";
 
 
@@ -16,7 +16,7 @@ const learning = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-foreground text-background">
-      <div className="border-b border-background/15">
+      {FORUM_ENABLED && <div className="border-b border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-bold uppercase text-accent-on-dark">Have a cataract question?</p>
@@ -24,11 +24,11 @@ export function Footer() {
           </div>
           <Button asChild variant="secondary" size="lg"><Link to="/forum"><MessageSquareText className="h-5 w-5" />Visit patient forum</Link></Button>
         </div>
-      </div>
+      </div>}
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center" aria-label="CataractRx home">
-            <img src={footerLogoAsset.url} alt="CataractRx — upgrade to premium cataract lens" className="h-[64px] w-auto" />
+            <img src={footerLogoAsset} alt="CataractRx — upgrade to premium cataract lens" className="h-[64px] w-auto" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-7 text-background/70">Clear, practical information about cataract symptoms, surgery, intraocular lenses, insurance and local care options in India.</p>
           <div className="mt-5 space-y-2 text-sm text-background/70">
@@ -38,7 +38,7 @@ export function Footer() {
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
         <FooterColumn title={FIND_CARE_ENABLED ? "Find care" : "Cities"} links={[...(FIND_CARE_ENABLED ? [{ label: "Eye hospitals & surgeons", to: "/find-care" }] : []), ...(EYE_CENTRES_ENABLED ? Object.values(centres).slice(0, 3) : []).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...(EYE_CENTRES_ENABLED ? regionalCityList.slice(0, 4) : [...regionalCityList, { name: "All cities", slug: "cataract-surgery-cities" }].slice(0, 7)).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
         <FooterColumn title="Support & policies" links={[
-          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, ...forumLinks.map((item) => ({ ...item, label: item.to === "/forum" ? "Patient forum" : item.label })),
+          { label: "Cashless mediclaim", to: "/cashless-mediclaim" }, { label: "Patient decision guide", to: "/testimonials" }, ...(FORUM_ENABLED ? forumLinks : []).map((item) => ({ ...item, label: item.to === "/forum" ? "Patient forum" : item.label })),
           { label: "Privacy policy", to: "/privacy-policy" }, { label: "Terms of service", to: "/terms-of-service" }, { label: "Medical disclaimer", to: "/disclaimer" },
         ]} />
       </div>

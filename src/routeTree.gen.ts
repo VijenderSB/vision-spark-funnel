@@ -31,6 +31,7 @@ import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as VisionProblemsWithCataractsRouteImport } from './routes/vision-problems-with-cataracts'
 import { Route as WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRouteImport } from './routes/what-causes-cataracts-and-the-different-types-you-should-know'
 import { Route as WhatIsCataractRouteImport } from './routes/what-is-cataract'
+import { Route as CityLocationRouteImport } from './routes/$city_.$location'
 import { Route as AboutCataractIndexRouteImport } from './routes/about-cataract.index'
 import { Route as AboutCataractCausesRiskFactorsRouteImport } from './routes/about-cataract.causes-risk-factors'
 import { Route as AboutCataractDiagnosisRouteImport } from './routes/about-cataract.diagnosis'
@@ -46,7 +47,6 @@ import { Route as ForumFaqsRouteImport } from './routes/forum.faqs'
 import { Route as ForumPatientStoriesRouteImport } from './routes/forum.patient-stories'
 import { Route as IolBrandsBrandRouteImport } from './routes/iol-brands.$brand'
 import { Route as IolManufacturersManufacturerRouteImport } from './routes/iol-manufacturers.$manufacturer'
-import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as AuthenticatedAdminForumRouteImport } from './routes/_authenticated/admin.forum'
 import { Route as ForumScopeTypeScopeSlugRouteImport } from './routes/forum.$scopeType.$scopeSlug'
 import { Route as ForumVerifyTokenRouteImport } from './routes/forum.verify.$token'
@@ -162,6 +162,11 @@ const WhatIsCataractRoute = WhatIsCataractRouteImport.update({
   path: '/what-is-cataract',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CityLocationRoute = CityLocationRouteImport.update({
+  id: '/$city_/$location',
+  path: '/$city/$location',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutCataractIndexRoute = AboutCataractIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -240,11 +245,6 @@ const IolManufacturersManufacturerRoute =
     path: '/iol-manufacturers/$manufacturer',
     getParentRoute: () => rootRouteImport,
   } as any)
-const LocationsLocationRoute = LocationsLocationRouteImport.update({
-  id: '/locations/$location',
-  path: '/locations/$location',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAdminForumRoute = AuthenticatedAdminForumRouteImport.update({
   id: '/admin/forum',
   path: '/admin/forum',
@@ -283,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
   '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   '/what-is-cataract': typeof WhatIsCataractRoute
+  '/$city/$location': typeof CityLocationRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -295,7 +296,6 @@ export interface FileRoutesByFullPath {
   '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
-  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
   '/flacs-systems/': typeof FlacsSystemsIndexRoute
   '/forum/': typeof ForumIndexRoute
@@ -322,6 +322,7 @@ export interface FileRoutesByTo {
   '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
   '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   '/what-is-cataract': typeof WhatIsCataractRoute
+  '/$city/$location': typeof CityLocationRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -334,7 +335,6 @@ export interface FileRoutesByTo {
   '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
-  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract': typeof AboutCataractIndexRoute
   '/flacs-systems': typeof FlacsSystemsIndexRoute
   '/forum': typeof ForumIndexRoute
@@ -366,6 +366,7 @@ export interface FileRoutesById {
   '/vision-problems-with-cataracts': typeof VisionProblemsWithCataractsRoute
   '/what-causes-cataracts-and-the-different-types-you-should-know': typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   '/what-is-cataract': typeof WhatIsCataractRoute
+  '/$city_/$location': typeof CityLocationRoute
   '/about-cataract/causes-risk-factors': typeof AboutCataractCausesRiskFactorsRoute
   '/about-cataract/diagnosis': typeof AboutCataractDiagnosisRoute
   '/about-cataract/symptoms': typeof AboutCataractSymptomsRoute
@@ -378,7 +379,6 @@ export interface FileRoutesById {
   '/forum/patient-stories': typeof ForumPatientStoriesRoute
   '/iol-brands/$brand': typeof IolBrandsBrandRoute
   '/iol-manufacturers/$manufacturer': typeof IolManufacturersManufacturerRoute
-  '/locations/$location': typeof LocationsLocationRoute
   '/about-cataract/': typeof AboutCataractIndexRoute
   '/flacs-systems/': typeof FlacsSystemsIndexRoute
   '/forum/': typeof ForumIndexRoute
@@ -410,6 +410,7 @@ export interface FileRouteTypes {
     | '/vision-problems-with-cataracts'
     | '/what-causes-cataracts-and-the-different-types-you-should-know'
     | '/what-is-cataract'
+    | '/$city/$location'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -422,7 +423,6 @@ export interface FileRouteTypes {
     | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
-    | '/locations/$location'
     | '/about-cataract/'
     | '/flacs-systems/'
     | '/forum/'
@@ -449,6 +449,7 @@ export interface FileRouteTypes {
     | '/vision-problems-with-cataracts'
     | '/what-causes-cataracts-and-the-different-types-you-should-know'
     | '/what-is-cataract'
+    | '/$city/$location'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -461,7 +462,6 @@ export interface FileRouteTypes {
     | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
-    | '/locations/$location'
     | '/about-cataract'
     | '/flacs-systems'
     | '/forum'
@@ -492,6 +492,7 @@ export interface FileRouteTypes {
     | '/vision-problems-with-cataracts'
     | '/what-causes-cataracts-and-the-different-types-you-should-know'
     | '/what-is-cataract'
+    | '/$city_/$location'
     | '/about-cataract/causes-risk-factors'
     | '/about-cataract/diagnosis'
     | '/about-cataract/symptoms'
@@ -504,7 +505,6 @@ export interface FileRouteTypes {
     | '/forum/patient-stories'
     | '/iol-brands/$brand'
     | '/iol-manufacturers/$manufacturer'
-    | '/locations/$location'
     | '/about-cataract/'
     | '/flacs-systems/'
     | '/forum/'
@@ -536,12 +536,12 @@ export interface RootRouteChildren {
   VisionProblemsWithCataractsRoute: typeof VisionProblemsWithCataractsRoute
   WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute: typeof WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute
   WhatIsCataractRoute: typeof WhatIsCataractRoute
+  CityLocationRoute: typeof CityLocationRoute
   CentresSlugRoute: typeof CentresSlugRoute
   FlacsCompaniesCompanyRoute: typeof FlacsCompaniesCompanyRoute
   FlacsTechnologiesTechnologyRoute: typeof FlacsTechnologiesTechnologyRoute
   IolBrandsBrandRoute: typeof IolBrandsBrandRoute
   IolManufacturersManufacturerRoute: typeof IolManufacturersManufacturerRoute
-  LocationsLocationRoute: typeof LocationsLocationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -700,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatIsCataractRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$city_/$location': {
+      id: '/$city_/$location'
+      path: '/$city/$location'
+      fullPath: '/$city/$location'
+      preLoaderRoute: typeof CityLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about-cataract/': {
       id: '/about-cataract/'
       path: '/'
@@ -803,13 +810,6 @@ declare module '@tanstack/react-router' {
       path: '/iol-manufacturers/$manufacturer'
       fullPath: '/iol-manufacturers/$manufacturer'
       preLoaderRoute: typeof IolManufacturersManufacturerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/locations/$location': {
-      id: '/locations/$location'
-      path: '/locations/$location'
-      fullPath: '/locations/$location'
-      preLoaderRoute: typeof LocationsLocationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/forum': {
@@ -923,12 +923,12 @@ const rootRouteChildren: RootRouteChildren = {
   WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute:
     WhatCausesCataractsAndTheDifferentTypesYouShouldKnowRoute,
   WhatIsCataractRoute: WhatIsCataractRoute,
+  CityLocationRoute: CityLocationRoute,
   CentresSlugRoute: CentresSlugRoute,
   FlacsCompaniesCompanyRoute: FlacsCompaniesCompanyRoute,
   FlacsTechnologiesTechnologyRoute: FlacsTechnologiesTechnologyRoute,
   IolBrandsBrandRoute: IolBrandsBrandRoute,
   IolManufacturersManufacturerRoute: IolManufacturersManufacturerRoute,
-  LocationsLocationRoute: LocationsLocationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

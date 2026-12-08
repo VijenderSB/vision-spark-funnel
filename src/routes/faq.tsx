@@ -120,14 +120,11 @@ function FaqPage() {
         <section className="border-l-4 border-primary bg-secondary p-6 sm:p-8">
           <h2 className="text-lg font-semibold text-foreground">Still have a question?</h2>
           <p className="mt-2 leading-7 text-muted-foreground">
-            Browse the patient forum to see what others ask about lenses, prices and hospitals, or read the detailed guides.
+            Read the detailed guides on symptoms, lens choices, surgery methods and insurance, or request a screening callback.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/forum" className="inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
-              Visit the patient forum <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/blog" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-medium text-foreground">
-              Browse all guides
+            <Link to="/blog" className="inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
+              Browse all guides <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

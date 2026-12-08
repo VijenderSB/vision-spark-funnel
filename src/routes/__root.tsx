@@ -8,15 +8,17 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ForumWidget } from "@/components/ForumWidget";
+import { FORUM_ENABLED } from "@/lib/site-features";
 import { SitewideScreeningEnquiry } from "@/components/SitewideScreeningEnquiry";
 import { AppointmentPopup } from "@/components/AppointmentPopup";
+import { AditiChat } from "@/components/aditi/AditiChat";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function NotFoundComponent() {
   return (
@@ -43,9 +45,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error instanceof Error ? error : new Error(String(error)), { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -146,8 +145,10 @@ function RootComponent() {
       <Outlet />
       <SitewideScreeningEnquiry />
       <Footer />
-      <ForumWidget />
+      {FORUM_ENABLED && <ForumWidget />}
       <AppointmentPopup />
+      <WhatsAppButton />
+      <AditiChat />
     </QueryClientProvider>
   );
 }

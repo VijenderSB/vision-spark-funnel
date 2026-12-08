@@ -1,3 +1,6 @@
+import { EYE_CENTRES_ENABLED } from "@/lib/site-features";
+import { localityPath, microLocations } from "@/lib/micro-locations";
+
 const redirects: Record<string, string> = {
   "/about-cataractrx": "/",
   "/contacts": "/",
@@ -88,9 +91,66 @@ const redirects: Record<string, string> = {
   "/understanding-the-procedure-for-cataract-surgery": "/about-cataract/treatment",
   // WordPress system addresses
   "/front-page-layout": "/",
+  // Old WordPress articles from migration/cataractrx-url-map.csv that were not yet mapped
+  "/9328": "/lens-options",
+  "/best-cataract-lens-for-night-vision": "/lens-options",
+  "/best-cataract-surgery-in-gurugram-guide": "/about-cataract/treatment",
+  "/can-both-eyes-be-operated-on-the-same-day-with-flacs": "/lens-options",
+  "/can-i-upgrade-to-an-edof-iol-if-i-had-a-monofocal-iol-previously": "/lens-options",
+  "/cataract-surgery-in-gurugram": "/about-cataract/treatment",
+  "/cataract-surgey-in-ghaziabad": "/about-cataract/treatment",
+  "/common-myths-about-cataracts-busted": "/about-cataract/causes-risk-factors",
+  "/do-you-really-need-a-premium-iol-an-honest-patient-perspective": "/lens-options",
+  "/does-flacs-improve-the-success-of-premium-iols-like-edof": "/lens-options",
+  "/how-cataracts-affect-your-daily-life-a-patients-guide": "/about-cataract/symptoms",
+  "/how-does-cataractrx-help-me-choose-the-right-edof-lens": "/lens-options",
+  "/how-is-edof-different-from-multifocal-lenses": "/lens-options",
+  "/how-is-flacs-different-from-traditional-cataract-surgery": "/lens-options",
+  "/how-long-does-a-flacs-procedure-take": "/lens-options",
+  "/how-robotic-laser-cataract-surgery-improves-visual-outcomes": "/cataract-technologies",
+  "/how-to-choose-cataract-lens-expert-tips-from-eye-surgeons": "/lens-options",
+  "/how-to-choose-the-best-iol-for-your-lifestyle-vision-needs": "/lens-options",
+  "/is-cashless-mediclaim-available-for-cataract-surgery-through-cataractrx": "/cashless-mediclaim",
+  "/is-edof-lens-suitable-for-everyone": "/lens-options",
+  "/is-edof-more-expensive-than-multifocal-lenses": "/lens-options",
+  "/is-flacs-covered-by-insurance": "/cashless-mediclaim",
+  "/is-flacs-recommended-for-everyone": "/lens-options",
+  "/is-flacs-safer-than-traditional-surgery": "/lens-options",
+  "/is-the-recovery-time-faster-with-flacs": "/lens-options",
+  "/monofocal-iols-pros-cons-who-should-choose-them": "/lens-options",
+  "/multifocal-iols-say-goodbye-to-glasses": "/lens-options",
+  "/premium-cataract-packages-2": "/lens-options",
+  "/premium-cataract-packages": "/about-cataract/treatment",
+  "/robotic-laser-cataract-surgery-with-acrysof-iq-vivity-iol-in-panipat": "/lens-options",
+  "/services-category/dispensary": "/lens-options",
+  "/services": "/lens-options",
+  "/services/glaucoma-reabilitation-2": "/lens-options",
+  "/services/glaucoma-reabilitation-3": "/lens-options",
+  "/services/glaucoma-reabilitation": "/lens-options",
+  "/services/selection-and-prescription-of-drugs": "/lens-options",
+  "/traditional-vs-laser-cataract-surgery-what-patients-should-know": "/cataract-technologies",
+  "/understanding-the-cost-of-robotic-cataract-surgery-premium-iols": "/lens-options",
+  "/what-are-premium-lenses-for-cataract-surgery-and-do-i-need-them": "/lens-options",
+  "/what-is-a-cataract-causes-symptoms-when-to-see-a-doctor": "/about-cataract/symptoms",
+  "/what-is-a-cataract": "/about-cataract/symptoms",
+  "/what-is-an-edof-iol": "/lens-options",
+  "/what-is-flacs-femtosecond-laser-assisted-cataract-surgery-benefits-explained": "/cataract-technologies",
+  "/what-makes-premium-cataract-surgery-different": "/about-cataract/treatment",
+  "/when-is-the-right-time-to-get-cataract-surgery": "/about-cataract/treatment",
+  "/will-edof-lenses-eliminate-the-need-for-glasses-completely": "/lens-options",
 };
 
 export function getLegacyRedirect(pathname: string) {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return redirects[normalized];
+  // Delhi localities moved from /locations/<area> to /delhi/<area>.
+  const oldLocality = normalized.match(/^\/locations\/([^/]+)$/);
+  if (oldLocality) {
+    const location = microLocations[oldLocality[1]];
+    return location ? localityPath(location) : "/delhi";
+  }
+  if (normalized === "/locations") return "/delhi";
+  const destination = redirects[normalized];
+  // Centre pages are hidden while EYE_CENTRES_ENABLED is false, so old centre URLs go home instead of to a 404.
+  if (destination?.startsWith("/centres/") && !EYE_CENTRES_ENABLED) return "/";
+  return destination;
 }

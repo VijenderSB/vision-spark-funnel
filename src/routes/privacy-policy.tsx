@@ -21,6 +21,13 @@ function PrivacyPolicyPage() {
       </section>
 
       <section className="mt-8 space-y-4">
+        <h2 className="text-xl font-semibold text-foreground">Enquiry Forms and the Aditi Chat Assistant</h2>
+        <p className="text-muted-foreground">
+          Enquiry forms and Aditi, our AI Cataract Care Assistant, collect only what is needed to respond to your enquiry: mobile number, and if you choose to share them, name, patient age or age group, city or locality, whether you have mediclaim and the insurer or government panel, whether a doctor has confirmed cataract, the enquiry topic, the page you were on (without query parameters), and the time and fact of your contact consent. Aditi saves your mobile number only after you tick the contact-consent box, and each later answer updates the same enquiry. You can ask Aditi questions without sharing a number. Please do not share policy numbers, identity documents, payment details or medical records in the chat. Questions typed into the chat may be processed by our AI service provider to phrase an answer; phone numbers and email addresses are removed before that. The assistant gives general information only and does not diagnose or recommend treatment.
+        </p>
+      </section>
+
+      <section className="mt-8 space-y-4">
         <h2 className="text-xl font-semibold text-foreground">How We Use Your Information</h2>
         <p className="text-muted-foreground">
           Forum information is used for verification, moderation and abuse prevention, not diagnosis or surgical eligibility. Email and mobile are excluded from public access; approved messages display the chosen name and city. Do not include private patient records or other people’s personal information in a message.
