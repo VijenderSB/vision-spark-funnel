@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { socialLinks } from "@/lib/social";
 import {
   Outlet,
   Link,
@@ -112,6 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "CataractRx",
           url: "https://www.cataractrx.com",
           areaServed: ["Delhi", "Noida", "Gurugram", "Ghaziabad", "Faridabad", "Greater Noida"],
+          sameAs: socialLinks.map((s) => s.href),
         }),
       },
     ],
