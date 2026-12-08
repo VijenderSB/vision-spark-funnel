@@ -17,8 +17,8 @@ async function sha256Hex(text: string): Promise<string> {
 export async function requestFingerprint(): Promise<string> {
   const { getRequest } = await import("@tanstack/react-start/server");
   const request = getRequest();
-  const fwd = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = fwd || request.headers.get("cf-connecting-ip") || "unknown";
+  const { clientIp } = await import("@/lib/security/client-ip");
+  const ip = clientIp(request.headers);
   const ua = request.headers.get("user-agent")?.slice(0, 200) || "unknown";
   return sha256Hex(`${ip}|${ua}|lead-enquiry`);
 }

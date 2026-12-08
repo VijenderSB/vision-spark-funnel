@@ -18,8 +18,8 @@ export const generateLensDiscussionGuide = createServerFn({ method: "POST" })
     const { getRequest } = await import("@tanstack/react-start/server");
     const request = getRequest();
     const { checkLensGuideCooldown, generateLensGuide } = await import("@/lib/ai/lens-guide.server");
-    const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    const key = forwarded || "unknown";
+    const { clientIp } = await import("@/lib/security/client-ip");
+    const key = clientIp(request.headers);
     if (!checkLensGuideCooldown(key)) {
       throw new Error("Please wait a minute before requesting another guide.");
     }

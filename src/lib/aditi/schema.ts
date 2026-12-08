@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { hasLinkOrMarkup } from "@/lib/security/spam";
 
 // Shared (client + server) definitions for the Aditi chat enquiry.
 // Field capture and validation are deterministic; the server re-validates everything.
@@ -60,7 +61,7 @@ export const createChatEnquirySchema = z.object({
   phone: z.string().trim().min(7).max(24),
   consent: z.literal(true),
   topic: z.enum(chatTopics),
-  sourcePath: z.string().max(400),
+  sourcePath: z.string().max(400).transform(cleanSourcePath),
   fields: chatFieldsSchema.optional(),
 });
 
@@ -71,6 +72,6 @@ export const updateChatEnquirySchema = z.object({
 });
 
 export const askAditiSchema = z.object({
-  message: z.string().trim().min(1).max(500),
+  message: z.string().trim().min(1).max(500).refine((v) => !hasLinkOrMarkup(v)),
   lang: z.enum(["en", "hi", "hinglish"]),
 });

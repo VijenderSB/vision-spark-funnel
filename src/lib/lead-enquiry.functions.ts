@@ -6,8 +6,8 @@ export type { LeadEnquiryInput } from "@/lib/lead-enquiry-schema";
 async function requestFingerprint(): Promise<string> {
   const { getRequest } = await import("@tanstack/react-start/server");
   const request = getRequest();
-  const fwd = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = fwd || request.headers.get("cf-connecting-ip") || "unknown";
+  const { clientIp } = await import("@/lib/security/client-ip");
+  const ip = clientIp(request.headers);
   const ua = request.headers.get("user-agent")?.slice(0, 200) || "unknown";
   const bytes = new TextEncoder().encode(`${ip}|${ua}|lead-enquiry`);
   const hash = await crypto.subtle.digest("SHA-256", bytes);

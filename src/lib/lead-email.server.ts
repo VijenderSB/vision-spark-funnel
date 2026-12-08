@@ -75,7 +75,7 @@ async function deliver(subject: string, text: string, html: string): Promise<Sen
       greetingTimeout: 10_000,
       socketTimeout: 15_000,
     });
-    await transport.sendMail({ from: `"CataractRx Leads" <${cfg.from}>`, to: cfg.to, subject, text, html });
+    await transport.sendMail({ from: `"CataractRx Leads" <${cfg.from}>`, to: cfg.to, subject: subject.replace(/[\r\n]+/g, " ").slice(0, 200), text, html });
     return { ok: true };
   } catch (err) {
     const e = (err ?? {}) as { code?: unknown; responseCode?: unknown; response?: unknown; message?: unknown };
