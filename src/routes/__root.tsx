@@ -82,6 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "Ey8DiXT94092DaZpEURvV1OffSb3BRIh6sMMCSE8ZOI" },
       { title: "CataractRx" },
       { name: "description", content: "Patient education about cataract surgery, lens options, risks, recovery and insurance checks in India." },
       { name: "author", content: "DrishtiCare" },
@@ -121,10 +122,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const GOOGLE_TAG_ID = "G-SYC7NFLPR6";
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Google tag (G-SYC7NFLPR6) — first in <head> as Google instructs. */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          }}
+        />
         <HeadContent />
       </head>
       <body>
