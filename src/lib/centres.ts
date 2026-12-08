@@ -1,6 +1,6 @@
-import drVkTewari from "@/assets/dr-vk-tewari.png.asset.json";
-import drPiyushKapur from "@/assets/dr-piyush-kapur.png.asset.json";
-import drSanjayKhanna from "@/assets/dr-sanjay-khanna.png.asset.json";
+import drVkTewari from "@/assets/dr-vk-tewari.png";
+import drPiyushKapur from "@/assets/dr-piyush-kapur.png";
+import drSanjayKhanna from "@/assets/dr-sanjay-khanna.png";
 
 export type Location = {
   label: string;
@@ -49,7 +49,7 @@ export const centres: Record<string, Centre> = {
       { label: "Janakpuri", address: "Janakpuri, New Delhi — confirm full address directly", phone: "", hours: "Confirm current timings directly" },
       { label: "Vikaspuri", address: "Vikaspuri, New Delhi — confirm full address directly", phone: "", hours: "Confirm current timings directly" },
     ],
-    doctor: { name: "Dr. Piyush Kapur", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drPiyushKapur.url },
+    doctor: { name: "Dr. Piyush Kapur", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drPiyushKapur },
     testimonials: [],
   },
   tewari: {
@@ -62,7 +62,7 @@ export const centres: Record<string, Centre> = {
       { label: "Sector 55, Noida", address: "Sector 55, Noida — confirm full address directly", phone: "", hours: "Confirm current timings directly" },
       { label: "Vaishali, Ghaziabad", address: "Vaishali, Ghaziabad — confirm full address directly", phone: "", hours: "Confirm current timings directly" },
     ],
-    doctor: { name: "Dr. V. K. Tewari", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drVkTewari.url },
+    doctor: { name: "Dr. V. K. Tewari", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drVkTewari },
     testimonials: [],
   },
   khanna: {
@@ -72,7 +72,7 @@ export const centres: Record<string, Centre> = {
     services: ["Ask about cataract assessment", "Ask about available IOL models", "Confirm follow-up arrangements"],
     highlights: ["Check the treating clinician’s registration", "Request an itemised written estimate", "Confirm emergency contact arrangements"],
     locations: [{ label: "Model Town", address: "Model Town, New Delhi — confirm full address directly", phone: "", hours: "Confirm current timings directly" }],
-    doctor: { name: "Dr. Sanjay Khanna", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drSanjayKhanna.url },
+    doctor: { name: "Dr. Sanjay Khanna", title: "Clinician information", qualifications: "", experience: "", bio: "Confirm the clinician’s current association, medical registration, qualifications and availability directly before arranging care.", image: drSanjayKhanna },
     testimonials: [],
   },
 };

@@ -1,199 +1,129 @@
-# Running CataractRx on your own server
+# Deploying CataractRx
 
-This site is a TanStack Start app (React + Vite + Nitro). It needs a server that
-runs Node.js — a plain "upload the folder to a web host" static host is not
-enough, because pages are rendered on the server and the enquiry form posts to
-server code.
+The site is a TanStack Start app (React + Vite + Nitro). Pages render on the
+server and the enquiry forms post to server code, so it needs **Node.js hosting**
+(Hostinger "Web App", a VPS, or any Node host). A plain static `public_html`
+upload does not work.
 
----
-
-## First: two decisions
-
-### 1. Is the code in GitHub?
-
-I can confirm every change is committed on the `main` branch with nothing left
-uncommitted. I cannot see whether this project is connected to GitHub — that
-status lives in **Project settings → Git** in the Lovable editor. Open it and
-check the repository name and the "in sync" message. If no repository is listed,
-Git sync was never connected: connect it there (it always creates a new private
-repository), or download the code from **Project settings → Git → Download
-codebase** on a paid plan.
-
-### 2. Where does the database live?
-
-This is the part that decides whether self-hosting works at all.
-
-The enquiry form, the lens-price enquiry and the forum all save through a
-privileged database connection. That connection needs a secret key
-(`SUPABASE_SERVICE_ROLE_KEY`) that **is not available on Lovable Cloud** — nobody
-can read it there. On your own server, that key has to come from a database
-project you control.
-
-| Path | What works | What it costs you |
-| --- | --- | --- |
-| **A. Keep the site on Lovable's hosting** (Publish) | Everything, including enquiry forms and the forum | Nothing to set up. Stays on a `lovable.app` URL until you connect your own domain |
-| **B. Self-host + your own database copy** | Everything, fully under your control | You create a database project, move the data and user accounts, and supply the keys |
-| **C. Self-host but point at the current database** | Pages browse fine. **Enquiry forms and forum posting fail** | Not usable for lead capture — the whole point of the site |
-
-Do not choose C. If you want the site on your server, plan for B.
+- Production address: `https://www.cataractrx.com`
+- Database and sign-in: Supabase project `ttelcnupjcpugxmzwewl` (Singapore)
 
 ---
 
-## Option A — publish on Lovable (fastest)
+## 1. Build
 
-Your public site is currently **3 commits behind** the code in the editor: the
-newest banner change and the README are not live yet. Publish from the editor
-(Publish → Publish changes) or ask me to publish.
-
-Database changes and the published site behave differently: database migrations
-apply immediately, but app code only goes live when you publish.
-
----
-
-## Option B — self-host
-
-### What you need on the server
-
-- Node.js 22 or newer
-- A reverse proxy (nginx or Caddy) for HTTPS
-- A domain pointing at the server
-
-### 1. Get the code
+Requires Node.js 22+ and Bun.
 
 ```bash
-git clone <your-repository-url> cataractrx
-cd cataractrx
-npm install
+bun install
+bun run build
 ```
 
-### 2. Environment variables
+The build writes a self-contained Node server to `.output/` (it carries its own
+`node_modules`). The default target is `node-server`; set `NITRO_PRESET` to build
+for another host.
 
-**Baked in at build time** (read by the browser, so they must be set *before*
-`npm run build`):
+The two `VITE_*` values in `.env` are baked into the browser code at build time,
+so they must point at the right Supabase project **before** building.
 
-| Name | Purpose |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Address of your database project |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public key the browser uses |
+## 2. Package for Hostinger
 
-**Read at run time** (set where the server process runs, never in the browser):
+Hostinger only needs `.output/` and a small `package.json`:
 
-| Name | Purpose | Required |
-| --- | --- | --- |
-| `SUPABASE_URL` | Same database address, server side | Yes |
-| `SUPABASE_PUBLISHABLE_KEY` | Public key, server side | Yes |
-| `SUPABASE_SERVICE_ROLE_KEY` | Privileged key used by the enquiry form, the lens-price enquiry and the forum | Yes — from a database project you control |
-| `LOVABLE_API_KEY` | Powers the AI lens-guide feature | Only if you keep that feature |
-
-`DATABASE_URL` and `STRIPE_SECRET_KEY` appear in the code as comments only —
-nothing reads them today, so you do not need them.
-
-### 3. Build for a Node server
-
-The default build targets Cloudflare. For your own server, set the Node preset:
-
-```bash
-NITRO_PRESET=node-server npm run build
-```
-
-### 4. Run it
-
-```bash
-PORT=3000 HOST=127.0.0.1 node .output/server/index.mjs
-```
-
-### 5. Keep it running after a reboot (systemd)
-
-`/etc/systemd/system/cataractrx.service`:
-
-```ini
-[Unit]
-Description=CataractRx site
-After=network.target
-
-[Service]
-Type=simple
-WorkingDirectory=/var/www/cataractrx
-ExecStart=/usr/bin/node .output/server/index.mjs
-Environment=PORT=3000
-Environment=HOST=127.0.0.1
-Environment=SUPABASE_URL=...
-Environment=SUPABASE_PUBLISHABLE_KEY=...
-Environment=SUPABASE_SERVICE_ROLE_KEY=...
-Environment=LOVABLE_API_KEY=...
-Restart=always
-User=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now cataractrx
-```
-
-### 6. Put HTTPS in front (nginx)
-
-```nginx
-server {
-  listen 443 ssl http2;
-  server_name www.cataractrx.com cataractrx.com;
-
-  ssl_certificate     /etc/letsencrypt/live/cataractrx.com/fullchain.pem;
-  ssl_certificate_key /etc/letsencrypt/live/cataractrx.com/privkey.pem;
-
-  location / {
-    proxy_pass http://127.0.0.1:3000;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+```json
+{
+  "name": "cataractrx",
+  "private": true,
+  "type": "module",
+  "main": ".output/server/index.mjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "echo 'Already built'",
+    "start": "node .output/server/index.mjs"
   }
 }
 ```
 
-TanStack routes work without any extra redirect file, so no SPA fallback rule is
-needed.
+Zip `.output/` together with that `package.json` (files at the zip root).
 
-### 7. Move the database and user accounts
+## 3. Hostinger Web App
 
-1. Create your own database project (Supabase managed, or self-hosted Supabase).
-   A plain PostgreSQL database is not enough — it has no auth, storage or the
-   services this app calls.
-2. Apply this project's migrations in order. They live in
-   `supabase/migrations/`, applied by timestamp filename.
-3. Export the data from the editor: **More → Database → Manage → Settings →
-   Export data**. That export contains the records and the user accounts with
-   their password hashes. Restore it into your new project with the standard
-   PostgreSQL restore process — it is an archive, not a SQL file to paste.
-4. Reconfigure sign-in providers and the allowed redirect URLs at the new
-   project. Restored users keep their passwords, but anyone with an open session
-   signs in again.
-5. Storage files (uploaded images and attachments) are **not** in that export —
-   download them and upload them into the matching buckets.
-6. Set the environment variables above, then redeploy.
+hPanel → **Websites → Create site → Web App** → upload the zip.
 
-Keep the original database running until you have verified the new one.
+| Setting | Value |
+| --- | --- |
+| Node version | 22.x |
+| Build command | `npm run build` (no-op, already built) |
+| Start command | `npm start` (entry `.output/server/index.mjs`) |
 
----
+Environment variables (server, read at run time):
 
-## Check before you switch traffic
+| Name | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | `https://ttelcnupjcpugxmzwewl.supabase.co` |
+| `SUPABASE_PUBLISHABLE_KEY` | Public key (same as in `.env`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret key from Supabase → Project Settings → API Keys. Used by the enquiry forms and admin pages. Never put it in `.env` or the browser. |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | Only if the AI lens guide is switched on (see below) |
 
-- [ ] Home page banner photo loads and the enquiry form is visible beside it
-- [ ] A screening enquiry submitted from the home page appears in the enquiries list
+To update the site: rebuild, re-zip, upload the zip again and redeploy.
+Changing environment variables alone does not change the code.
+
+## 4. Supabase
+
+- Schema: run `supabase/migrations/*.sql` then `drizzle/migrations/*.sql` in
+  filename order (SQL Editor), or a combined script made from them.
+- Authentication → URL Configuration: Site URL `https://www.cataractrx.com`,
+  redirect URLs `https://www.cataractrx.com/**`.
+- Admin access: sign up at `/auth`, confirm the email, then in SQL Editor:
+
+  ```sql
+  INSERT INTO public.user_roles (user_id, role)
+  SELECT id, 'admin' FROM auth.users WHERE email = 'you@example.com';
+  ```
+
+- The free plan pauses a project after 7 days without activity. Consider Pro
+  for a live lead-capture site.
+
+## 5. Feature switches
+
+`src/lib/site-features.ts` holds on/off switches for sections that are built but
+hidden: Find Care, Eye Centres, the patient forum and the AI lens guide. Flip a
+value to `true`, rebuild and redeploy to show that section.
+
+The AI lens guide calls OpenAI directly and needs `OPENAI_API_KEY` and
+`OPENAI_MODEL` set on the server before it is switched on.
+
+## Check after each deploy
+
+- [ ] Home page banner and images load
+- [ ] A screening enquiry from the home page appears in `lead_enquiries`
 - [ ] A lens-price enquiry saves
-- [ ] A forum post can be created and stays hidden until it is verified and approved
-- [ ] Sign in and sign out work
-- [ ] Every main guide page opens, and the city pages open
-- [ ] No console errors, no failed network requests
-- [ ] `www.cataractrx.com` is set as the site's own address in the app's settings and in the database's allowed redirect list
+- [ ] Admin sign-in at `/auth` works and `/admin/forum` lists enquiries
+- [ ] Main guide pages and city pages open; `/sitemap.xml` loads
+- [ ] No console errors or failed network requests
 
----
+## Aditi chatbot (AI Cataract Care Assistant)
 
-## Notes
+Code: `src/components/aditi/` (widget), `src/lib/aditi/` (engine, phone validation, server functions).
+Chat leads are saved in the existing `lead_enquiries` table with `source = 'aditi_chat'`.
 
-- The site's canonical address is `https://www.cataractrx.com`; keep that in the
-  app's settings and in the sitemap so search results point to one place.
-- Removing the original database deletes its export, backups, user accounts and
-  storage files. Download and verify everything before removing it.
-- Lovable's editor and AI agent cannot be self-hosted — only the app you built.
+1. **Database (one time):** run `drizzle/migrations/0008_aditi_chat_enquiries.sql` in Supabase → SQL Editor.
+   It adds nullable chat columns and relaxes `name`/`city` for chat rows only; website-form rows are unchanged.
+2. **Required env (already set):** `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+3. **Optional env:**
+   - `OPENAI_API_KEY` + `OPENAI_MODEL` (or `ADITI_OPENAI_MODEL`, e.g. `gpt-4o-mini`): lets Aditi phrase answers to free-text questions.
+     Without it, Aditi uses built-in answers; quick replies and lead capture work either way.
+   - `LEAD_NOTIFY_WEBHOOK_URL` (https only): POSTs `{event, enquiry_id, phone, topic, source_path, created_at}` when a chat enquiry is created
+     (e.g. a Google Apps Script, Zapier or Make webhook that emails/WhatsApps the counselling team). Off when unset.
+4. **Reading leads:** Supabase → Table Editor → `lead_enquiries`, filter `source = aditi_chat`, sort by `created_at`.
+
+Behaviour: the enquiry is created as soon as a valid phone number + ticked consent is submitted, then the same row
+is updated (via a hashed per-chat token, valid 24 h) as age, mediclaim, insurer/panel, location, name and cataract
+status are answered. Rate limits: 6 enquiries/hour per device, 3/hour per number; 25 AI answers per 10 min per device.
+
+### Lead emails (all leads: Aditi chat + website forms)
+Sent via Hostinger SMTP from the `noreply@transesstechnologies.com` mailbox. Set in Hostinger → Web App → Environment variables:
+- `SMTP_PASS` = password of the noreply@transesstechnologies.com mailbox (required)
+- `LEAD_EMAIL_TO` = recipient address(es), comma-separated (required)
+- optional: `LEAD_EMAIL_FROM` (default noreply@transesstechnologies.com), `SMTP_HOST` (smtp.hostinger.com), `SMTP_PORT` (465), `SMTP_USER` (= from)
+If either required value is missing, leads are still saved but no email is sent.

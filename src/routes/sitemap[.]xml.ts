@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { centreList } from "@/lib/centres";
 import { cityList } from "@/lib/cities";
-import { microLocationList } from "@/lib/micro-locations";
+import { allLocalities, localityPath } from "@/lib/micro-locations";
 import { iolBrandList, iolManufacturers } from "@/lib/iol-catalogue";
 import { SITE_URL } from "@/lib/seo";
 import { flacsSystems, flacsCompanies, flacsTechnologies } from "@/lib/flacs-catalogue";
-import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED } from "@/lib/site-features";
+import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED, FORUM_ENABLED } from "@/lib/site-features";
 
 
 type SitemapEntry = {
@@ -27,9 +27,11 @@ const staticEntries: SitemapEntry[] = [
   { path: "/flacs-systems", changefreq: "monthly", priority: "0.8" },
   { path: "/cashless-mediclaim", changefreq: "monthly", priority: "0.9" },
   ...(FIND_CARE_ENABLED ? [{ path: "/find-care", changefreq: "monthly", priority: "0.9" } as SitemapEntry] : []),
-  { path: "/forum", changefreq: "weekly", priority: "0.7" },
-  { path: "/forum/patient-stories", changefreq: "monthly", priority: "0.7" },
-  { path: "/forum/faqs", changefreq: "monthly", priority: "0.7" },
+  ...(FORUM_ENABLED ? [
+    { path: "/forum", changefreq: "weekly", priority: "0.7" },
+    { path: "/forum/patient-stories", changefreq: "monthly", priority: "0.7" },
+    { path: "/forum/faqs", changefreq: "monthly", priority: "0.7" },
+  ] as SitemapEntry[] : []),
   { path: "/cataract-surgery-cities", changefreq: "weekly", priority: "0.8" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
@@ -62,7 +64,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...flacsTechnologies.map((technology) => ({ path: `/flacs-technologies/${technology.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
           ...cityList.map((city) => ({ path: `/${city.slug}`, changefreq: "weekly" as const, priority: "0.8" })),
           ...(EYE_CENTRES_ENABLED ? centreList : []).map((centre) => ({ path: `/centres/${centre.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
-          ...microLocationList.map((location) => ({ path: `/locations/${location.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+          ...allLocalities.map((location) => ({ path: localityPath(location), changefreq: "monthly" as const, priority: "0.7" })),
            ...iolManufacturers.map((manufacturer) => ({ path: `/iol-manufacturers/${manufacturer.slug}`, changefreq: "monthly" as const, priority: "0.8" })),
            ...iolBrandList.map((brand) => ({ path: `/iol-brands/${brand.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
         ];

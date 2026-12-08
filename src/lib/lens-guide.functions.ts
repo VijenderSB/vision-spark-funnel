@@ -13,6 +13,8 @@ export const lensGuideInputSchema = z.object({
 export const generateLensDiscussionGuide = createServerFn({ method: "POST" })
   .inputValidator(lensGuideInputSchema)
   .handler(async ({ data }) => {
+    const { LENS_AI_GUIDE_ENABLED } = await import("@/lib/site-features");
+    if (!LENS_AI_GUIDE_ENABLED) throw new Error("The discussion guide is not available.");
     const { getRequest } = await import("@tanstack/react-start/server");
     const request = getRequest();
     const { checkLensGuideCooldown, generateLensGuide } = await import("@/lib/ai/lens-guide.server");

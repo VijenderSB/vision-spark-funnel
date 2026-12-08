@@ -38,7 +38,6 @@ const guides = [
       { to: "/cataract-technologies", label: "Surgery technologies", note: "Standard, laser-assisted and robotic approaches" },
       { to: "/cashless-mediclaim", label: "Cashless insurance & mediclaim", note: "Insurers, schemes, documents and the approval process" },
       { to: "/faq", label: "Frequently asked questions", note: "Eligibility, cost, insurance and recovery" },
-      { to: "/forum", label: "Patient forum", note: "Discuss lenses, prices and experiences with other patients" },
     ],
   },
 ] as const;

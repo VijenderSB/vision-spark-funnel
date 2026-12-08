@@ -1,6 +1,6 @@
 import { centreList } from "@/lib/centres";
 import { iolManufacturers } from "@/lib/iol-catalogue";
-import { microLocationGroups } from "@/lib/micro-locations";
+import { getCityLocality, microLocationGroups } from "@/lib/micro-locations";
 import { cityList } from "@/lib/cities";
 
 export type ScopeType = "iol_brand" | "iol_manufacturer" | "centre" | "location" | "general";
@@ -37,8 +37,8 @@ export function scopeFromPath(pathname: string): ForumScope {
     const c = centreList.find((x) => x.slug === second);
     if (c) return { scopeType: "centre", scopeSlug: c.slug, title: `${c.name} — patient discussion`, contextLabel: c.name };
   }
-  if (first === "locations" && second) {
-    const loc = microLocationGroups.flatMap((g) => g.locations).find((l) => l.slug === second);
+  if (first && second && parts.length === 2 && getCityLocality(first, second)) {
+    const loc = getCityLocality(first, second)!;
     if (loc) return { scopeType: "location", scopeSlug: `area-${loc.slug}`, title: `Cataract surgery in ${loc.name} — patient discussion`, contextLabel: loc.name };
   }
   if (first && parts.length === 1) {
