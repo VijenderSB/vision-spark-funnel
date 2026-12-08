@@ -6,6 +6,7 @@ import { regionalCityList } from "@/lib/cities";
 import { centres } from "@/lib/centres";
 import { EYE_CENTRES_ENABLED, FIND_CARE_ENABLED, FORUM_ENABLED } from "@/lib/site-features";
 import { forumLinks } from "@/components/ForumNavigation";
+import { SocialIcons } from "@/components/SocialIcons";
 
 
 const learning = [
@@ -34,6 +35,7 @@ export function Footer() {
           <div className="mt-5 space-y-2 text-sm text-background/70">
             <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent-on-dark" />Delhi NCR, India</p>
           </div>
+          <SocialIcons className="mt-5" />
         </div>
         <FooterColumn title="Patient guides" links={learning.map(([label, to]) => ({ label, to }))} />
         <FooterColumn title={FIND_CARE_ENABLED ? "Find care" : "Cities"} links={[...(FIND_CARE_ENABLED ? [{ label: "Eye hospitals & surgeons", to: "/find-care" }] : []), ...(EYE_CENTRES_ENABLED ? Object.values(centres).slice(0, 3) : []).map((item) => ({ label: item.name, to: `/centres/${item.slug}` })), ...(EYE_CENTRES_ENABLED ? regionalCityList.slice(0, 4) : [...regionalCityList, { name: "All cities", slug: "cataract-surgery-cities" }].slice(0, 7)).map((item) => ({ label: item.name, to: `/${item.slug}` }))]} />
