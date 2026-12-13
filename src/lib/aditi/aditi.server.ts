@@ -64,7 +64,7 @@ export async function createChatEnquiry(input: {
     ({ supabaseAdmin } = await import("@/integrations/supabase/client.server"));
   } catch (err) {
     console.error("[aditi] db client failed", err instanceof Error ? err.message : "");
-    throw saveError("A2");
+    return emailOnlyFallback(phone.value, input, "A2");
   }
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const [fpCount, mobileCount] = await Promise.all([
@@ -79,8 +79,8 @@ export async function createChatEnquiry(input: {
       .eq("mobile", phone.value)
       .gte("created_at", oneHourAgo),
   ]);
-  if (fpCount.error || mobileCount.error) throw saveError("A3");
-  if ((fpCount.count ?? 0) >= 6 || (mobileCount.count ?? 0) >= 3) {
+  // Counts unreadable = database likely down: skip these limits (the server-wide limit still applies).
+  if (!fpCount.error && !mobileCount.error && ((fpCount.count ?? 0) >= 6 || (mobileCount.count ?? 0) >= 3)) {
     throw new Error("Too many enquiries from this device or number. Please try again later.");
   }
 
@@ -109,7 +109,7 @@ export async function createChatEnquiry(input: {
     .single();
   if (error || !data) {
     console.error("[aditi] insert failed", error?.code ?? "", error?.message ?? "");
-    throw saveError("A4");
+    return emailOnlyFallback(phone.value, input, "A4", token);
   }
 
   const f = input.fields ?? {};
@@ -139,6 +139,44 @@ export async function createChatEnquiry(input: {
     created_at: data.created_at,
   });
   return { id: data.id, token };
+}
+
+/** Database unavailable: email the lead so it is never lost. Fails only if the email also fails. */
+async function emailOnlyFallback(
+  phone: string,
+  input: { topic: ChatTopic; sourcePath: string; fields?: ChatFields },
+  stage: string,
+  token?: string,
+): Promise<{ id: string; token: string }> {
+  const f = input.fields ?? {};
+  let ok = false;
+  try {
+    const { sendLeadEmail } = await import("@/lib/lead-email.server");
+    ok = (
+      await sendLeadEmail({
+        source: "Aditi chat",
+        phone,
+        age: f.age ?? null,
+        ageGroup: f.ageGroup ?? null,
+        location: f.location ?? null,
+        vision: f.vision ?? null,
+        mediclaim: f.mediclaim ?? null,
+        insurer: f.insurer ?? null,
+        topic: input.topic,
+        sourcePath: cleanSourcePath(input.sourcePath),
+        notSaved: true,
+      })
+    ).ok;
+  } catch {
+    ok = false;
+  }
+  if (!ok) throw saveError(stage);
+  const bytes = new Uint8Array(32);
+  globalThis.crypto.getRandomValues(bytes);
+  return {
+    id: globalThis.crypto.randomUUID(),
+    token: token ?? Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join(""),
+  };
 }
 
 export async function updateChatEnquiry(input: {

@@ -1,0 +1,48 @@
+# Twice-daily health check for the live site and its Supabase database.
+#
+# 1. Keeps the Supabase project active: free-plan projects are paused after a period of low
+#    activity, which makes every lead save fail. A regular read counts as activity.
+# 2. Alerts: if the database or the website does not answer, this run fails and GitHub emails
+#    the repository owner (GitHub Settings -> Notifications -> Actions: failed workflows).
+#
+# Uses only the public (publishable) key from .env — the same key every visitor's browser gets.
+
+name: Keep-alive and health check
+
+on:
+  schedule:
+    - cron: "30 1,13 * * *" # 07:00 and 19:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .env
+          sparse-checkout-cone-mode: false
+
+      - name: Ping Supabase database
+        run: |
+          set -a; . ./.env; set +a
+          for attempt in 1 2 3; do
+            code=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 \
+              "$SUPABASE_URL/rest/v1/forum_editorial_faqs?select=id&limit=1" \
+              -H "apikey: $SUPABASE_PUBLISHABLE_KEY")
+            if [ "$code" = "200" ]; then echo "Database OK"; exit 0; fi
+            echo "Attempt $attempt: HTTP $code"; head -c 300 body.txt; echo
+            sleep 20
+          done
+          echo "::error::Supabase database is not answering (HTTP $code). It may be paused: open supabase.com/dashboard and click Restore project. Leads are still emailed meanwhile, marked NOT SAVED IN DATABASE."
+          exit 1
+
+      - name: Check website
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://www.cataractrx.com/)
+          if [ "$code" != "200" ]; then echo "::error::www.cataractrx.com returned HTTP $code"; exit 1; fi
+          echo "Website OK"
