@@ -21,6 +21,8 @@ export type LeadEmail = {
   topic?: string | null;
   message?: string | null;
   sourcePath?: string | null;
+  /** True when the database save failed: this email is then the only copy of the lead. */
+  notSaved?: boolean;
 };
 
 const esc = (v: string) => v.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
@@ -29,6 +31,7 @@ function rows(lead: LeadEmail): Array<[string, string]> {
   const phone = /^[6-9]\d{9}$/.test(lead.phone) ? `+91 ${lead.phone}` : lead.phone;
   const mediclaim = lead.mediclaim === "yes" ? "Yes" : lead.mediclaim === "no" ? "No" : lead.mediclaim === "not_sure" ? "Not sure" : null;
   const list: Array<[string, string | null | undefined]> = [
+    ["⚠ Database", lead.notSaved ? "NOT SAVED (database unavailable) – this email is the only copy of this lead" : null],
     ["Mobile", phone],
     ["Name", lead.name],
     ["Age", lead.age != null ? String(lead.age) : lead.ageGroup],
@@ -92,7 +95,7 @@ async function deliver(subject: string, text: string, html: string): Promise<Sen
 /** Emails a lead. Awaited (max ~20 s) so the host cannot drop it after the response; never throws. */
 export async function sendLeadEmail(lead: LeadEmail): Promise<SendResult> {
   const data = rows(lead);
-  const where = lead.location ? ` – ${lead.location}` : "";
+  const where = (lead.location ? ` – ${lead.location}` : "") + (lead.notSaved ? " [NOT SAVED IN DATABASE]" : "");
   const html = `<h2 style="font-family:Arial,sans-serif;color:#0f5d4f">New cataract lead</h2><table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${data
     .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#555;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-weight:600">${esc(v)}</td></tr>`)
     .join("")}</table>`;
